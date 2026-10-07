@@ -1,0 +1,343 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.header {
+  background-color: #F5F0EE;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    p {
+      font-family: $font-manrope-400;
+      font-size: 16px;
+      color: #3B4046;
+      line-height: 20px;
+    }
+  }
+
+  &-left {
+    display: flex;
+    gap: 30px;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+
+    &__phone {
+      font-family: $font-manrope-600;
+      color: #3B4046;
+      font-weight: 600;
+      padding: 4px 8px;
+
+      background-color: transparent;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: #E8E5E1;
+      }
+
+    }
+
+    &__item {
+      display: flex;
+      flex-direction: row;
+      padding: 4px 8px;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background-color: transparent;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: #E8E5E1;
+      }
+
+      &-svg {
+        padding: 0 4px;
+
+        svg {
+          transition: all 0.2s ease;
+        }
+      }
+    }
+
+    &__buy {
+      display: flex;
+      position: relative;
+      flex-direction: row;
+      padding: 4px 8px;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background-color: transparent;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: #E8E5E1;
+      }
+
+      &-svg {
+        padding: 0 4px;
+
+        svg {
+          transition: all 0.2s ease;
+        }
+      }
+    }
+
+    &__polz {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;
+      padding: 4px 8px;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: #E8E5E1;
+      }
+
+      &-svg {
+        padding: 0 4px;
+
+        svg {
+          transition: all 0.2s ease;
+        }
+      }
+    }
+  }
+
+  &-right {
+    display: flex;
+    gap: 41px;
+    flex-direction: row;
+
+    &__adress {
+      font-family: $font-manrope-400;
+      font-size: 16px;
+      line-height: 20px;
+      color: #3B4046;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px 8px;
+      background-color: transparent;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: #E8E5E1;
+      }
+    }
+  }
+
+  &__modal-town {
+    z-index: 5;
+    width: 348px;
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 40px;
+    padding: 18px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+
+    form {
+      width: 100%;
+    }
+
+    &-title {
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+     &-items {
+       margin-top: 10px;
+       display: flex;
+       flex-direction: column;
+       gap: 2px;
+     }
+
+    &-item {
+      display: flex;
+      padding: 11px 10px;
+      justify-content: space-between;
+      align-items: center;
+      background-color: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #E5F7E3;
+      }
+
+      p {
+        fill-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #1A1A1A;
+      }
+    }
+
+    &-item-active {
+      display: flex;
+      padding: 11px 10px;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #E5F7E3;
+      border-radius: 8px;
+
+      p {
+        fill-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #191919;
+      }
+    }
+  }
+
+  &__modal-buy {
+    z-index: 5;
+    width: 240px;
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 40px;
+    padding: 6.8px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    left: 10px;
+
+    &-items {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    &-item-active {
+      padding: 11px 12px;
+      background-color: #E5F7E3;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+
+      fill-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &-item {
+      padding: 11px 12px;
+      background-color: transparent;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+
+
+      transition: all 0.3s ease;
+
+      p {
+        fill-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #191919;
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        background-color: #E5F7E3;
+
+        p {
+          font-family: $font-manrope-600;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  &__modal-polz {
+    z-index: 5;
+    width: 240px;
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 40px;
+    padding: 6.8px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    left: 10px;
+
+    &-items {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    &-item-active {
+      padding: 11px 12px;
+      background-color: #E5F7E3;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+
+      fill-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &-item {
+      padding: 11px 12px;
+      background-color: transparent;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+
+
+      transition: all 0.3s ease;
+
+      p {
+        fill-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #191919;
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        background-color: #E5F7E3;
+
+        p {
+          font-family: $font-manrope-600;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}

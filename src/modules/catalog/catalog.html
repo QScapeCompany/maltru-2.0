@@ -1,0 +1,629 @@
+<section class="catalog def-section">
+  <div class="catalog__container max-width__container">
+    <div class="section__def-header">
+      <div class="section__def-header-nav">
+        <a href="#" class="section__def-header-link">
+          Главная
+        </a>
+        <p>
+          →
+        </p>
+        <a href="#" class="section__def-header-link">
+          Каталог
+        </a>
+        <p>
+          →
+        </p>
+        <a href="#" class="section__def-header-link-active">
+          Солод
+        </a>
+      </div>
+
+      <h1 class="title-def">
+        Солод
+      </h1>
+
+      <p class="section__def-header-nav-subtitle">
+        Широкий ассортимент солода для домашнего и профессионального пивоварения от ведущих производителей
+      </p>
+    </div>
+
+    <div class="catalog__container-body">
+      <div class="catalog__links">
+        <a href="#" class="catalog__link-active">
+          Все
+        </a>
+        <a href="#" class="catalog__link">
+          Карамельные
+        </a>
+        <a href="#" class="catalog__link">
+          Пшеничные
+        </a>
+        <a href="#" class="catalog__link">
+          Ржаные
+        </a>
+        <a href="#" class="catalog__link">
+          Ячменные
+        </a>
+        <a href="#" class="catalog__link">
+          Базовые
+        </a>
+      </div>
+
+      <div class="catalog__content">
+        <form class="modal-filters__container">
+          <div class="catalog-filters__title">
+            <p>
+              Фильтры
+            </p>
+
+            <button>
+              Сбросить всё
+            </button>
+          </div>
+            <div class="modal-filters__items">
+            <div class="modal-filters__item">
+              <div class="modal-filters__item-header">
+                <p>Наличие на складе</p>
+
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                </svg>
+              </div>
+
+              <div class="modifications-options modal-filters__item-modifications-options">
+                <div class="modal-filters__item-brand">
+                  <label for="">
+                    <div class="header__search__form-input brand-search-filters">
+                      <input type="text" placeholder="Поиск...">
+                    </div>
+                  </label>
+                </div>
+
+                <div class="modifications-options__search">
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="samsung">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Московская область <span class="modifications-options__counter">100</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="самсунг">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Санкт-Петербург <span class="modifications-options__counter">100</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="xiaomi">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Екатеринбург <span class="modifications-options__counter">100</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="sony">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Ростов‑на-Дону <span class="modifications-options__counter">100</span>
+                  </label>
+                </div>
+
+                <button class="show-all-option">
+                  Показать ещё 8
+                </button>
+              </div>
+            </div><!--DONE-->
+
+            <div class="modal-filters__item">
+              <div class="modal-filters__item-header">
+                <p>Цена, ₽</p>
+
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                </svg>
+              </div>
+
+              <div class="modifications-options modal-filters__item-modifications-options modal-filters__item-price-container">
+                <div class="modal-filters__item-price">
+                  <div class="modal-filters__item-price-start">
+                    <div class="header__search__form-input">
+                      <input type="text" class="power-input-min" inputmode="numeric">
+                    </div>
+                  </div>
+
+                  <div class="modal-filters__item-price-end">
+                    <div class="header__search__form-input">
+                      <input  type="text" class="power-input-max" placeholder="100">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="catalog-main__power">
+                  <div class="range" style="--value-1: 0; --value-2: 20000;">
+                    <div class="track"></div>
+                    <div class="progress"></div>
+                    <div class="thumbs">
+                      <input
+                        class="range-input"
+                        id="tailmetr1"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="0"
+                        step="1"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-orientation="horizontal"
+                        list="tickmarks"
+                      >
+                      <output
+                        class="range-output"
+                        id="output"
+                        for="tailmetr1"
+                        style="--value: var(--value-1);"
+                      >
+                        20
+                      </output>
+                      <input
+                        class="range-input"
+                        id="tailmetr2"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="20000"
+                        step="1"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-orientation="horizontal"
+                        list="tickmarks"
+                      >
+                      <output
+                        class="range-output"
+                        id="output"
+                        for="tailmetr2"
+                        style="--value: var(--value-2);"
+                      >
+                        40
+                      </output>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!--DONE-->
+
+            <div class="modal-filters__selects">
+              <div class="modal-filters__select">
+                <p>Только товары по акции</p>
+
+                <div class="modal-filters__select-block">
+                  <a href="#" class="modal-filters__select-link">
+                    <input id="r1" type="checkbox">
+
+                    <div class="modal-filters__select-link-radio-decor">
+                      <div class="modal-filters__select-link-radio-decor-circle"></div>
+                    </div>
+                  </a>
+
+                  <p>58</p>
+                </div>
+              </div>
+            </div><!--DONE-->
+
+            <div class="modal-filters__item">
+              <div class="modal-filters__item-header modal-filters__item-header-default">
+                <p>Упаковка</p>
+
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                </svg>
+              </div>
+
+              <div class="modifications-options modal-filters__item-modifications-options">
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="all" checked>
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  1 кг <span class="modifications-options__counter">186</span>
+                </label>
+
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="single-wall">
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  5 кг <span class="modifications-options__counter">186</span>
+                </label>
+
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="l-shaped">
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  25 кг <span class="modifications-options__counter">186</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-filters__item">
+              <div class="modal-filters__item-header modal-filters__item-header-default">
+                <p>Производитель</p>
+
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                </svg>
+              </div>
+
+              <div class="modifications-options modal-filters__item-modifications-options">
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="all" checked>
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  Курский солод <span class="modifications-options__counter">186</span>
+                </label>
+
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="single-wall">
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  Castle Malting <span class="modifications-options__counter">56</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-filters__item">
+              <div class="modal-filters__item-header modal-filters__item-header-default">
+                <p>Страна производства</p>
+
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                </svg>
+              </div>
+
+              <div class="modifications-options modal-filters__item-modifications-options">
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="all" checked>
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  Россия <span class="modifications-options__counter">164</span>
+                </label>
+
+                <label class="modification-option">
+                  <input type="checkbox" name="modification" value="single-wall">
+                  <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                  Бельгия <span class="modifications-options__counter">164</span>
+                </label>
+              </div>
+            </div>
+
+              <div class="modal-filters__item">
+                <div class="modal-filters__item-header">
+                  <p>Цветность EBC</p>
+
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                  </svg>
+                </div>
+
+                <div class=" modifications-options modal-filters__item-modifications-options modal-filters__item-price-container">
+                  <div class="modal-filters__item-price">
+                    <div class="modal-filters__item-price-start">
+                      <div class="header__search__form-input">
+                        <input type="text" class="power-input-min" inputmode="numeric">
+                      </div>
+                    </div>
+
+                    <div class="modal-filters__item-price-end">
+                      <div class="header__search__form-input">
+                        <input  type="text" class="power-input-max" placeholder="100">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="catalog-main__power">
+                    <div class="range" style="--value-1: 0; --value-2: 20000;">
+                      <div class="track"></div>
+                      <div class="progress"></div>
+                      <div class="thumbs">
+                        <input
+                          class="range-input"
+                          id="tailmetr1"
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="0"
+                          step="1"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          aria-orientation="horizontal"
+                          list="tickmarks"
+                        >
+                        <output
+                          class="range-output"
+                          id="output"
+                          for="tailmetr1"
+                          style="--value: var(--value-1);"
+                        >
+                          20
+                        </output>
+                        <input
+                          class="range-input"
+                          id="tailmetr2"
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="20000"
+                          step="1"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          aria-orientation="horizontal"
+                          list="tickmarks"
+                        >
+                        <output
+                          class="range-output"
+                          id="output"
+                          for="tailmetr2"
+                          style="--value: var(--value-2);"
+                        >
+                          40
+                        </output>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div><!--DONE-->
+
+              <div class="modal-filters__item">
+                <div class="modal-filters__item-header modal-filters__item-header-default">
+                  <p>Дроблёность</p>
+
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                  </svg>
+                </div>
+
+                <div class="modifications-options modal-filters__item-modifications-options">
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="all" checked>
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    1Дроблённый <span class="modifications-options__counter">186</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="single-wall">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Цельный <span class="modifications-options__counter">186</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="modal-filters__item">
+                <div class="modal-filters__item-header modal-filters__item-header-default">
+                  <p>Тип зёрна</p>
+
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                  </svg>
+                </div>
+
+                <div class="modifications-options modal-filters__item-modifications-options">
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="all" checked>
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Ячменный <span class="modifications-options__counter">186</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="single-wall">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Пшеничный <span class="modifications-options__counter">56</span>
+                  </label>
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="all" checked>
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Овсяный <span class="modifications-options__counter">186</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="single-wall">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Ржаной <span class="modifications-options__counter">56</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="single-wall">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Гречишный <span class="modifications-options__counter">56</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="modal-filters__item">
+                <div class="modal-filters__item-header modal-filters__item-header-default">
+                  <p>Тип солода</p>
+
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+                  </svg>
+                </div>
+
+                <div class="modifications-options modal-filters__item-modifications-options">
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="all" checked>
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Светлый <span class="modifications-options__counter">155</span>
+                  </label>
+
+                  <label class="modification-option">
+                    <input type="checkbox" name="modification" value="single-wall">
+                    <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                    Специальный <span class="modifications-options__counter">155</span>
+                  </label>
+                </div>
+              </div>
+          </div>
+        </form>
+
+        <div class="catalog__content-cards">
+          <div class="catalog__content-cards-header">
+            <div class="catalog__content-cards-header-text">
+              Найдено <span>328 товаров</span>
+            </div>
+
+            <form class="catalog__filters-right">
+              <div class="custom-select select-model">
+                <div class="select-header js-selects">
+                  <div class="select-header-title">
+                    <span class="selected-value">По популярности</span>
+                  </div>
+
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6L8 10L12 6" stroke="#1A1A1A" stroke-width="1.33333"/>
+                  </svg>
+                </div>
+
+                <div class="select-options js-options">
+                  <div class="option" data-value="allModifine">По популярности</div>
+                  <div class="option" data-value="oneWall">Сначала дешевле</div>
+                  <div class="option" data-value="gFigurative">Сначала дороже</div>
+                  <div class="option" data-value="pFigurative">Сначала с большей скидкой</div>
+                  <div class="option" data-value="pFigurative">Сначала новые</div>
+                </div>
+                <select name="modifications" id="modification" class="hidden-select">
+                  <option value="allModifine">По популярности</option>
+                  <option value="oneWall">Сначала дешевле</option>
+                  <option value="gFigurative">Сначала дороже</option>
+                  <option value="pFigurative">Сначала с большей скидкой</option>
+                  <option value="pFigurative">Сначала новые</option>
+                </select>
+              </div>
+            </form>
+          </div>
+
+          <div class="catalog__content-cards-items">
+            @@include('../card/card.html')
+            @@include('../card/card-status-two.html')
+            @@include('../card/card-status-three.html')
+            @@include('../card/card-status-four.html')
+            @@include('../card/card.html')
+            @@include('../card/card-status-two.html')
+            @@include('../card/card-status-three.html')
+            @@include('../card/card-status-four.html')
+            @@include('../card/card.html')
+            @@include('../card/card-status-two.html')
+            @@include('../card/card-status-three.html')
+            @@include('../card/card-status-four.html')
+          </div>
+
+          <div class="catalog__content-cards-footer">
+            <button class="btn-border">
+              Показать ещё
+            </button>
+
+            <p>
+              Показано 18 из 328 товаров
+            </p>
+
+            <div class="catalog__content-cards-footer__links">
+              <button class="catalog__content-cards-footer__links-prev">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 12L6 8L10 4" stroke="#9A9A9A" stroke-width="1.33333"/>
+                </svg>
+              </button>
+              <a href="#"  class="catalog__content-cards-footer__link-active">
+                1
+              </a>
+              <a href="#">
+               2
+              </a>
+              <a href="#">
+                3
+              </a>
+              <a href="#">
+                ...
+              </a>
+
+              <a href="#">
+                14
+              </a>
+              <button class="catalog__content-cards-footer__links-prev">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 12L10 8L6 4" stroke="#1A1A1A" stroke-width="1.33333"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

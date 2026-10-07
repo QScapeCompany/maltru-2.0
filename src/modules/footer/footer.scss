@@ -1,0 +1,249 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.footer {
+  background-color: #F5F0EE;
+  padding: 29px 0 49px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  
+  &__container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 65px;
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+
+    position: relative;
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    p {
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #9C9A9B;
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    p {
+      color: #808080;
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+    }
+
+    a {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 73px;
+    width: 195px;
+  }
+
+  &__items {
+    display: flex;
+    top: 36px;
+    width: 740px;
+    flex-direction: row;
+    justify-content: space-between;
+    position: absolute;
+    left: 239px;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    &:nth-child(1) {
+      width: 130px;
+    }
+
+    &:nth-child(2) {
+      width: 180px;
+    }
+
+    &:nth-child(3) {
+      width: 170px;
+    }
+
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #3B4046;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+
+    &-link {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      a {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #3B4046;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #75B86B;
+        }
+      }
+    }
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    position: relative;
+    left: -70px;
+    margin-top: 36px;
+
+    &-web-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+
+      &-title {
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #191919;
+      }
+
+      &-items {
+        display: flex;
+        flex-direction: row;
+        gap: 17px;
+      }
+
+      &-twos {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      &-two {
+        border-radius: 5.15px;
+        background-color: #FFFFFF;
+        border: 0.86px solid #CBCBCB;
+        width: 117px;
+        padding: 9px 0 9px 8px;
+
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 5px;
+
+        p {
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #191919;
+        }
+      }
+    }
+
+    &-web-contact {
+      border-radius: 50%;
+      min-width: 40px;
+      min-height: 40px;
+      max-width: 40px;
+      max-height: 40px;
+      display: flex;
+      background-color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: row;
+
+    font-size: 12px;
+    line-height: 16px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #808080;
+
+    &-privacy-policy {
+      margin-left: 368px;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+
+    &-cart {
+      margin-left: 310px;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+  }
+}
+
+.on-flip-to-top {
+  position: absolute;
+  right: 31.5px;
+  top: 161px;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #808080;
+  background-color: rgba(255, 255, 255, 0.55);
+}

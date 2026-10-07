@@ -1,0 +1,72 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.subscribe-newsletter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(245, 240, 238, 1);
+  position: relative;
+
+  &__content {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    flex-direction: column;
+    width: 533px;
+  }
+
+  &__title {
+    font-size: 24px;
+    line-height: 26px;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: rgba(25, 25, 25, 1);
+    width: 431px;
+    margin-bottom: 34px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    margin-bottom: 12px;
+
+    label div {
+      width: 348px;
+    }
+
+    input {
+      background-color: rgba(255, 255, 255, 1);
+      border: 1px solid rgba(203, 203, 203, 1);
+      border-radius: 8px 0 0 8px;
+      width: 100%;
+    }
+
+    button {
+      position: absolute;
+      right: 0;
+      padding: 13px 43px;
+    }
+  }
+
+  &__modifi {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+
+    p {
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: rgba(59, 64, 70, 1);
+    }
+
+    .modifications-options {
+      padding: 4px;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.nav {
+  box-shadow: 0 18px 18px -18px hsl(0 0% 0% / 0.1);
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  position: relative;
+
+  &-fon-bc {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(25, 25, 25, 0.5);
+      z-index: 1;
+      pointer-events: none; // чтобы не блокировал клики
+    }
+  }
+
+  &__container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    align-items: center;
+  }
+
+  &__link {
+    font-size: 16px;
+    line-height: 18px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #191919;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #2D6A3F;
+    }
+
+    &-active {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #2D6A3F;
+      display: flex;
+      flex-direction: row;
+      gap: 4.3px;
+
+      transition: all 0.3s ease;
+
+      svg path {
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        color: #75B86B;
+
+        svg path {
+          stroke: #75B86B;
+        }
+      }
+    }
+  }
+}

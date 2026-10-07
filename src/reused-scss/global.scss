@@ -1,0 +1,546 @@
+@use "./vars.scss" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  padding: 0;
+}
+
+.main__container {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.main__body {
+  main {
+    padding: 39px 0 100px;
+    position: relative;
+  }
+}
+
+.main-fon-bc {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 25, 25, 0.5);
+    z-index: 1;
+    pointer-events: none; // чтобы не блокировал клики
+  }
+}
+
+.section__def-header {
+  display: flex;
+  flex-direction: column;
+
+  &-link {
+    color: rgba(156, 154, 155, 1);
+
+    &-active {
+      color: rgba(25, 25, 25, 1);
+    }
+  }
+
+  &-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 33px;
+
+    &-subtitle {
+      margin-top: 28px;
+      color: rgba(59, 64, 70, 1);
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+    }
+
+    a {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+    }
+
+    p {
+      font-size: 13.5px;
+      line-height: 19.5px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: rgba(156, 154, 155, 1);
+      cursor: default;
+    }
+  }
+}
+
+.section__container {
+  width: 100%;
+  display: flex;
+}
+
+.max-width__container {
+  max-width: 1420px;
+  width: 100%;
+}
+
+.gap-def {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+body {
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #2D6A3F, #579A4D);
+    border-radius: 20px;
+    width: 5px;
+  }
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #E5E5E5;
+  }
+}
+
+html {
+  &.no-scroll {
+    overflow: hidden;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, red, #000);
+    border-radius: 20px;
+    width: 5px;
+  }
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #000;
+  }
+}
+
+.title-def {
+  font-size: 36px;
+  line-height: 40px;
+  font-family: $font-manrope-700;
+  font-weight: 700;
+  color: rgba(25, 25, 25, 1);
+}
+
+.def-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-green {
+  position: relative;
+  z-index: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #579A4D;
+  height: max-content;
+  font-family: $font-inter-600;
+  font-size: 16px; // у вас было fill-size, скорее всего опечатка
+  color: #FFFFFF;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+// базовый градиент
+.btn-green::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #579A4D, #2D6A3F);
+  transition: opacity 0.3s ease;
+  opacity: 1;
+}
+
+// hover-градиент поверх
+.btn-green::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #19562B, #438639);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-green:hover::after {
+  opacity: 1;
+}
+
+// active — тёмный градиент
+.btn-green:active::before,
+.btn-green:active::after {
+  background: linear-gradient(to bottom, #19562B, #19562B);
+}
+
+.btn-green-disabled {
+  background-color: #F8F8F8;
+  border: 1px solid #CBCBCB;
+  cursor: pointer;
+
+  font-family: $font-inter-600;
+  fill-size: 16px;
+  color: #FFFFFF;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-border {
+  border-radius: 8px;
+  border: 1px solid #2D6A3F;
+  cursor: pointer;
+
+  font-family: $font-inter-600;
+  color: #2D6A3F;
+  fill-size: 16px;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 1;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border: 1px solid #75B86B;
+  }
+
+  &:active {
+    border: 1px solid #19562B;
+  }
+}
+
+.btn-border-disabled {
+  border-radius: 8px;
+  border: 1px solid #CBCBCB;
+
+  font-family: $font-inter-600;
+  color: #CBCBCB;
+  fill-size: 16px;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-def {
+  display: flex;
+  gap: 4px;
+
+  transition: all 0.3s ease;
+
+  a {
+    font-family: $font-inter-600;
+    color: #438639;
+    fill-size: 16px;
+    line-height: 18px;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #75B86B;
+    }
+
+    &:active {
+      color: #19562B;
+    }
+  }
+
+  &:hover {
+    a {
+      color: #75B86B;
+    }
+
+    svg path {
+      fill: #75B86B;
+      stroke: #75B86B;
+    }
+  }
+
+  &:active {
+    a {
+      color: #19562B;
+    }
+
+    svg path {
+      fill: #19562B;
+      stroke: #19562B;
+    }
+  }
+}
+
+.link-disabled {
+  color: #CBCBCB;
+
+  svg path {
+    fill: #CBCBCB;
+    stroke: #CBCBCB;
+  }
+}
+
+.header__search__form-input {
+  width: 100%;
+}
+
+form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+
+  label {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    font-size: 16px;
+    line-height: 130%;
+  }
+
+  input, textarea {
+    outline: none;
+    width: 100%;
+    padding: 12px 12.2px;
+    border-radius: 8px;
+    border: 1px solid #E8E3DE;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #191919;
+    background-color: #FBFAF8;
+    font-size: 14px;
+    line-height: 18px;
+
+    transition: all 0.3s ease;
+
+    /* Стили для placeholder */
+    &::placeholder {
+      color: #9C9A9B;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      z-index: 1000;
+      font-size: 14px;
+      line-height: 18px;
+      background-color: transparent;
+      transition: opacity 0.3s ease-in-out; /* Плавное исчезновение */
+    }
+
+    /* Placeholder скрывается при фокусе */
+    &:focus::placeholder {
+      opacity: 0;
+    }
+
+    /* Стили для автокомплита */
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+      -webkit-text-fill-color: #191919 !important;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      background-color: transparent !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* Для Firefox */
+    &:-moz-ui-invalid {
+      box-shadow: none;
+    }
+  }
+
+  textarea {
+    width: 100%;
+    resize: none;
+    line-height: 105%;
+    scrollbar-width: thin;
+    scrollbar-arrow-color: transparent;
+
+    &::-webkit-scrollbar-button {
+      display: none !important;
+      background-color: transparent;
+      width: 0;
+      height: 0;
+    }
+  }
+}
+
+.modifications-options {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  gap: 0.5rem;
+}
+
+.modification-option input {
+  display: none;
+}
+
+.modification-option {
+  display: flex;
+  flex-direction: row;
+  gap: 0.4rem;
+  align-items: center; /* Добавь для выравнивания */
+  cursor: pointer; /* Добавь для удобства */
+}
+
+.check-icon {
+  opacity: 0;
+  width: 10px;
+  height: 10px;
+  padding: 0.2rem;
+  border-radius: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.modification-option input:checked ~ .modification-checkbox .check-icon {
+  opacity: 1;
+  width: 100%;
+  border-radius: 2px;
+  height: 100%;
+  background-color: rgba(45, 106, 63, 1);
+}
+
+.modifications-options__search {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modification-checkbox {
+  margin-right: 4px;
+}
+
+.modification-option {
+  gap: 4px;
+  font-size: 14px;
+  line-height: 130%;
+
+  span {
+    color: #929292;
+  }
+
+  .consultation__decor {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    background-color: rgba(255, 255, 255, 1);
+    border: 1.5px solid rgba(203, 203, 203, 1);
+    border-radius: 2px;
+    z-index: 5;
+    position: relative;
+  }
+}
+
+.custom-select {
+  position: relative;
+  width: max-content;
+}
+
+.select-header {
+  border-radius: 8px;
+  padding: 15px 16px;
+  display: flex;
+  min-width: max-content;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+  border: 1px solid rgba(203, 203, 203, 1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    border: 1px solid $color-accent;
+  }
+
+  .select-header-arrow {
+    path {
+      transition: all 0.3s ease;
+    }
+  }
+
+  &-title {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 12px;
+
+    font-size: 16px;
+    line-height: 18px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+  }
+
+  &:hover {
+
+    .select-header-arrow {
+      path {
+        stroke: $color-accent;
+      }
+    }
+  }
+}
+
+.select-options {
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 1);
+  display: none;
+  top: 55px;
+  border-radius: 10px;
+  border: 0.8px solid rgba(237, 237, 237, 1);
+  width: 248px;
+  right: 0;
+  padding: 16px;
+  box-shadow:  0 0 10px 0 hsl(215 25% 15% / 0.1);
+  position: absolute;
+
+  flex-direction: column;
+  gap: 16px;
+
+  font-size: 16px;
+  line-height: 20px;
+  font-family: $font-manrope-400;
+  font-weight: 400;
+
+  .option {
+    cursor: pointer;
+    color: rgba(25, 25, 25, 1);
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+}
+
+.hidden-select {
+  display: none;
+}

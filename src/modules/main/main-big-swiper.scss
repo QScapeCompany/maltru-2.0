@@ -1,0 +1,117 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.main-big-banner {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  &__container {
+    display: flex;
+  }
+
+  &__swiper {
+    overflow: hidden;
+  }
+
+    &-items {
+      display: flex;
+      flex-direction: row;
+      width: max-content;
+    }
+
+    &-item {
+      position: relative;
+      border-radius: 30px;
+
+      img {
+        border-radius: 30px;
+      }
+    }
+
+    &-pagination {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      height: 14px;
+      margin-top: 28px;
+      width: 100%;
+      user-select: none;
+
+      .swiper-pagination-bullet {
+        background: transparent;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+
+        &::after {
+          content: '';
+          display: block;
+          width: 8px;
+          height: 8px;
+          background: rgba(242, 242, 242, 1);
+          border-radius: 50%;
+          transition: all 0.3s ease;
+          flex-shrink: 0;
+        }
+      }
+
+      .swiper-pagination-bullet-active {
+        background: linear-gradient(to bottom, #438639, #19562B);
+
+        &::after {
+          background: linear-gradient(to bottom, #438639, #19562B);
+          width: 14px;
+          height: 14px;
+        }
+      }
+    }
+  .main-component__swiper-nav {
+    top: 41% !important;
+  }
+}
+
+.main-component__swiper-nav {
+  position: absolute;
+  top: 50%;
+  width: 1474px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-component__swiper-nav-btn {
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  user-select: none;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rotate-arrow-btn {
+  transform: rotate(180deg);
+  box-shadow: 0 -8px 8px -8px hsl(0 0% 0% / 0.7);
+}
+
+.main-arrow-btn {
+  box-shadow: 0 8px 8px -8px hsl(0 0% 0% / 0.7);
+}
+
+.arrow-btn-disabled {
+  opacity: 0;
+}

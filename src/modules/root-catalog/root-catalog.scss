@@ -1,0 +1,137 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.root-catalog {
+  &__body {
+    main {
+      padding: 27px 0 100px;
+    }
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-radius: 12px;
+    border: 1px solid rgba(232, 227, 222, 1);
+  }
+
+  &__item {
+    padding: 28px 32px;
+
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+
+    &:nth-child(1) {
+      border-bottom: 0.8px solid rgba(237, 237, 237, 1);
+      border-right: 0.8px solid rgba(237, 237, 237, 1);
+    }
+
+    &:nth-child(2) {
+      border-bottom: 0.8px solid rgba(237, 237, 237, 1);
+      border-right: 0.8px solid rgba(237, 237, 237, 1);
+    }
+
+    &:nth-child(3) {
+      border-bottom: 0.8px solid rgba(237, 237, 237, 1);
+    }
+
+    &:nth-child(4) {
+      border-right: 0.8px solid rgba(237, 237, 237, 1);
+    }
+
+    &:nth-child(5) {
+      border-right: 0.8px solid rgba(237, 237, 237, 1);
+    }
+
+    &-footer {
+      a {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        align-items: center;
+
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: rgba(67, 134, 57, 1);
+
+        transition: all 0.3s ease;
+
+        svg path {
+          transition: all 0.3s ease;
+        }
+
+        &:hover {
+          color: rgba(117, 184, 107, 1);
+
+          svg path {
+            stroke: rgba(117, 184, 107, 1);
+          }
+        }
+      }
+    }
+
+    &-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      p {
+        color: rgba(26, 26, 26, 1);
+        font-size: 24px;
+        line-height: 26px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+      }
+
+      span {
+        color: rgba(156, 154, 155, 1);
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+      }
+    }
+
+    &-links {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-link {
+      padding: 4px 0;
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: rgba(59, 64, 70, 1);
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: rgba(117, 184, 107, 1);
+      }
+    }
+
+    &-photo {
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 104px;
+      min-width: 96px;
+      max-height: 104px;
+      max-width: 96px;
+    }
+
+    &-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+}

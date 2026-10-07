@@ -1,0 +1,14 @@
+@layer base {
+  :root {
+    --shadow-soft: 0 4px 10px 4px hsl(215 25% 15% / 0.1);
+    --shadow-soft-accent: 0 2px 10px -2px hsla(219, 100%, 50%, 0.3);
+  }
+
+  .dark {
+    --shadow-soft: 0 2px 10px -2px hsl(0 0% 0% / 0.3);
+  }
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}

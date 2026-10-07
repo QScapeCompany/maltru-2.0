@@ -1,0 +1,60 @@
+$font-manrope-400: 'Manrope', sans-serif;
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+$font-manrope-500: 'Manrope', sans-serif;
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+$font-manrope-600: 'Manrope', sans-serif;
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+$font-manrope-700: 'Manrope', sans-serif;
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+$font-inter-400: 'Inter-Regular', sans-serif;
+
+@font-face {
+  font-family: 'Inter-Regular';
+  src: url('../assets/fonts/Inter-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+$font-inter-600: 'Inter-Semi-bold', sans-serif;
+
+@font-face {
+  font-family: 'Inter-Semi-bold';
+  src: url('../assets/fonts/Inter-SemiBold.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/*BASIC STYLE*/
+
+$color-accent: rgba(117, 184, 107, 1);
+$color-text-desc: #3B4046;
+$color-text-title: #191919;
+$color-disabled: #CBCBCB;

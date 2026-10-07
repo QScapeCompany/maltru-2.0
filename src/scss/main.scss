@@ -1,0 +1,31 @@
+@use "tailwind";
+@use "../reused-scss/_main.scss";
+@use "../reused-scss/global.scss";
+@use "../reused-scss/media.scss";
+@use "../modules/header/header.scss";
+@use "../modules/footer/footer.scss";
+
+@use "../modules/header-nav/header-nav.scss";
+@use "../modules/subscribe-newsletter/subscribe-newsletter.scss";
+@use "../modules/nav/nav.scss";
+
+@use "../modules/main/main-big-swiper";
+@use "../modules/main-what-need/main-what-need";
+@use "../modules/main-products/main-products.scss";
+@use "../modules/main-compilations/main-compilations.scss";
+@use "../modules/main-popular/main-popular.scss";
+@use "../modules/main-school/main-school.scss";
+@use "../modules/main-recipes/main-recipes.scss";
+@use "../modules/main-why/main-why.scss";
+
+@use "../modules/root-catalog/root-catalog.scss";
+
+@use "../modules/catalog/catalog.scss";
+
+@use "../modules/card/card.scss";
+@use "../modules/recipes-card/recipes-card.scss";
+
+/*
+1. МОДАЛКИ ПЕРВОГО УРОВНЯ - В HEADER, ИМЕЮТ Z-INDEX: 5
+
+*/

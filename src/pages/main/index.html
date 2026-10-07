@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Главная страница" />
+
+    <title>Главная</title>
+
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+
+  <body class="main__body">
+    @@include("../../modules/header/header.html")
+    @@include("../../modules/header-nav/header-nav.html")
+    @@include("../../modules/nav/nav.html")
+
+    <main class="main">
+      <div class="section__container gap-def">
+        @@include("../../modules/main/main.html")
+        @@include("../../modules/main-what-need/main-what-need.html")
+        @@include("../../modules/main-products/main-products.html")
+        @@include("../../modules/main-compilations/main-compilations.html")
+        @@include("../../modules/main-popular/main-popular.html")
+        @@include("../../modules/main-school/main-school.html")
+        @@include("../../modules/main-recipes/main-recipes.html")
+        @@include("../../modules/main-recomend/main-recomend.html")
+        @@include("../../modules/main-why/main-why.html")
+      </div>
+    </main>
+
+    @@include("../../modules/subscribe-newsletter/subscribe-newsletter.html")
+    @@include("../../modules/footer/footer.html")
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

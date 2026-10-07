@@ -1,0 +1,79 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.main-school {
+  &__container {
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__content {
+    position: absolute;
+    padding: 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    span {
+      margin-top: 18px;
+      width: 476px;
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: rgba(59, 64, 70, 1);
+    }
+
+    button {
+      padding: 13px 71.5px;
+      width: max-content;
+      margin-top: 26px;
+    }
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  &__item {
+    padding: 20px;
+    height: auto;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    gap: 36px;
+    display: flex;
+    flex-direction: column;
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      p {
+        font-size: 24px;
+        line-height: 26px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: rgba(25, 25, 25, 1);
+      }
+
+      span {
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: rgba(59, 64, 70, 1);
+      }
+    }
+  }
+}

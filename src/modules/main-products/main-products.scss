@@ -1,0 +1,31 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.main-products {
+  position: relative;
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  &__swiper {
+    overflow: hidden;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .main-component__swiper-nav {
+    top: 45% !important;
+  }
+}
+
+.main-recomend__swiper {
+  overflow: hidden;
+}
+
+.main-recomend {
+  padding-bottom: 32px;
+}

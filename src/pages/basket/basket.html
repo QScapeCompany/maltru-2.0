@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Главная страница" />
+
+  <title>Корзина</title>
+
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body class="basket__body">
+@@include("../../modules/header/header.html")
+@@include("../../modules/header-nav/header-nav.html")
+@@include("../../modules/nav/nav.html")
+
+<main class="main">
+  <div class="section__container gap-def">
+    @@include("../../modules/basket/basket.html")
+
+    <section class="main-products def-section">
+      <div class="main-products__container max-width__container">
+        <p class="title-def">
+          Вам может понравится
+        </p>
+
+        <div class="main-products__swiper swiper">
+          <div class="main-products__items swiper-wrapper">
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card.html')
+            </div>
+
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card-status-two.html')
+            </div>
+
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card-status-three.html')
+            </div>
+
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card-status-four.html')
+            </div>
+
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card.html')
+            </div>
+
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card.html')
+            </div>
+
+            <div class="main-products__item swiper-slide">
+              @@include('../../modules/card/card.html')
+            </div>
+          </div>
+
+          <div class="main-component__swiper-nav">
+            <div class="main-products__prev-main main-component__swiper-nav-btn rotate-arrow-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 18L15 12L9 6" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="main-products__next-main main-component__swiper-nav-btn main-arrow-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 18L15 12L9 6" stroke="#191919" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+@@include("../../modules/footer/footer.html")
+
+<script src="../js/main.js"></script>
+</body>
+</html>

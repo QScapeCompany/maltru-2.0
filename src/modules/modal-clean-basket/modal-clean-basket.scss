@@ -1,0 +1,70 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-clean-basket {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  top: 0;
+  left: 0;
+  align-items: center;
+  justify-content: center;
+  display: none;
+
+  &__container {
+    padding: 44px 44px 48px;
+    width: 552px;
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 14px;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+  }
+
+  &__title {
+    font-size: 24px;
+    line-height: 26px;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: rgba(26, 26, 26, 1);
+  }
+
+  &__subtitle {
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: rgba(59, 64, 70, 1);
+    margin-top: 18px;
+  }
+
+  &__footer {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 64px;
+  }
+
+  .btn-green {
+    padding: 13px 0;
+    width: 100%;
+  }
+
+  .btn-border{
+    padding: 13px 0;
+    width: 100%;
+  }
+}

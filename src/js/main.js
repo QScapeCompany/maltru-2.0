@@ -31,10 +31,21 @@ import { updateRange } from "../modules/catalog/update-range.js";
 import { catalogSelect } from "../modules/catalog/catalog-select.js";
 import { circleSwap } from "../modules/catalog/circle-swap.js";
 import { filtersAccordion } from "../modules/catalog/modal-filters-accordion.js";
+import { basketPromoShowArrow } from "../modules/basket/basket-promo-show-arrow.js";
+import { basketPromoDelete } from "../modules/basket/basket-promo-delete.js";
+import { circleSwapBasket } from "../modules/basket/circle-swap-basket.js";
+import { modalBonusDeductOpen } from "../modules/modal-bonus-deduct/modal-bonus-deduct-open.js";
+import {
+  basketHoverBonus,
+  openModalBonus,
+} from "../modules/basket/open-modal-bonus.js";
+import { basketAccordion } from "../modules/basket/basket-accordion.js";
+import { modalCleanBasketOpen } from "../modules/modal-clean-basket/modal-clean-basket-open.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
+  const isBasketPage = document.body.classList.contains("basket__body");
 
   openModalTown();
   openModalBuy();
@@ -89,5 +100,16 @@ document.addEventListener("DOMContentLoaded", function () {
     catalogSelect();
     circleSwap();
     filtersAccordion();
+  }
+
+  if (isBasketPage) {
+    basketPromoShowArrow();
+    basketPromoDelete();
+    circleSwapBasket();
+    modalBonusDeductOpen();
+    mainProducts();
+    basketHoverBonus();
+    basketAccordion();
+    modalCleanBasketOpen();
   }
 });

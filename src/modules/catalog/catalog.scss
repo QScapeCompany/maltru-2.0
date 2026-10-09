@@ -1,18 +1,13 @@
 @use "../../reused-scss/vars.scss" as *;
 
 .catalog {
-
   &__body {
     main {
-      padding: 25px 0 100px;
+      padding: 0 0 100px;
     }
 
-    .section__def-header-nav {
-      margin-bottom: 26px;
-    }
-
-    .section__def-header-nav-subtitle {
-      margin-top: 17px;
+    .catalog {
+      margin-top: -78px;
     }
   }
   &-filters__title {

@@ -43,12 +43,19 @@ h6 {
 .section__def-header {
   display: flex;
   flex-direction: column;
+  padding-top: 41px;
+  padding-bottom: 6px;
 
   &-link {
     color: rgba(156, 154, 155, 1);
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: rgba(87, 154, 77, 1);
+    }
 
     &-active {
-      color: rgba(25, 25, 25, 1);
+      color: rgba(25, 25, 25, 1) !important;
     }
   }
 
@@ -57,10 +64,10 @@ h6 {
     flex-direction: row;
     align-items: center;
     gap: 6px;
-    margin-bottom: 33px;
+    margin-bottom: 20px;
 
     &-subtitle {
-      margin-top: 28px;
+      margin-top: 14px;
       color: rgba(59, 64, 70, 1);
       font-size: 16px;
       line-height: 20px;
@@ -69,9 +76,10 @@ h6 {
     }
 
     a {
-      font-size: 14px;
-      line-height: 18px;
+      font-size: 12px;
+      line-height: 16px;
       font-family: $font-manrope-400;
+      font-weight: 400;
     }
 
     p {

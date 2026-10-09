@@ -28,10 +28,14 @@
 
 @use "../modules/modal-clean-basket/modal-clean-basket.scss";
 
+@use "../modules/catalog-card/catalog-card.scss";
+
+@use "../modules/modal-catalog-card-mini/modal-catalog-card-mini.scss";
+
 @use "../modules/card/card.scss";
 @use "../modules/recipes-card/recipes-card.scss";
 
 /*
 1. МОДАЛКИ ПЕРВОГО УРОВНЯ - В HEADER, ИМЕЮТ Z-INDEX: 5
-
+1. МОДАЛКИ ВТОРОГО УРОВНЯ - С ФОНОМ ЧЁРНЫМ, ИМЕЮТ Z-INDEX: 20
 */

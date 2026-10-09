@@ -41,11 +41,16 @@ import {
 } from "../modules/basket/open-modal-bonus.js";
 import { basketAccordion } from "../modules/basket/basket-accordion.js";
 import { modalCleanBasketOpen } from "../modules/modal-clean-basket/modal-clean-basket-open.js";
+import { cardSwiper } from "../modules/catalog-card/card-swiper.js";
+import { descChangeText } from "../modules/catalog/desc-change-content.js";
+import { modalCatalogCardMini } from "../modules/modal-catalog-card-mini/modal-catalog-card-mini.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
+  const isCatalogCardPage =
+    document.body.classList.contains("catalog-card__body");
 
   openModalTown();
   openModalBuy();
@@ -111,5 +116,13 @@ document.addEventListener("DOMContentLoaded", function () {
     basketHoverBonus();
     basketAccordion();
     modalCleanBasketOpen();
+  }
+
+  if (isCatalogCardPage) {
+    cardSwiper();
+    descChangeText();
+    mainProducts();
+    swiperMainRecipesAll();
+    modalCatalogCardMini();
   }
 });

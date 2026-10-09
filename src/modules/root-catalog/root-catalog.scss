@@ -3,7 +3,11 @@
 .root-catalog {
   &__body {
     main {
-      padding: 27px 0 100px;
+      padding: 0 0 100px;
+    }
+
+    .root-catalog {
+      margin-top: -56px;
     }
   }
 

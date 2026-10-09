@@ -3,7 +3,11 @@
 .basket {
   &__body {
     main {
-      padding: 18px 0 100px;
+      padding: 0 0 100px;
+    }
+
+    .basket {
+      margin-top: -72px;
     }
   }
   &__container {

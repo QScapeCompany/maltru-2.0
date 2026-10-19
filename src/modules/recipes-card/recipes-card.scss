@@ -149,6 +149,11 @@
       line-height: 18px;
       font-weight: 600;
       font-family: $font-manrope-600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border: 1px solid $color-accent;
+      }
     }
   }
 }

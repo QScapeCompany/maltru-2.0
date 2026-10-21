@@ -7,6 +7,15 @@ $font-manrope-400: 'Manrope', sans-serif;
   font-style: normal;
 }
 
+$font-manrope-400-600: 'Manrope-trans', sans-serif;
+
+@font-face {
+  font-family: 'Manrope-trans';
+  src: url('../assets/fonts/Manrope.ttf') format('truetype');
+  font-weight: 400 600;
+  font-style: normal;
+}
+
 $font-manrope-500: 'Manrope', sans-serif;
 
 @font-face {

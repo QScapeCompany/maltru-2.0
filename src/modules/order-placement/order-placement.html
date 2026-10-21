@@ -1,0 +1,293 @@
+<section class="order-placement def-section">
+  <div class="order-placement__container max-width__container">
+    <div class="order-placement__left">
+      <!-- ФОРМА -->
+      <form
+        class="order-placement__form"
+        action="/order"
+        method="post"
+        novalidate
+      >
+        <div class="order-placement__items">
+
+          <!-- 1. ПОЛУЧЕНИЕ ЗАКАЗА -->
+          <div class="order-placement__item">
+            <div class="order-placement__item-header">
+              <p>Получение заказа</p>
+            </div>
+
+            <div class="order-placement__item-body">
+              <div class="order-placement__town-title">
+                <p>
+                  Город: <span>Москва</span>
+                </p>
+
+                <button type="button">
+                  Изменить
+                </button>
+              </div>
+
+              <!-- Скрытое поле для города -->
+              <input type="hidden" name="city" value="Москва">
+
+              <!-- СПОСОБ ПОЛУЧЕНИЯ (radio, один вариант) -->
+              <div class="order-placement__town-deliverys">
+                <label class="order-placement__town-delivery order-placement__town-delivery-active">
+                  <input
+                    type="radio"
+                    name="delivery_method"
+                    value="pickup_self"
+                    checked
+                    hidden
+                  >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_929_6695)">
+                      <path d="M1 5.99992L7 1.33325L13 5.99992V13.3333C13 13.6869 12.8595 14.026 12.6095 14.2761C12.3594 14.5261 12.0203 14.6666 11.6667 14.6666H2.33333C1.97971 14.6666 1.64057 14.5261 1.39052 14.2761C1.14048 14.026 1 13.6869 1 13.3333V5.99992Z" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                      <path d="M5 14.6667V8H9V14.6667" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                    </g>
+                  </svg>
+                  <div class="order-placement__town-delivery-body">
+                    <p>Заберу сам</p>
+                    <span>Со склада или ПВЗ</span>
+                  </div>
+                </label>
+
+                <label class="order-placement__town-delivery">
+                  <input type="radio" name="delivery_method" value="courier" hidden>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_929_6705)">
+                      <path d="M2.16479 2H10.35C10.6977 2 10.9796 2.2819 10.9796 2.62963V9.55557C10.9796 9.9033 10.6977 10.1852 10.35 10.1852H2.16479C1.81705 10.1852 1.53516 9.9033 1.53516 9.55557V2.62963C1.53516 2.2819 1.81705 2 2.16479 2Z" stroke-width="0.944446" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                      <path d="M10.9785 4.20361H13.497L15.3859 7.35177V9.87029H10.9785V4.20361Z" stroke-width="0.944446" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                      <path d="M5.94308 11.7594C5.94308 12.6287 5.23834 13.3335 4.369 13.3335C3.49966 13.3335 2.79492 12.6287 2.79492 11.7594C2.79492 10.89 3.49966 10.1853 4.369 10.1853C5.23834 10.1853 5.94308 10.89 5.94308 11.7594Z" stroke-width="0.944446" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                      <path d="M14.1267 11.7594C14.1267 12.6287 13.4219 13.3335 12.5526 13.3335C11.6833 13.3335 10.9785 12.6287 10.9785 11.7594C10.9785 10.89 11.6833 10.1853 12.5526 10.1853C13.4219 10.1853 14.1267 10.89 14.1267 11.7594Z" stroke-width="0.944446" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                    </g>
+                  </svg>
+                  <div class="order-placement__town-delivery-body">
+                    <p>Доставка по адресу</p>
+                    <span>Курьером</span>
+                  </div>
+                </label>
+
+                <label class="order-placement__town-delivery">
+                  <input type="radio" name="delivery_method" value="transport_company" hidden>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 6.26664L4 2.80664" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                    <path d="M13 10.6667V5.33335C12.9998 5.09953 12.938 4.86989 12.821 4.66746C12.704 4.46503 12.5358 4.29692 12.3333 4.18002L7.66667 1.51335C7.46397 1.39633 7.23405 1.33472 7 1.33472C6.76595 1.33472 6.53603 1.39633 6.33333 1.51335L1.66667 4.18002C1.46418 4.29692 1.29599 4.46503 1.17897 4.66746C1.06196 4.86989 1.00024 5.09953 1 5.33335V10.6667C1.00024 10.9005 1.06196 11.1301 1.17897 11.3326C1.29599 11.535 1.46418 11.7031 1.66667 11.82L6.33333 14.4867C6.53603 14.6037 6.76595 14.6653 7 14.6653C7.23405 14.6653 7.46397 14.6037 7.66667 14.4867L12.3333 11.82C12.5358 11.7031 12.704 11.535 12.821 11.3326C12.938 11.1301 12.9998 10.9005 13 10.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                    <path d="M1.17969 4.63989L6.99969 8.00656L12.8197 4.63989" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                    <path d="M7 14.72V8" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                  </svg>
+                  <div class="order-placement__town-delivery-body">
+                    <p>Транспортная компания</p>
+                    <span>Менеджер Грейнрус подберёт ТК</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- ТИП САМОВЫВОЗА (radio, показывается только для pickup_self) -->
+              <div class="order-placement__town-selfs">
+                <label class="order-placement__town-self order-placement__town-self-active">
+                  <input
+                    type="radio"
+                    name="pickup_type"
+                    value="warehouse"
+                    checked
+                    hidden
+                  >
+                  Самовывоз со склада
+                </label>
+
+                <label class="order-placement__town-self">
+                  <input type="radio" name="pickup_type" value="pvz" hidden>
+                  Самовывоз из ПВЗ партнёра
+                </label>
+              </div>
+
+              <!-- МЕСТО ПОЛУЧЕНИЯ -->
+              <div class="order-placement__town-receipt">
+                <p class="order-placement__town-receipt-title">Место получения:</p>
+
+                <!-- Скрытое поле для выбранного склада/ПВЗ -->
+                <input
+                  type="hidden"
+                  name="pickup_point"
+                  value=""
+                  data-pickup-point-input
+                >
+
+                <div class="order-placement__town-receipt-not">
+                  <span class="order-placement__town-receipt-desc">
+                    Выберите удобный склад
+                  </span>
+                  <button type="button" class="btn-border">
+                    Выбрать склад
+                  </button>
+                </div>
+
+                <!-- Блок выбранного склада (по умолчанию скрыт) -->
+                <div class="order-placement__town-receipt-selected">
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. ПОЛУЧАТЕЛЬ -->
+          <div class="order-placement__item">
+            <div class="order-placement__item-header">
+              <p>Получатель</p>
+            </div>
+
+            <div class="order-placement__item-body">
+              <div class="order-placement__recipient">
+                <span>Данные необходимы для оформления заказа</span>
+
+                <button type="button" class="btn-green" data-login>
+                  Войти или зарегистрироваться
+                </button>
+
+                <input type="hidden" name="recipient_id" value="">
+                <input type="hidden" name="recipient_name" value="">
+                <input type="hidden" name="recipient_phone" value="">
+                <input type="hidden" name="recipient_email" value="">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. СПОСОБ ОПЛАТЫ -->
+          <div class="order-placement__item">
+            <div class="order-placement__item-header">
+              <p>Способ оплаты</p>
+            </div>
+
+            <div class="order-placement__item-body">
+              <div class="order-placement__ways">
+                <div class="order-placement__way">
+                  <div class="checkbox">
+                    <label class="filter-param-label">
+                      <input
+                        type="checkbox"
+                        name="payment_method"
+                        value="yookassa_online"
+                        checked
+                      >
+                      <span class="checkbox-circle">
+                      <span class="checkbox-dot"></span>
+                    </span>
+                      <span class="filter-param-text" title="Онлайн-оплата через ЮKassa">
+                      <span>Онлайн-оплата через ЮKassa</span>
+
+                      <p>
+                        Банковская карта, СБП, электронные кошельки
+                      </p>
+                    </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="order-placement__way">
+                  <div class="checkbox">
+                    <label class="filter-param-label">
+                      <input type="checkbox" name="payment_method" value="invoice">
+                      <span class="checkbox-circle">
+                      <span class="checkbox-dot"></span>
+                    </span>
+                      <span class="filter-param-text" title="Онлайн-оплата через ЮKassa">
+                      <span>По реквизитам / счёту для юридических лиц</span>
+
+                      <p>
+                        Банковский перевод по выставленному счёту
+                      </p>
+                    </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. КОММЕНТАРИЙ -->
+          <div class="order-placement__item">
+            <div class="order-placement__item-header">
+              <p>Комментарий к заказу</p>
+            </div>
+
+            <div class="order-placement__item-body">
+              <div class="order-placement__comment">
+                <textarea name="comment" id="order-comment" placeholder="Укажите дополнительные пожелания к заказу — способ связи, удобное время звонка или любые другие уточнения" rows="6"></textarea>
+
+                <p>Это поле необязательное</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="order-placement__buy">
+      <div class="order-placement__buy-header">
+        <p>
+          Ваш заказ
+        </p>
+
+        <div class="order-placement__buy-header-desc">
+          <span>
+            6 товаров
+          </span>
+          <svg width="4" height="4" viewBox="0 0 4 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="2" cy="2" r="2" fill="#9C9A9B"/>
+          </svg>
+          <span>
+            Общий вес 5,1 кг
+          </span>
+        </div>
+      </div>
+
+      <div class="order-placement__buy-items">
+        <div class="order-placement__buy-item">
+          <p>
+            2 товара
+          </p>
+
+          <span>
+            4 108 ₽
+          </span>
+        </div>
+
+        <div class="order-placement__buy-item">
+          <p>
+            2 товара
+          </p>
+
+          <span class="color-raspberry">
+            4 108 ₽
+          </span>
+        </div>
+      </div>
+
+      <div class="order-placement__buy-footer">
+        <div class="order-placement__buy-footer-price">
+          <p>
+            Итого
+          </p>
+          <span>
+            3 542 ₽
+          </span>
+        </div>
+
+        <button class="btn-green-disabled">
+          Оформить заказ
+        </button>
+
+        <p class="order-placement__buy-footer-price-info">
+          Заполните обязательные данные для оформления заказа
+        </p>
+      </div>
+
+      <div class="order-placement__buy-info">
+        Размещая заказ, я даю согласие на обработку моих
+        персональных данных в соответствии с Политикой
+        конфиденциальности и принимаю Публичную оферту ООО «Грейнрус»
+      </div>
+    </div>
+  </div>
+</section>

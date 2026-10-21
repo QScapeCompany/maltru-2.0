@@ -1,0 +1,400 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.map {
+  &__container {
+    position: relative;
+    margin: 125px 0 125px 0;
+
+    img {
+      height: auto;
+      object-fit: cover;
+    }
+
+    &-overlay {
+      position: absolute;
+      width: 20vw;
+      height: 16vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: start;
+      bottom: 6%;
+      right: 5.6vw;
+      padding: 40px;
+      z-index: 9;
+
+      .more-detailed {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+#map {
+  margin-top: 20px;
+  width: 100%;
+  height: 74vh;
+}
+
+.ymaps3x0--main-engine-container {
+  filter: grayscale(100%) contrast(1) !important;
+}
+
+.ymaps3x0--marker {
+  filter: grayscale(0%) contrast(1.2);
+}
+
+.yandex-marker {
+  filter: grayscale(0%) contrast(1.2);
+}
+
+.marker-modal__name {
+  margin-top: 13px;
+}
+
+.marker-modal__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.marker-modal__info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: 0.04rem;
+  gap: 4px;
+}
+
+.marker-modal__town {
+  margin-bottom: 14px;
+}
+
+.marker__svg {
+  z-index: 100;
+}
+
+.ymaps3x0--map-copyrights {
+  display: none !important;
+}
+
+/* Стили для модального окна метки */
+.marker-modal {
+  display: flex;
+  position: relative;
+  pointer-events: none;
+  transform: translate(-56%, -100%);
+  bottom: 70px;
+  margin-bottom: 5px;
+
+  .btn-green {
+    padding: 13px 0;
+    width: 100%;
+    margin-top: 12px;
+  }
+}
+
+.yandex-marker {
+  // Убедитесь, что эти стили совпадают с теми, что в JS
+  cursor: pointer;
+  position: relative;
+  transform: translate(-50%, -100%); // Центрирование относительно точки
+  pointer-events: auto;
+}
+
+// Специфичные стили для контейнера маркеров Яндекс
+.ymaps3x0--marker {
+  // Сброс стилей Яндекс, которые могут конфликтовать
+  all: initial;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+// Стили для балуна (должны быть отдельно от меток)
+.balloon {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: none;
+
+  .marker-modal__content {
+    pointer-events: auto;
+  }
+}
+
+.marker-modal.active {
+  display: block;
+}
+
+.marker-modal__content {
+  background: #FFFFFF;
+  box-shadow: 0 4px 10px 4px hsl(215 25% 15% / 0.1);
+  padding: 16px;
+  max-width: 330px;
+  width: max-content;
+  border-radius: 12px;
+  min-width: 330px;
+  position: relative;
+  pointer-events: auto;
+  animation: modalFadeIn 0.3s ease;
+
+  &-name-delivery {
+    max-height: 62px;
+    img {
+      height: 100%;
+      width: auto;
+    }
+  }
+}
+
+.marker-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 6.11px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #ffffff;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.ymaps3x0--controls {
+  z-index: 9 !important;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.marker-modal.active::before {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.balloon {
+  width: max-content;
+  height: auto;
+  padding: 25px;
+  z-index: 1;
+}
+
+.cities-popup-modal {
+  position: fixed !important;
+}
+
+.cities-popup, .cities-popup-modal {
+  position: absolute;
+  display: none;
+  z-index: 51;
+  min-width: 30vw;
+  align-items: center;
+  justify-content: center;
+  background-color: #1B2D3B;
+  bottom: 10%;
+  right: 9vw;
+  height: auto;
+  width: max-content;
+
+  padding: 30px 40px 60px 40px;
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #ffffff;
+    transition: all 0.2s ease;
+    z-index: 2;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    &-tab {
+      padding: 12px 24px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+      border-radius: 60px;
+
+      &:hover {
+
+      }
+    }
+
+    &-tab-active {
+      background-color: $color-accent;
+    }
+  }
+
+  &__container {
+    display: flex;
+    white-space: wrap;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  &__towns {
+    display: flex;
+    gap: 30px;
+    flex-direction: row;
+    white-space: wrap;
+  }
+
+  &__column {
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+    max-width: 15vw;
+  }
+
+  &__town {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: baseline;
+    height: max-content;
+
+    &-abbreviation {
+      color: $color-accent;
+    }
+
+    &-items {
+      color: $color-accent;
+      gap: 15px;
+      display: flex;
+      flex-direction: column;
+
+      &__li {
+        line-height: 120%;
+        transition: color 0.3s ease;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+// Стили для кнопок зума Яндекс Карт 3.0
+.ymaps3--zoom-control {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 0;
+  overflow: hidden;
+
+  .ymaps3x0--control-button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 0 !important;
+    background: white;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #f5f5f5;
+    }
+
+    // Стили для кнопки "+"
+    .ymaps3--zoom-control__in {
+
+      border-radius: 0 !important;
+      &::before, &::after {
+        content: '';
+        position: absolute;
+        background: #000;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      &::before {
+        width: 14px;
+        height: 2px;
+      }
+
+      &::after {
+        width: 2px;
+        height: 14px;
+      }
+    }
+
+    // Стили для кнопки "-"
+    .ymaps3--zoom-control__out {
+      &::before {
+        content: '';
+        position: absolute;
+        background: #000;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 14px;
+        height: 2px;
+      }
+    }
+  }
+}
+
+.ymaps3--marker {
+  z-index: 1 !important;
+}
+
+.marker-modal__body {
+  margin-top: 12px;
+}
+
+.marker-modal__address {
+  font-size: 14px;
+  line-height: 18px;
+  font-family: $font-manrope-400;
+  font-weight: 600;
+  color: #191919;
+  text-align: left;
+}
+
+.marker-modal__schedule {
+  margin-top: 4px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 16px;
+  font-family: $font-manrope-400;
+  font-weight: 400;
+  color: #3B4046;
+}
+
+.marker-modal__delivery-time {
+  margin-top: 8px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 18px;
+  font-family: $font-manrope-600;
+  font-weight: 600;
+  color: #191919;
+}

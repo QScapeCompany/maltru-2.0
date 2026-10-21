@@ -1,0 +1,479 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.order-placement {
+  margin-top: -72px;
+  &__container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 31px;
+    padding-bottom: 100px;
+  }
+
+  &__left {
+    min-width: 950px;
+  }
+
+  &__items {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__item {
+    border: 0.89px solid #E5E7EB;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    &-header {
+      padding: 18px 24px;
+      border-bottom: 0.89px solid #F3F4F6;
+
+      p {
+        font-size: 20px;
+        line-height: 24px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #191919;
+      }
+    }
+
+    &-body {
+      padding: 0 24px 20px;
+    }
+  }
+
+  &__town-title {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    gap: 14px;
+
+    p {
+      font-size: 16px;
+      line-height: 20px;
+      display: flex;
+      align-items: center;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+      color: #9C9A9B;
+
+      span {
+        font-size: 16px;
+        line-height: 18px;
+        font-weight: 600;
+        font-family: $font-manrope-600;
+        color: #1A1A1A;
+        margin-left: 4px;
+      }
+    }
+
+    button {
+      font-size: 12px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      line-height: 16px;
+      color: #579A4D;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__town-deliverys {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  &__town-delivery {
+    border: 1px solid #E5E7EB;
+    padding: 14px 16px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      border: 1px solid #75B86B;
+    }
+
+    &-active {
+      border: 1px solid #75B86B;
+    }
+
+    &-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      p {
+        font-size: 16px;
+        line-height: 18px;
+        font-weight: 600;
+        color: #1A1A1A;
+        font-family: $font-manrope-600;
+      }
+
+      span {
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        color: #9C9A9B;
+        font-family: $font-manrope-400;
+      }
+    }
+  }
+
+  &__town-selfs {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: start;
+    margin-top: 24px;
+  }
+
+  &__town-self {
+    border: 1px solid #E5E7EB;
+    width: max-content;
+    border-radius: 7px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    font-size: 16px;
+    line-height: 18px;
+    font-family: $font-manrope-400-600;
+    font-weight: 400;
+    color: #191919;
+
+    &:hover {
+      border: 1px solid #75B86B;
+      font-weight: 600;
+    }
+
+    &-active {
+      border: 1px solid #75B86B;
+    }
+  }
+
+  &__town-receipt {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    gap: 12px;
+
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A212B;
+    }
+
+    &-not {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      span {
+        color: #9CA3AF;
+        font-family: $font-manrope-400;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+      }
+
+      button {
+        padding: 13px 86.5px;
+        width: max-content;
+      }
+    }
+  }
+
+  &__recipient {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    span {
+      color: #9CA3AF;
+      font-family: $font-manrope-400;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+    }
+
+    button {
+      width: max-content;
+      padding: 13px 22.5px;
+    }
+  }
+
+  &__ways {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__way {
+    border-bottom: 1px solid #F3F4F6;
+    padding: 12px 0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .checkbox {
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+
+    .checkbox-circle {
+      top: 20px;
+      right: 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.78px solid #CBCCD0;
+      background-color: transparent;
+      display: flex;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    // Точка внутри кружка
+    .checkbox-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #2D6A3F;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    &.active {
+      .checkbox-dot {
+        opacity: 1;
+      }
+
+      .checkbox-circle {
+        border: 1px solid #2D6A3F;
+      }
+    }
+
+    input[type="checkbox"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+
+  .filter-param-label {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .filter-param-text {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    gap: 2px;
+    align-items: start;
+
+    span {
+      font-size: 16px;
+      line-height: 18px;
+      font-weight: 600;
+      font-family: $font-manrope-600;
+      color: #191919;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+      color: #9C9A9B;
+    }
+  }
+
+  &__comment {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    textarea {
+      border: 0.89px solid #E5E7EB;
+      background-color: transparent;
+      padding: 12px 14px;
+
+      &::placeholder {
+        font-size: 14px;
+        line-height: 18px;
+        color: #9C9A9B;
+      }
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+      color: #9C9A9B;
+    }
+  }
+
+  &__buy {
+    height: max-content;
+    width: auto;
+    border-radius: 12px;
+    border: 0.89px solid #E5E7EB;
+
+    &-header {
+      border-bottom: 0.89px solid #F3F4F6;
+      padding: 20px 24px 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      p {
+        color: #191919;
+        font-size: 20px;
+        line-height: 24px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+      }
+
+      &-desc {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+
+        span {
+          color: #9C9A9B;
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+        }
+      }
+    }
+
+    &-items {
+      padding: 16px 24px 0;
+      gap: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      &:last-child {
+        border-bottom: 1px solid #E5E7EB;
+        padding-bottom: 15px;
+      }
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #6B7280;
+      }
+
+      span {
+       font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #1A1A1A;
+      }
+    }
+
+    &-footer {
+      padding: 14px 24px 16px;
+
+      &-price {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        p {
+          font-size: 16px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #1A1A1A;
+        }
+
+        span {
+          font-size: 24px;
+          line-height: 26px;
+          font-family: $font-manrope-700;
+          font-weight: 700;
+          color: #191919;
+        }
+
+        &-info {
+          margin-top: 15px;
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #9C9A9B;width: 100%;
+          text-align: center;
+        }
+      }
+      button {
+        width: 100%;
+        padding: 13px;
+        border-radius: 8px;
+        border: 0.5px solid #CBCBCB;
+        background-color: #F8F8F8;
+        margin-top: 23px;
+
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #CBCBCB;
+      }
+    }
+
+    &-info {
+      padding: 12px 24px 61.47px;
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #9C9A9B;
+      border-top: 0.89px solid #F3F4F6;
+    }
+  }
+}

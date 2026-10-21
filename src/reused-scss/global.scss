@@ -59,6 +59,39 @@ h6 {
     }
   }
 
+  &-link {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+
+    a {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      gap: 6px;
+
+      font-size: 14px;
+      line-height: 18px;
+      color: #3B4046;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      transition: all 0.3s ease;
+
+      svg path {
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        color: $color-accent;
+
+        svg path {
+          stroke: $color-accent;
+        }
+      }
+    }
+  }
+
   &-nav {
     display: flex;
     flex-direction: row;

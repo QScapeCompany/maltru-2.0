@@ -83,49 +83,137 @@
                 </label>
               </div>
 
-              <!-- ТИП САМОВЫВОЗА (radio, показывается только для pickup_self) -->
-              <div class="order-placement__town-selfs">
-                <label class="order-placement__town-self order-placement__town-self-active">
+              <div class="order-placement__town-self-def">
+                <!-- ТИП САМОВЫВОЗА (radio, показывается только для pickup_self) -->
+                <div class="order-placement__town-selfs">
+                  <label class="order-placement__town-self">
+                    <input
+                      type="radio"
+                      name="pickup_type"
+                      value="warehouse"
+                      checked
+                      hidden
+                    >
+                    Самовывоз со склада
+                  </label>
+
+                  <label class="order-placement__town-self">
+                    <input type="radio" name="pickup_type" value="pvz" hidden>
+                    Самовывоз из ПВЗ партнёра
+                  </label>
+                </div>
+
+                <!-- МЕСТО ПОЛУЧЕНИЯ -->
+                <div class="order-placement__town-receipt">
+                  <p class="order-placement__town-receipt-title">Место получения:</p>
+
+                  <!-- Скрытое поле для выбранного склада/ПВЗ -->
                   <input
-                    type="radio"
-                    name="pickup_type"
-                    value="warehouse"
-                    checked
-                    hidden
+                    type="hidden"
+                    name="pickup_point"
+                    value=""
+                    data-pickup-point-input
                   >
-                  Самовывоз со склада
-                </label>
 
-                <label class="order-placement__town-self">
-                  <input type="radio" name="pickup_type" value="pvz" hidden>
-                  Самовывоз из ПВЗ партнёра
-                </label>
-              </div>
-
-              <!-- МЕСТО ПОЛУЧЕНИЯ -->
-              <div class="order-placement__town-receipt">
-                <p class="order-placement__town-receipt-title">Место получения:</p>
-
-                <!-- Скрытое поле для выбранного склада/ПВЗ -->
-                <input
-                  type="hidden"
-                  name="pickup_point"
-                  value=""
-                  data-pickup-point-input
-                >
-
-                <div class="order-placement__town-receipt-not">
+                  <div class="order-placement__town-receipt-not">
                   <span class="order-placement__town-receipt-desc">
                     Выберите удобный склад
                   </span>
-                  <button type="button" class="btn-border">
-                    Выбрать склад
-                  </button>
+                    <button type="button" class="btn-border modal-self-pickup-open" data-tab="0">
+                      Выбрать склад
+                    </button>
+                  </div>
+
+                  <!-- Блок выбранного склада (по умолчанию скрыт) -->
+                  <div class="order-placement__town-receipt-selected">
+
+                  </div>
                 </div>
 
-                <!-- Блок выбранного склада (по умолчанию скрыт) -->
-                <div class="order-placement__town-receipt-selected">
+                <!-- МЕСТО ПОЛУЧЕНИЯ -->
+                <div class="order-placement__town-receipt">
+                  <!-- Скрытое поле для выбранного склада/ПВЗ -->
+                  <input
+                    type="hidden"
+                    name="pickup_point"
+                    value=""
+                    data-pickup-point-input
+                  >
 
+                  <div class="order-placement__town-receipt-not">
+                    <img src="../assets/images/order-placement/fon-pvz-choose.svg" alt="">
+                    <button type="button" class="order-placement__town-receipt-btn-pvz-choose modal-self-pickup-open" data-tab="1">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_1122_6359)">
+                          <path d="M14 6.66675C14 11.3334 8 15.3334 8 15.3334C8 15.3334 2 11.3334 2 6.66675C2 5.07545 2.63214 3.54933 3.75736 2.42411C4.88258 1.29889 6.4087 0.666748 8 0.666748C9.5913 0.666748 11.1174 1.29889 12.2426 2.42411C13.3679 3.54933 14 5.07545 14 6.66675Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1A1A"/>
+                          <path d="M10 6.66675C10 7.77132 9.10457 8.66675 8 8.66675C6.89543 8.66675 6 7.77132 6 6.66675C6 5.56218 6.89543 4.66675 8 4.66675C9.10457 4.66675 10 5.56218 10 6.66675Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1A1A"/>
+                        </g>
+                        <defs>
+                          <clipPath id="clip0_1122_6359">
+                            <rect width="16" height="16" fill="white"/>
+                          </clipPath>
+                        </defs>
+                      </svg>
+
+                      Выбрать ПВЗ на карте
+                    </button>
+                  </div>
+
+                  <!-- Блок выбранного склада (по умолчанию скрыт) -->
+                  <div class="order-placement__town-receipt-selected">
+
+                  </div>
+                </div>
+              </div>
+
+              <div class="order-placement__town-self-select">
+                <div class="order-placement__town-self-select-place">
+                  Место получения:
+                </div>
+
+                <div class="order-placement__town-self-select-block">
+                  <div class="order-placement__town-self-select-def-pvz">
+                    <p>
+                      Пункт
+                    </p>
+
+                    <img src="" alt="">
+                  </div>
+
+                  <input type="text" name="pickup_address" class="order-placement__town-self-select-adress" value="" readonly aria-label="Адрес ПВЗ">
+
+                  <input type="text" name="pickup_delivery_time" class="order-placement__town-self-select-delivery-time" value="" readonly aria-label="Срок доставки">
+
+                  <input type="text" name="pickup_price" class="order-placement__town-self-select-price" value="" readonly aria-label="Стоимость">
+
+                  <div class="order-placement__town-self-select-items">
+                    <p class="order-placement__town-self-select-items-title">
+                      2 товара
+                    </p>
+
+                    <div class="order-placement__town-self-select-items-block">
+                      <div class="order-placement__town-self-select-item">
+                        <img src="../images/assets/catalog/catalog-card-mini.png" alt="">
+                      </div>
+                      <div class="order-placement__town-self-select-item">
+                        <img src="../images/assets/catalog/catalog-card-mini.png" alt="">
+                      </div>
+                      <div class="order-placement__town-self-select-item">
+                        <img src="../images/assets/catalog/catalog-card-mini.png" alt="">
+                      </div>
+                      <div class="order-placement__town-self-select-item">
+                        <img src="../images/assets/catalog/catalog-card-mini.png" alt="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="order-placement__town-self-select-info">
+                    Когда заказ поступит в ПВЗ, вы получите уведомление
+                  </p>
+
+                  <button class="order-placement__town-self-select-change modal-self-pickup-open" data-tab="1">
+                    Изменить
+                  </button>
                 </div>
               </div>
             </div>

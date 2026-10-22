@@ -10,14 +10,14 @@
   inset: 0;
   align-items: center;
   justify-content: center;
-  display: flex;
+  display: none;
   overflow: hidden;
 
   &__container {
     width: 1510px;
     background-color: #FFFFFF;
     border-radius: 14px;
-    height: 86%;
+    height: 872px;
     padding: 40px;
     position: relative;
     overflow: hidden;
@@ -27,6 +27,7 @@
     position: absolute;
     top: 20px;
     right: 20px;
+    cursor: pointer;
   }
 
   &__header {
@@ -69,7 +70,7 @@
   &__content {
     margin-top: 37.72px;
     overflow-y: auto;
-    height: 87%;
+    height: 82%;
     padding-right: 4px;
     flex-direction: column;
 
@@ -140,10 +141,11 @@
     }
 
     &-body {
-      margin-top: 33px;
       display: flex;
       flex-direction: column;
       gap: 33px;
+      height: 0;
+      overflow: hidden;
     }
   }
 
@@ -306,5 +308,252 @@
   &__choose {
     width: max-content;
     padding: 13px 112.5px;
+  }
+
+  &__content-map {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    justify-content: space-between;
+    gap: 20px;
+    height: 100%;
+  }
+
+  &__left {
+    min-width: 530px;
+    width: 530px;
+    max-width: 530px;
+    gap: 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__right {
+    width: 880px;
+    margin-top: 58px;
+
+    &-footer {
+      right: 0;
+      display: flex;
+      flex-direction: row;
+      gap: 71px;
+      margin-top: 24px;
+      justify-content: end;
+      align-items: center;
+      button {
+        padding: 13px 96px;
+      }
+
+      a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #3B4046;
+
+        transition: all 0.3s ease;
+
+        svg path {
+          transition: all 0.3s ease;
+        }
+
+        &:hover {
+          svg path {
+            stroke: $color-accent;
+          }
+
+          color: $color-accent;
+        }
+      }
+    }
+  }
+
+  &__choose-delivery {
+    display: flex;
+    flex-direction: column;
+
+    &-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      p {
+        font-size: 16px;
+        line-height: 18px;
+        font-weight: 600;
+        font-family: $font-manrope-600;
+        color: #1A212B;
+      }
+      span {
+        margin-left: 15px;
+        font-size: 12px;
+        line-height: 14px;
+        font-weight: 400;
+        font-family: $font-manrope-400;
+        color: #9C9A9B;
+      }
+    }
+
+    &-tabs {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    &-tab {
+      border-radius: 8px;
+      border: 1px solid #CBCBCB;
+      padding: 11.6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      img {
+        width: max-content;
+        height: auto;
+      }
+
+      p {
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        font-family: $font-manrope-400;
+        color: #1A212B;
+      }
+
+      span {
+        font-size: 14px;
+        line-height: 18px;
+        font-weight: 600;
+        font-family: $font-manrope-600;
+        color: #1A212B;
+      }
+
+      &:nth-child(2) {
+        p {
+          margin-top: 3px;
+        }
+      }
+
+      &-active {
+        border: 1px solid #75B86B;
+      }
+
+      &:hover {
+        border: 1px solid #75B86B;
+      }
+    }
+  }
+
+  &__content-point-delivery {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+
+    &-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      p {
+        font-size: 16px;
+        line-height: 18px;
+        font-weight: 600;
+        font-family: $font-manrope-600;
+        color: #1A212B;
+      }
+      span {
+        margin-left:18.5px;
+        font-size: 12px;
+        line-height: 14px;
+        font-weight: 400;
+        font-family: $font-manrope-400;
+        color: #9C9A9B;
+      }
+    }
+
+    &-search {
+      margin-top: 14px;
+
+      .header-nav__search__form-input {
+        border: 1px solid #CBCBCB;
+        width: 100%;
+        border-radius: 8px;
+        padding: 10px;
+        gap: 14px;
+
+        input {
+          font-size: 16px;
+          line-height: 20px;
+
+          &::placeholder {
+            font-size: 16px;
+            line-height: 20px;
+          }
+        }
+      }
+    }
+
+    &-results {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      margin-top: 20px;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    &-result {
+      padding: 16px 17px 16px 16px;
+      border: 1px solid #CBCBCB;
+      border-radius: 8px;
+      cursor: pointer;
+
+      &:hover,
+      &.active {
+        border: 1px solid #75B86B;
+      }
+
+      &-name {
+        font-size: 16px;
+        line-height: 18px;
+        font-weight: 600;
+        font-family: $font-manrope-600;
+        color: #191919;
+      }
+
+      &-work-time {
+        margin-top: 9px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        font-family: $font-manrope-400;
+        color: #3B4046;
+      }
+
+      &-delivery-time {
+        font-size: 14px;
+        line-height: 18px;
+        font-weight: 600;
+        font-family: $font-manrope-600;
+        color: #191919;
+        margin-top: 12px;
+      }
+    }
   }
 }

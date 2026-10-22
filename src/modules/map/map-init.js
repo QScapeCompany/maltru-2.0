@@ -6,6 +6,17 @@ export let placemarkObjects = {};
 
 let placemarks = [];
 let modalTownsPlacemarks = {};
+let renderPlacemarks = () => {};
+let focusPlacemarkById = () => {};
+
+export function setPlacemarks(placemarksData = []) {
+  placemarks = placemarksData;
+  renderPlacemarks();
+}
+
+export function focusPlacemark(id) {
+  focusPlacemarkById(id);
+}
 
 // Функция для парсинга координат из куки
 function parseCoordinatesFromCookie() {
@@ -125,6 +136,8 @@ export function mapInit({
   placemarks: placemarksData = [],
   modalTownsPlacemarks: townsData = {},
   marksLayoutSvg: customMarksLayoutSvg = marksLayoutSvg,
+  onPointSelect = () => {},
+  isPointSelected = () => false,
 } = {}) {
   placemarkObjects = {};
 
@@ -301,6 +314,24 @@ export function mapInit({
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         closeBalloon();
+      });
+    }
+
+    const selectButton = content.querySelector(".btn-green");
+    if (selectButton) {
+      const markSelected = () => {
+        selectButton.textContent = "Выбрано";
+        selectButton.classList.add("btn-green-disabled");
+      };
+
+      if (isPointSelected(markerData)) markSelected();
+
+      selectButton.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (isPointSelected(markerData)) return;
+
+        onPointSelect(markerData);
+        markSelected();
       });
     }
 
@@ -483,6 +514,37 @@ export function mapInit({
 
     return element;
   }
+
+  renderPlacemarks = () => {
+    if (!map) return;
+
+    closeBalloon();
+    Object.values(placemarkObjects).forEach((placemark) =>
+      map.removeChild(placemark),
+    );
+    placemarkObjects = {};
+    createAndAddPlacemarks(placemarks);
+
+    const firstPoint = Object.values(placemarks)[0];
+    if (firstPoint) {
+      map.setLocation({
+        center: firstPoint.coordinatorsPoint.map(Number),
+        zoom: 13,
+        duration: 400,
+      });
+    }
+  };
+
+  focusPlacemarkById = (id) => {
+    if (!map) return;
+
+    const markerId = Object.keys(placemarks).find(
+      (key) => placemarks[key].id === id,
+    );
+    if (markerId === undefined) return;
+
+    openBalloon(markerId, placemarks[markerId].coordinatorsPoint.map(Number));
+  };
 
   // Инициализация карты
   ymaps3.ready.then(initMap);

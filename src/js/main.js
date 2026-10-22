@@ -35,10 +35,7 @@ import { basketPromoShowArrow } from "../modules/basket/basket-promo-show-arrow.
 import { basketPromoDelete } from "../modules/basket/basket-promo-delete.js";
 import { circleSwapBasket } from "../modules/basket/circle-swap-basket.js";
 import { modalBonusDeductOpen } from "../modules/modal-bonus-deduct/modal-bonus-deduct-open.js";
-import {
-  basketHoverBonus,
-  openModalBonus,
-} from "../modules/basket/open-modal-bonus.js";
+import { basketHoverBonus } from "../modules/basket/open-modal-bonus.js";
 import { basketAccordion } from "../modules/basket/basket-accordion.js";
 import { modalCleanBasketOpen } from "../modules/modal-clean-basket/modal-clean-basket-open.js";
 import { cardSwiper } from "../modules/catalog-card/card-swiper.js";
@@ -46,7 +43,21 @@ import { descChangeText } from "../modules/catalog/desc-change-content.js";
 import { modalCatalogCardMini } from "../modules/modal-catalog-card-mini/modal-catalog-card-mini.js";
 import { choosePointCheckbox } from "../modules/order-placement/choose-point-checkbox.js";
 import { tabOpenSelfPickup } from "../modules/modal-self-pickup/recipes-tab.js";
-import { mapInit } from "../modules/map/map-init.js";
+import { modalSelfPickupOpen } from "../modules/modal-self-pickup/modal-self-pickup-open.js";
+import { dopAccordion } from "../modules/modal-self-pickup/dop-accordion.js";
+import {
+  focusPlacemark,
+  mapInit,
+  setPlacemarks,
+} from "../modules/map/map-init.js";
+import {
+  getSelectedPvz,
+  renderPvzResults,
+  selectPvzPoint,
+  tabOpenPvz,
+} from "../modules/modal-self-pickup/pvz-tab.js";
+import { tabOpenSelf } from "../modules/order-placement/self-tab.js";
+import { fillSelfPickupSelect } from "../modules/order-placement/self-pickup-select.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
@@ -80,25 +91,92 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const placemarks = [
+  const placemarksSdek = [
     {
-      id: "moscow-kurskaya", // Уникальный ID салона
-      coordinatorsPoint: ["37.574097", "55.759176"],
-      address:
-        "107140, Россия, Москва, Москва, ул. Верхняя Красносельская, 17А, стр. 1Б, 10",
-      schedule: "Пн–Пт 10:00-21:00, Сб–Вс 10:00–20:00",
-      delivery_time: "2-3 дня",
-      name_delivery: "../assets/images/map/name-delivery.png",
+      id: "sdek-1", // Уникальный ID салона
+      coordinatorsPoint: ["37.6551", "55.7840"],
+      address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
+      schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+      delivery_time: "3-5 дней",
+      name_delivery: "../assets/images/map/name-delivery-four.png",
     },
     {
-      id: "tolyatti-blago", // Уникальный ID салона
-      coordinatorsPoint: ["37.659991", "55.765539"],
-      address:
-        "107140, Россия, Тестовая вторая, Москва, ул. Верхняя Красносельская, 17А, стр. 1Б, 10",
-      schedule: "Пн–Пт 10:00-23:00, Сб–Вс 10:00–15:00",
-      delivery_time: "4-5 дней",
+      id: "sdek-2", // Уникальный ID салона
+      coordinatorsPoint: ["37.6930", "55.7765"],
+      address: "109240, Россия, Москва, ул. Николоямская, 7",
+      schedule: "Пн–Сб 10:00-21:00",
+      delivery_time: "3-5 дней",
+      name_delivery: "../assets/images/map/name-delivery-four.png",
+    },
+    {
+      id: "sdek-3", // Уникальный ID салона
+      coordinatorsPoint: ["37.6284", "55.7313"],
+      address: "115035, Россия, Москва, Садовническая ул., 21",
+      schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
+      delivery_time: "3-5 дней",
+      name_delivery: "../assets/images/map/name-delivery-four.png",
+    },
+  ];
+
+  const placemarksBoxberry = [
+    {
+      id: "boxberry-1", // Уникальный ID салона
+      coordinatorsPoint: ["37.6012", "55.7431"],
+      address: "107996, Россия, Москва, ул. Тверская, 12, стр. 2",
+      schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–18:00",
+      delivery_time: "2-4 дня",
       name_delivery: "../assets/images/map/name-delivery-two.png",
     },
+    {
+      id: "boxberry-2", // Уникальный ID салона
+      coordinatorsPoint: ["37.6187", "55.7512"],
+      address: "107078, Россия, Москва, ул. Покровка, 25",
+      schedule: "Пн–Вс 10:00-22:00",
+      delivery_time: "2-4 дня",
+      name_delivery: "../assets/images/map/name-delivery-two.png",
+    },
+    {
+      id: "boxberry-3", // Уникальный ID салона
+      coordinatorsPoint: ["37.5893", "55.7669"],
+      address: "123056, Россия, Москва, Большая Грузинская ул., 40",
+      schedule: "Пн–Пт 10:00-20:00, Сб 10:00–16:00",
+      delivery_time: "2-4 дня",
+      name_delivery: "../assets/images/map/name-delivery-two.png",
+    },
+  ];
+
+  const placemarksBusiness = [
+    {
+      id: "business-1", // Уникальный ID салона
+      coordinatorsPoint: ["37.5201", "55.6973"],
+      address: "119034, Россия, Москва, Пречистенка ул., 18",
+      schedule: "Пн–Вс 09:00-21:00",
+      delivery_time: "5-7 дней",
+      name_delivery: "../assets/images/map/name-delivery-three.png",
+    },
+    {
+      id: "business-2", // Уникальный ID салона
+      coordinatorsPoint: ["37.5530", "55.7107"],
+      address: "119071, Россия, Москва, Ленинский пр-т, 45",
+      schedule: "Пн–Пт 10:00-20:00, Сб 10:00–15:00",
+      delivery_time: "5-7 дней",
+      name_delivery: "../assets/images/map/name-delivery-three.png",
+    },
+    {
+      id: "business-3", // Уникальный ID салона
+      coordinatorsPoint: ["37.4874", "55.7035"],
+      address: "119571, Россия, Москва, пр-т Вернадского, 86",
+      schedule: "Пн–Вс 08:00-22:00",
+      delivery_time: "5-7 дней",
+      name_delivery: "../assets/images/map/name-delivery-three.png",
+    },
+  ];
+
+  // Порядок совпадает с вкладками служб доставки в modal-self-pickup.html
+  const placemarksByDeliveryTab = [
+    placemarksBoxberry,
+    placemarksSdek,
+    placemarksBusiness,
   ];
 
   const modalTownsPlacemarks = {
@@ -320,12 +398,41 @@ document.addEventListener("DOMContentLoaded", function () {
     choosePointCheckbox();
     const tabsRecipes = tabOpenSelfPickup();
     tabsRecipes.init();
+    const selfPickupModal = modalSelfPickupOpen({
+      showTab: tabsRecipes.showTab,
+    });
+
+    document
+      .querySelector(".modal-self-pickup__right-footer-select")
+      .addEventListener("click", () => {
+        const selected = getSelectedPvz();
+        if (!selected) return;
+
+        fillSelfPickupSelect(selected);
+        selfPickupModal.close();
+      });
 
     setTimeout(() => {
       mapInit({
-        placemarks: placemarks,
+        placemarks: placemarksByDeliveryTab[0],
         modalTownsPlacemarks: modalTownsPlacemarks,
+        onPointSelect: selectPvzPoint,
+        isPointSelected: (point) => getSelectedPvz()?.point.id === point.id,
       });
+
+      // ← инициализируем табы ПВЗ после того, как контент модалки точно в DOM
+      renderPvzResults(placemarksByDeliveryTab, {
+        onCardClick: (point) => focusPlacemark(point.id),
+      });
+
+      dopAccordion();
+
+      const pvzTabs = tabOpenPvz({
+        onChange: (index) => setPlacemarks(placemarksByDeliveryTab[index]),
+      });
+      pvzTabs.init();
     }, 100);
+    const selfTabs = tabOpenSelf();
+    selfTabs.init();
   }
 });

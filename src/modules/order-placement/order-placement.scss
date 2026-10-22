@@ -167,10 +167,144 @@
     }
   }
 
+
+  &__town-self-select {
+    display: none;
+    margin-top: 25px;
+
+    &-place {
+      font-size: 16px;
+      line-height: 18px;
+      font-weight: 600;
+      color: #1A212B;
+      font-family: $font-manrope-600;
+    }
+
+    &-block {
+      padding: 12px 16px;
+      border: 1px solid #75B86B;
+      border-radius: 12px;
+    }
+
+    &-def-pvz {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #191919;
+      }
+    }
+
+    &-adress {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: #191919;
+      font-family: $font-manrope-400;
+    }
+
+    &-delivery-time {
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: #191919;
+      font-family: $font-manrope-400;
+    }
+
+    &-adress {
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: #191919;
+      font-family: $font-manrope-400;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+
+      &-title {
+        font-size: 14px;
+        line-height: 18px;
+        color: #1A212B;
+      }
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+    }
+
+    &-item {
+      border-radius: 8px;
+      border: 1px solid #EDEDED;
+      max-width: 72px;
+      max-height: 72px;
+
+      img {
+        height: 100%;
+        width: auto;
+      }
+    }
+  }
+
+  &__town-self-select input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    outline: none;
+  }
+
+  &__town-receipt-btn-pvz-choose {
+    position: absolute;
+    margin: auto;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 4px 10px 4px hsl(215 25% 15% / 0.1);
+    padding: 12.5px 20px !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: max-content;
+    gap: 8px;
+
+    font-size: 16px;
+    line-height: 18px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #191919;
+    border-radius: 8px;
+  }
+
   &__town-receipt {
     display: flex;
     flex-direction: column;
     margin-top: 24px;
+    position: relative;
     gap: 12px;
 
     &-title {
@@ -476,4 +610,5 @@
       border-top: 0.89px solid #F3F4F6;
     }
   }
+
 }

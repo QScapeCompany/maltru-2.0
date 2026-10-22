@@ -27,7 +27,90 @@
 
     <div class="modal-self-pickup__content">
       <div class="modal-self-pickup__left">
+        <div class="modal-self-pickup__choose-delivery">
+          <div class="modal-self-pickup__choose-delivery-header">
+            <p>1. Выберите службу доставки:</p>
+            <span>
+              Доступно 3 варианта, выберите подходящий
+            </span>
+          </div>
+          
+          <div class="modal-self-pickup__choose-delivery-tabs">
+            <div class="modal-self-pickup__choose-delivery-tab">
+              <img src="../assets/images/map/name-delivery-two.png" alt="">
+              <p>
+                2–4 дня
+              </p>
 
+              <span>
+                от 805 ₽
+              </span>
+            </div>
+
+            <div class="modal-self-pickup__choose-delivery-tab">
+              <img src="../assets/images/map/name-delivery.png" alt="">
+              <p>
+                3–5 дней
+              </p>
+
+              <span>
+                от 745 ₽
+              </span>
+            </div>
+
+            <div class="modal-self-pickup__choose-delivery-tab">
+              <img src="../assets/images/map/name-delivery-three.png" alt="">
+              <p>
+                5–7 дней
+              </p>
+
+              <span>
+                685 ₽
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-self-pickup__content-point-delivery">
+          <div class="modal-self-pickup__content-point-delivery-header">
+            <p>
+              2. Выберите пункт выдачи СДЭК:
+            </p>
+
+            <span>
+              Выберите подходящий вариант из списка или на карте
+            </span>
+          </div>
+
+          <form class="modal-self-pickup__content-point-delivery-search">
+            <label>
+              <div class="header-nav__search__form-input">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="#9D9D9D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M20.9999 21L16.6499 16.65" stroke="#9D9D9D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <input type="text" placeholder="Поиск" class="header-nav__search__form-text">
+              </div>
+            </label>
+          </form>
+
+          <div class="modal-self-pickup__content-point-delivery-results">
+            <div class="modal-self-pickup__content-point-delivery-result">
+              <p class="modal-self-pickup__content-point-delivery-result-name">
+                107140, Россия, Москва, Москва, ул. Верхняя Красносельская, 17А, стр. 1Б, 10
+              </p>
+
+              <p class="modal-self-pickup__content-point-delivery-result-work-time">
+                Пн–Пт 10:00-21:00, Сб–Вс 10:00–20:00
+              </p>
+
+              <p class="modal-self-pickup__content-point-delivery-time">
+                2–3 дня
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="modal-self-pickup__right">
         @@include('../map/map.html')
@@ -506,7 +589,5 @@
         </div>
       </div>
     </div>
-
-
   </div>
 </section>

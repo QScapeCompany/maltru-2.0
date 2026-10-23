@@ -16,7 +16,7 @@ export function choosePointCheckbox() {
       }
 
       block.addEventListener("click", (e) => {
-        if (e.target.closest(".filter-param-text")) return;
+        e.preventDefault();
 
         const wasActive = block.classList.contains("active");
         if (wasActive) return;

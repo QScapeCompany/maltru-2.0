@@ -167,20 +167,66 @@
     }
   }
 
-
   &__town-self-select {
     display: none;
     margin-top: 25px;
 
     &-place {
-      font-size: 16px;
-      line-height: 18px;
-      font-weight: 600;
-      color: #1A212B;
-      font-family: $font-manrope-600;
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      justify-content: space-between;
+
+      p {
+        font-size: 16px;
+        line-height: 18px;
+        font-weight: 600;
+        color: #1A212B;
+        font-family: $font-manrope-600;
+      }
+
+      button {
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        color: #9C9A9B;
+        font-family: $font-manrope-400;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #75B86B;
+        }
+      }
+    }
+
+    input {
+      font-size: 12px !important;
+      line-height: 16px !important;
+      color: #191919;
+      border-radius: 0;
+    }
+
+    &-input {
+      display: flex;
+      flex-direction: row;
+      margin-top: 12px;
+      align-items: center;
+
+      p {
+        min-width: max-content;
+        margin-right: 2px;
+        margin-left: 4px;
+
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+      }
     }
 
     &-block {
+      margin-top: 26px;
       padding: 12px 16px;
       border: 1px solid #75B86B;
       border-radius: 12px;
@@ -199,6 +245,11 @@
         font-weight: 600;
         color: #191919;
       }
+
+      img {
+        height: 12px;
+        width: auto;
+      }
     }
 
     &-adress {
@@ -211,10 +262,6 @@
     }
 
     &-delivery-time {
-      display: flex;
-      flex-direction: row;
-      gap: 4px;
-      margin-top: 12px;
       font-size: 12px;
       line-height: 16px;
       font-weight: 400;
@@ -238,11 +285,14 @@
       display: flex;
       flex-direction: column;
       gap: 13px;
+      margin-top: 18px;
 
       &-title {
         font-size: 14px;
         line-height: 18px;
         color: #1A212B;
+        font-family: $font-manrope-600;
+        font-weight: 600;
       }
 
       &-block {
@@ -261,6 +311,232 @@
       img {
         height: 100%;
         width: auto;
+      }
+    }
+
+    &-info {
+      margin-top: 13px;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: #9C9A9B;
+      font-family: $font-manrope-400;
+    }
+
+    &-change {
+      color: #579A4D;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+
+      margin-top: 18px;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+  }
+
+  &__town-self-select-pickup__warehouse {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #75B86B;
+    margin-top: 12px;
+
+    input {
+      font-size: 12px !important;
+      line-height: 16px !important;
+      font-weight: 600 !important;
+      color: #191919;
+      font-family: $font-manrope-600 !important;
+      border-radius: 0;
+
+      background: transparent;
+      padding: 0 !important;
+    }
+
+    &-title {
+      display: flex;
+      flex-direction: row;
+      gap: 2px;
+
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+
+      &-adress {
+        margin-top: 8px;
+      }
+
+      &-work-time {
+        margin-top: 4px;
+      }
+    }
+
+    &-input {
+      display: flex;
+      flex-direction: row;
+      margin-top: 8px;
+      align-items: center;
+
+      p {
+        color: #191919;
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        margin-left: 4px;
+        margin-right: 2px;
+      }
+    }
+
+    &-items {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+
+      p {
+        font-size: 14px;
+        line-height: 16px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+      }
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+    }
+
+    &-item {
+      width: 72px;
+      height: 72px;
+      min-width: 72px;
+      min-height: 72px;
+      border-radius: 8px;
+      border: 1px solid #EDEDED;
+    }
+
+    &-choose {
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+      color: #579A4D;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+  }
+
+  &__town-self-select-pickup__pvz {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #75B86B;
+    margin-top: 12px;
+    &-change {
+      color: #579A4D;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+
+      margin-top: 18px;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+  }
+
+  &__town-self-select-pickup__basket {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #EDEDED;
+    padding: 36px 16px 12px;
+
+    &-title {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &-subtitle {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #191919;
+    }
+
+    &-items {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A212B;
+      }
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+    }
+
+    &-item {
+      width: 72px;
+      height: 72px;
+      min-width: 72px;
+      min-height: 72px;
+      border-radius: 8px;
+      border: 1px solid #EDEDED;
+    }
+
+    &-choose {
+      display: flex;
+      justify-content: start;
+      align-items: start;
+      margin-top: 18px;
+
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: #579A4D;
+      font-family: $font-manrope-600;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
       }
     }
   }
@@ -351,6 +627,122 @@
     button {
       width: max-content;
       padding: 13px 22.5px;
+    }
+
+    &-name {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    &-info-people {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      margin-top: 8px;
+
+      a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #3B4046;
+      }
+    }
+
+    &-other-people {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 15px;
+
+      .modification-option .consultation__decor {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+      }
+
+      .modification-option input:checked ~ .modification-checkbox .check-icon {
+        border-radius: 4px;
+      }
+
+      .modification-option {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #1A1A1A;
+      }
+
+      &-body {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        height: 0;
+        overflow: hidden;
+
+        button {
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #579A4D;
+          padding: 0;
+
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #75B86B;
+          }
+        }
+      }
+    }
+
+    &-passport {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #1A1A1A;
+      }
+
+      span {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #3B4046;
+      }
+
+      button {
+        padding: 0;
+        margin-top: 8px;
+
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #CBCBCB;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #75B86B;
+        }
+      }
     }
   }
 

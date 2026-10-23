@@ -1,0 +1,179 @@
+<section class="modal-add-recipient">
+  <div class="modal-add-recipient__container">
+    <div class="modal-add-recipient__close modal-add-recipient-close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-add-recipient__title">
+      Добавить получателя
+    </p>
+
+    <div class="modal-add-recipient__tabs">
+      <div class="modal-add-recipient__tab">
+        Физическое лицо
+      </div>
+      <div class="modal-add-recipient__tab">
+        Юридическое лицо
+      </div>
+    </div>
+
+    <div class="modal-add-recipient__body">
+      <p class="modal-add-recipient__info">
+        Данные для связи и оформления выдачи заказа
+      </p>
+
+      <form class="modal-add-recipient__form">
+        <div class="modal-add-recipient__form-items">
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-name">Имя</label>
+            <input
+              type="text"
+              id="recipient-name"
+              name="name"
+              placeholder="Введите имя"
+              autocomplete="given-name"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-surname">Фамилия</label>
+            <input
+              type="text"
+              id="recipient-surname"
+              name="surname"
+              placeholder="Введите фамилию"
+              autocomplete="given-surname"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-add-recipient__form-item">
+          <label for="recipient-phone">Телефон</label>
+          <input
+            class="phone-input"
+            id="recipient-name"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-add-recipient__form-item">
+          <label for="recipient-phone">Электронная почта</label>
+          <input
+            type="email"
+            id="recipient-email"
+            name="email"
+            placeholder="example@mail.ru"
+            autocomplete="given-email"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-add-recipient__footer">
+          <button class="btn-green">
+            Сохранить и выбрать
+          </button>
+
+          <button class="modal-add-recipient__back">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-add-recipient__body">
+      <p class="modal-add-recipient__info">
+        Укажите данные организации и её представителя
+      </p>
+
+      <form class="modal-add-recipient__form">
+        <div class="modal-add-recipient__form-block">
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-name">Название организации</label>
+            <input
+              type="text"
+              id="recipient-name-org"
+              name="name"
+              placeholder="ООО «Пример»"
+              autocomplete="given-name"
+            >
+            <p class="required-field">Это поле обязательное</p>
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-surname">ИНН</label>
+            <input
+              type="text"
+              maxlength="12"
+              pattern="\d*"
+              id="recipient-surname"
+              placeholder="770000000000"
+              autocomplete="given-surname"
+            >
+            <p class="required-field">Это поле обязательное</p>
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-recipient__form-items">
+            <div class="modal-add-recipient__form-item">
+              <label for="recipient-phone">КПП</label>
+              <input
+                type="text"
+                maxlength="12"
+                pattern="\d*"
+                name="kpp"
+                id="recipient-kpp"
+                placeholder="770000000000"
+                autocomplete="given-kpp"
+              >
+              <p class="error-text"></p>
+            </div>
+
+            <div class="modal-add-recipient__form-item">
+              <label for="recipient-phone">БИК</label>
+              <input
+                type="text"
+                pattern="\d*"
+                id="recipient-bik"
+                name="bik"
+                placeholder="040000000"
+                maxlength="9"
+                autocomplete="given-bik"
+              >
+              <p class="error-text"></p>
+            </div>
+          </div>
+
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-bill">Рачётный счёт</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="recipient-bill-org"
+              name="bill"
+              placeholder="770000000000"
+              maxlength="12"
+              autocomplete="given-bill"
+            >
+            <p class="required-field">Это поле обязательное</p>
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-add-recipient__footer">
+          <button type="button" class="btn-green">
+            Сохранить и выбрать
+          </button>
+
+          <button type="button" class="modal-add-recipient__back modal-add-recipient-close">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

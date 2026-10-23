@@ -1,8 +1,16 @@
-export function tabOpenPvz({ onChange } = {}) {
-  const tabButtons = document.querySelectorAll(
+export function getActivePvzIndex(root) {
+  const tabs = root.querySelectorAll(".modal-self-pickup__choose-delivery-tab");
+  const activeTab = root.querySelector(
+    ".modal-self-pickup__choose-delivery-tab-active",
+  );
+  return Array.from(tabs).indexOf(activeTab);
+}
+
+export function tabOpenPvz({ root = document, onChange } = {}) {
+  const tabButtons = root.querySelectorAll(
     ".modal-self-pickup__choose-delivery-tab",
   );
-  const tabContent = document.querySelectorAll(
+  const tabContent = root.querySelectorAll(
     ".modal-self-pickup__content-point-delivery",
   );
   let activeTab = 0;
@@ -46,8 +54,11 @@ export function tabOpenPvz({ onChange } = {}) {
   return { init, showTab };
 }
 
-export function renderPvzResults(placemarksByTab, { onCardClick } = {}) {
-  const contentBlocks = document.querySelectorAll(
+export function renderPvzResults(
+  placemarksByTab,
+  { root = document, onCardClick } = {},
+) {
+  const contentBlocks = root.querySelectorAll(
     ".modal-self-pickup__content-point-delivery",
   );
 
@@ -86,9 +97,11 @@ export function renderPvzResults(placemarksByTab, { onCardClick } = {}) {
   });
 }
 
+const SELECTED_PVZ_KEY = "selectedPvz";
+
 let selectedPvz = null;
 
-export function selectPvzPoint(point) {
+export function selectPvzPoint(point, saved, source = "self") {
   document
     .querySelectorAll(
       ".modal-self-pickup__content-point-delivery-result.active",
@@ -98,14 +111,31 @@ export function selectPvzPoint(point) {
   const card = document.querySelector(
     `.modal-self-pickup__content-point-delivery-result[data-point-id="${point.id}"]`,
   );
+
   if (card) card.classList.add("active");
 
-  const price = document.querySelector(
-    ".modal-self-pickup__choose-delivery-tab-active span",
-  );
-  selectedPvz = { point, price: price ? price.textContent.trim() : "" };
+  selectedPvz = saved ?? { point, source };
+  window.localStorage.setItem(SELECTED_PVZ_KEY, JSON.stringify(selectedPvz));
+
+  console.log(selectedPvz);
 }
 
 export function getSelectedPvz() {
   return selectedPvz;
+}
+
+export function clearSelectedPvz() {
+  document
+    .querySelectorAll(
+      ".modal-self-pickup__content-point-delivery-result.active",
+    )
+    .forEach((card) => card.classList.remove("active"));
+
+  selectedPvz = null;
+  window.localStorage.removeItem(SELECTED_PVZ_KEY);
+}
+
+export function loadSelectedPvz() {
+  const raw = window.localStorage.getItem(SELECTED_PVZ_KEY);
+  return raw ? JSON.parse(raw) : null;
 }

@@ -46,18 +46,34 @@ import { tabOpenSelfPickup } from "../modules/modal-self-pickup/recipes-tab.js";
 import { modalSelfPickupOpen } from "../modules/modal-self-pickup/modal-self-pickup-open.js";
 import { dopAccordion } from "../modules/modal-self-pickup/dop-accordion.js";
 import {
+  attachMapTo,
   focusPlacemark,
   mapInit,
   setPlacemarks,
 } from "../modules/map/map-init.js";
 import {
+  clearSelectedPvz,
+  getActivePvzIndex,
   getSelectedPvz,
+  loadSelectedPvz,
   renderPvzResults,
   selectPvzPoint,
   tabOpenPvz,
 } from "../modules/modal-self-pickup/pvz-tab.js";
+import { modalChoosePvzOpen } from "../modules/modal-choose-pvz/modal-choose-pvz-open.js";
 import { tabOpenSelf } from "../modules/order-placement/self-tab.js";
-import { fillSelfPickupSelect } from "../modules/order-placement/self-pickup-select.js";
+import {
+  clearSelfPickupSelect,
+  fillChoosePvz,
+  fillSelfPickupSelect,
+  getSelectedWarehouse,
+  loadSelfPickupState,
+  readWarehouse,
+  selectWarehouse,
+} from "../modules/order-placement/self-pickup-select.js";
+import { otherPeopleAccordion } from "../modules/modal-self-pickup/other-people-accordion.js";
+import { modalAddRecipientOpen } from "../modules/modal-add-recipient/modal-add-recipient-open.js";
+import { tabAddRecipient } from "../modules/modal-add-recipient/add-recipinet-tab.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
@@ -78,6 +94,7 @@ document.addEventListener("DOMContentLoaded", function () {
   openModalStocks();
   likeToggle();
   basketCountCard();
+  phoneMask();
 
   const tabs = tabOpenCatalog();
   tabs.init();
@@ -99,6 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
       delivery_time: "3-5 дней",
       name_delivery: "../assets/images/map/name-delivery-four.png",
+      price: "150 рублей",
     },
     {
       id: "sdek-2", // Уникальный ID салона
@@ -107,6 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Сб 10:00-21:00",
       delivery_time: "3-5 дней",
       name_delivery: "../assets/images/map/name-delivery-four.png",
+      price: "150 рублей",
     },
     {
       id: "sdek-3", // Уникальный ID салона
@@ -115,6 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
       delivery_time: "3-5 дней",
       name_delivery: "../assets/images/map/name-delivery-four.png",
+      price: "150 рублей",
     },
   ];
 
@@ -126,6 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–18:00",
       delivery_time: "2-4 дня",
       name_delivery: "../assets/images/map/name-delivery-two.png",
+      price: "150 рублей",
     },
     {
       id: "boxberry-2", // Уникальный ID салона
@@ -134,6 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Вс 10:00-22:00",
       delivery_time: "2-4 дня",
       name_delivery: "../assets/images/map/name-delivery-two.png",
+      price: "150 рублей",
     },
     {
       id: "boxberry-3", // Уникальный ID салона
@@ -142,6 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Пт 10:00-20:00, Сб 10:00–16:00",
       delivery_time: "2-4 дня",
       name_delivery: "../assets/images/map/name-delivery-two.png",
+      price: "150 рублей",
     },
   ];
 
@@ -153,6 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Вс 09:00-21:00",
       delivery_time: "5-7 дней",
       name_delivery: "../assets/images/map/name-delivery-three.png",
+      price: "150 рублей",
     },
     {
       id: "business-2", // Уникальный ID салона
@@ -161,6 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Пт 10:00-20:00, Сб 10:00–15:00",
       delivery_time: "5-7 дней",
       name_delivery: "../assets/images/map/name-delivery-three.png",
+      price: "150 рублей",
     },
     {
       id: "business-3", // Уникальный ID салона
@@ -169,6 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
       schedule: "Пн–Вс 08:00-22:00",
       delivery_time: "5-7 дней",
       name_delivery: "../assets/images/map/name-delivery-three.png",
+      price: "150 рублей",
     },
   ];
 
@@ -398,39 +424,178 @@ document.addEventListener("DOMContentLoaded", function () {
     choosePointCheckbox();
     const tabsRecipes = tabOpenSelfPickup();
     tabsRecipes.init();
+    const selfRoot = document.querySelector(".modal-self-pickup");
+    const chooseRoot = document.querySelector(".modal-choose-pvz");
+    const selfMapSlot = selfRoot.querySelector(".map__container");
+    const chooseMapSlot = chooseRoot.querySelector(".map__container");
+
+    otherPeopleAccordion();
+    modalAddRecipientOpen();
+    const recipientTabs = tabAddRecipient();
+    recipientTabs.init();
+
+    let pvzTabs = null;
+    let chooseTabs = null;
+    let pendingWarehouse = null;
+
     const selfPickupModal = modalSelfPickupOpen({
       showTab: tabsRecipes.showTab,
+      onOpen: () => {
+        attachMapTo(selfMapSlot);
+        pvzTabs?.showTab(getActivePvzIndex(selfRoot));
+      },
     });
 
-    document
-      .querySelector(".modal-self-pickup__right-footer-select")
-      .addEventListener("click", () => {
-        const selected = getSelectedPvz();
-        if (!selected) return;
+    const chooseModal = modalChoosePvzOpen({
+      onOpen: () => {
+        attachMapTo(chooseMapSlot);
+        chooseTabs?.showTab(getActivePvzIndex(chooseRoot));
+      },
+    });
 
+    const bindContinueButton = (button, modal) => {
+      const update = () => {
+        button.classList.toggle("btn-border-disabled", !getSelectedPvz());
+      };
+
+      update();
+      button.addEventListener("click", () => {
+        if (!getSelectedPvz()) return;
+
+        modal.close();
+      });
+
+      return update;
+    };
+
+    const updateSelfContinue = bindContinueButton(
+      selfRoot.querySelector(".modal-self-pickup__right-footer-select"),
+      selfPickupModal,
+    );
+    const updateChooseContinue = bindContinueButton(
+      chooseRoot.querySelector(".modal-choose-pvz__continue"),
+      chooseModal,
+    );
+
+    const updateContinueButtons = () => {
+      updateSelfContinue();
+      updateChooseContinue();
+    };
+
+    const showSelectedPvz = (selected, warehouse) => {
+      if (selected.source === "choose") {
+        fillChoosePvz(selected, warehouse);
+      } else {
         fillSelfPickupSelect(selected);
-        selfPickupModal.close();
+      }
+    };
+
+    const choosePvz = (point) => {
+      const source = chooseRoot.style.display === "flex" ? "choose" : "self";
+      selectPvzPoint(point, null, source);
+      showSelectedPvz(getSelectedPvz(), pendingWarehouse);
+      updateContinueButtons();
+    };
+
+    chooseRoot
+      .querySelector(".modal-choose-pvz__back")
+      .addEventListener("click", (e) => {
+        e.preventDefault();
+        chooseModal.close();
+        selfPickupModal.open();
+      });
+
+    document
+      .querySelectorAll(".modal-self-pickup__choose")
+      .forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          const item = button.closest(".modal-self-pickup__item");
+          const body = button.closest(".modal-self-pickup__item-body");
+          const warehouse = readWarehouse(item);
+          const hasUnavailable = Boolean(
+            body?.querySelector(".modal-self-pickup__unavailable"),
+          );
+          const pvzChecked = Boolean(
+            body?.querySelector(
+              '.modal-self-pickup__ways input[value="invoice"]:checked',
+            ),
+          );
+
+          if (hasUnavailable && pvzChecked) {
+            pendingWarehouse = warehouse;
+            selfPickupModal.close();
+            chooseModal.open();
+            return;
+          }
+
+          clearSelectedPvz();
+          selectWarehouse(warehouse, { basket: hasUnavailable });
+          selfPickupModal.close();
+          updateContinueButtons();
+        });
+      });
+
+    document
+      .querySelector(".order-placement__town-self-select-clean")
+      .addEventListener("click", (e) => {
+        e.preventDefault();
+        clearSelectedPvz();
+        clearSelfPickupSelect();
+        pendingWarehouse = null;
+        updateContinueButtons();
+      });
+
+    document
+      .querySelectorAll(
+        ".order-placement__town-self-select-pickup__basket-choose, .order-placement__town-self-select-pickup__pvz-change",
+      )
+      .forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.preventDefault();
+          pendingWarehouse = getSelectedWarehouse();
+          chooseModal.open();
+        });
       });
 
     setTimeout(() => {
       mapInit({
         placemarks: placemarksByDeliveryTab[0],
         modalTownsPlacemarks: modalTownsPlacemarks,
-        onPointSelect: selectPvzPoint,
+        onPointSelect: choosePvz,
         isPointSelected: (point) => getSelectedPvz()?.point.id === point.id,
       });
 
       // ← инициализируем табы ПВЗ после того, как контент модалки точно в DOM
+      const onCardClick = (point) => focusPlacemark(point.id);
       renderPvzResults(placemarksByDeliveryTab, {
-        onCardClick: (point) => focusPlacemark(point.id),
+        root: selfRoot,
+        onCardClick,
+      });
+      renderPvzResults(placemarksByDeliveryTab, {
+        root: chooseRoot,
+        onCardClick,
       });
 
       dopAccordion();
 
-      const pvzTabs = tabOpenPvz({
-        onChange: (index) => setPlacemarks(placemarksByDeliveryTab[index]),
-      });
+      const onPvzTabChange = (index) =>
+        setPlacemarks(placemarksByDeliveryTab[index]);
+      pvzTabs = tabOpenPvz({ root: selfRoot, onChange: onPvzTabChange });
       pvzTabs.init();
+      chooseTabs = tabOpenPvz({ root: chooseRoot, onChange: onPvzTabChange });
+      chooseTabs.init();
+
+      const saved = loadSelectedPvz();
+      const savedState = loadSelfPickupState();
+      if (saved) {
+        selectPvzPoint(saved.point, saved);
+        showSelectedPvz(getSelectedPvz(), savedState.warehouse);
+        updateContinueButtons();
+      } else if (savedState.warehouse) {
+        selectWarehouse(savedState.warehouse, { basket: savedState.basket });
+      }
     }, 100);
     const selfTabs = tabOpenSelf();
     selfTabs.init();

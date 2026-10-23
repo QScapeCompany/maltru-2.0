@@ -1,4 +1,4 @@
-export function modalSelfPickupOpen({ showTab }) {
+export function modalSelfPickupOpen({ showTab, onOpen = () => {} }) {
   const modal = document.querySelector(".modal-self-pickup");
   const btnsOpen = document.querySelectorAll(".modal-self-pickup-open");
   const btnClose = modal.querySelector(".modal-self-pickup__close");
@@ -15,13 +15,18 @@ export function modalSelfPickupOpen({ showTab }) {
     }
   };
 
+  const open = (tabIndex) => {
+    if (tabIndex !== undefined) showTab(tabIndex);
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleEscape);
+    onOpen();
+  };
+
   btnsOpen.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      showTab(Number(btn.dataset.tab));
-      modal.style.display = "flex";
-      document.body.style.overflow = "hidden";
-      document.addEventListener("keydown", handleEscape);
+      open(Number(btn.dataset.tab));
     });
   });
 
@@ -33,5 +38,5 @@ export function modalSelfPickupOpen({ showTab }) {
     }
   });
 
-  return { close: closeModal };
+  return { open, close: closeModal };
 }

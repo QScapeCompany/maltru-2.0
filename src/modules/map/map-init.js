@@ -18,6 +18,14 @@ export function focusPlacemark(id) {
   focusPlacemarkById(id);
 }
 
+export function attachMapTo(slot) {
+  const mapElement = document.getElementById("map");
+  if (!mapElement || !slot) return;
+
+  slot.appendChild(mapElement);
+  window.dispatchEvent(new Event("resize"));
+}
+
 // Функция для парсинга координат из куки
 function parseCoordinatesFromCookie() {
   const coordCookie = getCookie("userCoordinationPoint");

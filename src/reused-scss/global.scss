@@ -246,11 +246,12 @@ html {
 .btn-green-disabled {
   background-color: #F8F8F8;
   border: 1px solid #CBCBCB;
-  cursor: pointer;
+  border-radius: 8px;
+  cursor: default;
 
   font-family: $font-inter-600;
   fill-size: 16px;
-  color: #FFFFFF;
+  color: #CBCBCB;
   line-height: 18px;
   display: flex;
   align-items: center;

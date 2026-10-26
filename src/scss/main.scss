@@ -37,6 +37,10 @@
 @use "../modules/modal-self-pickup/modal-self-pickup.scss";
 @use "../modules/modal-choose-pvz/modal-choose-pvz.scss";
 @use "../modules/modal-add-recipient/modal-add-recipient.scss";
+@use "../modules/modal-choose-recipient/modal-choose-recipient.scss";
+@use "../modules/modal-passport-recipient/modal-passport-recipient.scss";
+@use "../modules/modal-add-car/modal-add-car.scss";
+@use "../modules/modal-choose-car/modal-choose-car.scss";
 
 @use "../modules/map/map.scss";
 
@@ -45,5 +49,5 @@
 
 /*
 1. МОДАЛКИ ПЕРВОГО УРОВНЯ - В HEADER, ИМЕЮТ Z-INDEX: 5
-1. МОДАЛКИ ВТОРОГО УРОВНЯ - С ФОНОМ ЧЁРНЫМ, ИМЕЮТ Z-INDEX: 20
+2. МОДАЛКИ ВТОРОГО УРОВНЯ - С ФОНОМ ЧЁРНЫМ, ИМЕЮТ Z-INDEX: 20
 */

@@ -1,6 +1,5 @@
 // cities-data.js
 
-import { centerMapOnCity } from "../map/map-init.js";
 import { getCookie, setCookie } from "./modal-town-your.js";
 
 // Глобальное состояние
@@ -121,13 +120,6 @@ export function selectCity(country, cityName, cityData = null) {
         }
     } else {
         setCookie('userCoordinationPoint', '');
-    }
-
-    // Центрируем карту
-    if (selectedCoordinates) {
-        centerMapOnCity(country, cityName);
-    } else {
-        console.warn('Нет координат для центрации карты');
     }
 
     updateAllCityModals();

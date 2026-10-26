@@ -212,6 +212,7 @@
       flex-direction: row;
       margin-top: 12px;
       align-items: center;
+      position: relative;
 
       p {
         min-width: max-content;
@@ -222,6 +223,10 @@
         line-height: 16px;
         font-family: $font-manrope-400;
         font-weight: 400;
+      }
+
+      &-info-block {
+        position: absolute;
       }
     }
 
@@ -264,9 +269,10 @@
     &-delivery-time {
       font-size: 12px;
       line-height: 16px;
-      font-weight: 400;
+      font-weight: 400 !important;
       color: #191919;
-      font-family: $font-manrope-400;
+      font-family: $font-manrope-400 !important;
+      width: min-content !important;
     }
 
     &-adress {
@@ -551,6 +557,13 @@
     outline: none;
   }
 
+  &__town-self-select-delivery-time {
+    width: auto !important;
+    flex: 0 0 auto;
+    min-width: 50px;
+    max-width: 50px;
+  }
+
   &__town-receipt-btn-pvz-choose {
     position: absolute;
     margin: auto;
@@ -616,6 +629,78 @@
     flex-direction: column;
     gap: 12px;
 
+    &-other-current {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      border: 1px solid #75B86B;
+      border-radius: 8px;
+      margin-top: 4px;
+
+      &-title {
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A1A1A;
+      }
+
+      &-subtitle {
+        padding: 2px 0;
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #3B4046;
+      }
+
+      &-info {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+        margin-top: 10px;
+        align-items: center;
+        padding-bottom: 2px;
+
+        a {
+          display: flex;
+          flex-direction: row;
+          gap: 4px;
+          align-items: center;
+
+          color: #3B4046;
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+        }
+      }
+
+      &-update {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        align-items: center;
+        margin-top: 16px;
+
+        button {
+          color: #579A4D;
+          padding: 0 !important;
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #75B86B;
+          }
+        }
+      }
+    }
+
     span {
       color: #9CA3AF;
       font-family: $font-manrope-400;
@@ -642,7 +727,7 @@
       display: flex;
       flex-direction: row;
       gap: 16px;
-      margin-top: 8px;
+      margin-top: -4px;
 
       a {
         display: flex;
@@ -710,6 +795,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      margin-top: 12px;
 
       p {
         font-size: 14px;
@@ -736,6 +822,118 @@
         font-family: $font-manrope-600;
         font-weight: 600;
         color: #CBCBCB;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #75B86B;
+        }
+      }
+    }
+
+    &-passport-filled {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 2px;
+      padding-bottom: 12px;
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+
+        p {
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #3B4046;
+          padding: 2px 0;
+        }
+      }
+
+      &-change {
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+
+        button {
+          color: #579A4D;
+        }
+      }
+    }
+  }
+
+  &__car {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &-subtitle {
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #9C9A9B;
+    }
+
+    &-current {
+      border-radius: 8px;
+      border: 1px solid #75B86B;
+      padding: 16px;
+
+      &-name {
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A1A1A;
+      }
+
+      &-number {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight:400;
+        color: #3B4046;
+        margin-top: 11px;
+        padding-bottom: 1px;
+      }
+
+      &-change {
+        display: flex;
+        flex-direction: row;
+        margin-top: 16px;
+        gap: 24px;
+
+        button {
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #579A4D;
+
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #75B86B;
+          }
+        }
+      }
+    }
+
+    &-new {
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+
+      button {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #579A4D;
 
         transition: color 0.3s ease;
 

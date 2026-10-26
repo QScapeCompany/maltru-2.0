@@ -1,0 +1,71 @@
+<section class="modal-passport-recipient">
+  <div class="modal-passport-recipient__container">
+    <div class="modal-passport-recipient-close modal-passport-recipient__close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-passport-recipient__title">
+      Паспортные данные получателя
+    </p>
+
+    <p class="modal-passport-recipient__subtitle">
+      Нужны для оформления пропуска на склад. Укажите данные человека, которрый заберет заказ
+    </p>
+
+    <form class="modal-add-recipient__form">
+      <div class="modal-add-recipient__form-items">
+        <div class="modal-add-recipient__form-item">
+          <label for="recipient-name">Серия паспорта</label>
+          <input
+            type="text"
+            pattern="\d*"
+            id="recipient-passport-series"
+            name="passport-series"
+            placeholder="00 00"
+            maxlength="5"
+            autocomplete="given-passport-series"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-add-recipient__form-item">
+          <label for="recipient-name">Номер</label>
+          <input
+            type="text"
+            pattern="\d*"
+            id="recipient-passport-number"
+            name="passport-number"
+            placeholder="000 000"
+            maxlength="7"
+            autocomplete="given-passport-number"
+          >
+          <p class="error-text"></p>
+        </div>
+      </div>
+
+      <div class="modal-add-recipient__form-item">
+        <label for="recipient-issue-date">Дата выдачи</label>
+        <input
+          type="text"
+          class="date-input"
+          id="recipient-issue-date"
+          name="issueDate"
+          autocomplete="given-issue-date"
+        >
+        <p class="error-text"></p>
+      </div>
+
+      <div class="modal-add-recipient__footer">
+        <button class="btn-green-disabled" type="button">
+          Применить к заказу
+        </button>
+
+        <button class="modal-passport-recipient-close modal-passport-recipient__back" type="button">
+          Отмена
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

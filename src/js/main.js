@@ -72,8 +72,30 @@ import {
   selectWarehouse,
 } from "../modules/order-placement/self-pickup-select.js";
 import { otherPeopleAccordion } from "../modules/modal-self-pickup/other-people-accordion.js";
-import { modalAddRecipientOpen } from "../modules/modal-add-recipient/modal-add-recipient-open.js";
 import { tabAddRecipient } from "../modules/modal-add-recipient/add-recipinet-tab.js";
+import { modalChooseRecipientAdd } from "../modules/modal-choose-recipient/modal-choose-recipient-add.js";
+import { chooseRecipient } from "../modules/modal-choose-recipient/choose-recipient.js";
+import {
+  initOtherRecipient,
+  setOtherRecipient,
+} from "../modules/order-placement/other-recipient.js";
+import {
+  initSelectedCar,
+  saveSelectedCar,
+} from "../modules/order-placement/car-recipient.js";
+import dateMask from "../reused-js/phone-date.js";
+import { passportDateValidation } from "../modules/modal-passport-recipient/passport-date-validation.js";
+import { passportMask } from "../modules/modal-passport-recipient/passport-mask.js";
+import { passportApplyButton } from "../modules/modal-passport-recipient/passport-apply-button.js";
+import {
+  bindPassportClearButton,
+  renderPassportDisplay,
+} from "../modules/order-placement/passport-display.js";
+import { modalPassportRecipientOpen } from "../modules/modal-passport-recipient/modal-passport-recipient-open.js";
+import { modalAddCarOpen } from "../modules/modal-add-car/modal-add-car-open.js";
+import { carFormValidation } from "../modules/modal-add-car/car-form-validation.js";
+import { chooseCar } from "../modules/modal-choose-car/choose-car.js";
+import { modalChooseCarAdd } from "../modules/modal-choose-car/modal-choose-car-add.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
@@ -95,6 +117,12 @@ document.addEventListener("DOMContentLoaded", function () {
   likeToggle();
   basketCountCard();
   phoneMask();
+  dateMask();
+  passportDateValidation();
+  passportMask();
+  passportApplyButton();
+  renderPassportDisplay();
+  bindPassportClearButton();
 
   const tabs = tabOpenCatalog();
   tabs.init();
@@ -198,177 +226,110 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   ];
 
+  const recipientsOrder = [
+    {
+      id: "recipient-1",
+      entity: "physical",
+      name: "Алексай Петров",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-2",
+      entity: "physical",
+      name: "Мария Смирнова",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-3",
+      entity: "legal",
+      name: "ООО «Пример»",
+      representative: "Представитель: Алексей Петров",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-4",
+      entity: "physical",
+      name: "Виктория Лисс",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-5",
+      entity: "physical",
+      name: "Никита Никитов",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-6",
+      entity: "physical",
+      name: "Марья Марев",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-7",
+      entity: "physical",
+      name: "Самара Самарова",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+    {
+      id: "recipient-8",
+      entity: "physical",
+      name: "Павел Палов",
+      phone: "+7 920 008-08-05",
+      email: "general@gmail.com",
+    },
+  ];
+
+  const carsSaveOrder = [
+    {
+      id: "cars-1",
+      nameBrand: "Kia Rio",
+      stateNumber: "A123BC 77",
+    },
+    {
+      id: "cars-2",
+      nameBrand: "Škoda Octavia",
+      stateNumber: "A123BC 77",
+    },
+    {
+      id: "cars-3",
+      nameBrand: "Kia Rio",
+      stateNumber: "A123BC 77",
+    },
+    {
+      id: "cars-4",
+      nameBrand: "Škoda Octavia",
+      stateNumber: "A123BC 77",
+    },
+    {
+      id: "cars-5",
+      nameBrand: "Kia Rio",
+      stateNumber: "A123BC 77",
+    },
+    {
+      id: "cars-6",
+      nameBrand: "Škoda Octavia",
+      stateNumber: "A123BC 77",
+    },
+    {
+      id: "cars-7",
+      nameBrand: "Kia Rio",
+      stateNumber: "A123BC 77",
+    },
+  ];
+
   // Порядок совпадает с вкладками служб доставки в modal-self-pickup.html
   const placemarksByDeliveryTab = [
     placemarksBoxberry,
     placemarksSdek,
     placemarksBusiness,
   ];
-
-  const modalTownsPlacemarks = {
-    russia: {
-      A: {
-        Архангельск: {
-          coordinationPoint: ["37.585224", "65.672849"],
-          genitiveName: "Архангельске",
-        },
-      },
-      Б: {
-        Брянск: {
-          coordinationPoint: ["34.3634", "53.2436"],
-          genitiveName: "Брянске",
-        },
-      },
-      В: {
-        Владивосток: {
-          coordinationPoint: ["131.8855", "43.1155"],
-          genitiveName: "Владивостоке",
-        },
-        Владикавказ: {
-          coordinationPoint: ["44.6819", "43.0206"],
-          genitiveName: "Владикавказе",
-        },
-        Владимир: {
-          coordinationPoint: ["40.4070", "56.1290"],
-          genitiveName: "Владимире",
-        },
-        Вологда: {
-          coordinationPoint: ["39.8978", "59.2181"],
-          genitiveName: "Вологде",
-        },
-        Воронеж: {
-          coordinationPoint: ["39.2003", "51.6608"],
-          genitiveName: "Воронеже",
-        },
-      },
-      Е: {
-        Екатеринбург: {
-          coordinationPoint: ["60.6057", "56.8389"],
-          genitiveName: "Екатеринбурге",
-        },
-      },
-      И: {
-        Иваново: {
-          coordinationPoint: ["40.9728", "56.9994"],
-          genitiveName: "Иванове",
-        },
-        Ижевск: {
-          coordinationPoint: ["53.2045", "56.8527"],
-          genitiveName: "Ижевске",
-        },
-        Иркутск: {
-          coordinationPoint: ["104.3050", "52.2869"],
-          genitiveName: "Иркутске",
-        },
-      },
-      М: {
-        Махачкала: {
-          coordinationPoint: ["47.5047", "42.9831"],
-          genitiveName: "Махачкале",
-        },
-        Москва: {
-          coordinationPoint: ["37.619088", "55.751669"],
-          genitiveName: "Москве",
-        },
-      },
-      Н: {
-        "Нижний Новгород": {
-          coordinationPoint: ["43.9361", "56.2965"],
-          genitiveName: "Н. Новгороде",
-        },
-        Нальчик: {
-          coordinationPoint: ["43.6070", "43.4846"],
-          genitiveName: "Нальчике",
-        },
-      },
-      О: {
-        Оренбург: {
-          coordinationPoint: ["55.0969", "51.7682"],
-          genitiveName: "Оренбурге",
-        },
-      },
-      П: {
-        Пенза: {
-          coordinationPoint: ["45.0046", "53.2007"],
-          genitiveName: "Пензе",
-        },
-        Пермь: {
-          coordinationPoint: ["56.2502", "58.0105"],
-          genitiveName: "Перми",
-        },
-        "Петропавловск-Камчатский": {
-          coordinationPoint: ["158.6559", "53.0370"],
-          genitiveName: "Петропавловске-Камчатском",
-        },
-      },
-      Р: {
-        "Ростов-на-Дону": {
-          coordinationPoint: ["39.7015", "47.2357"],
-          genitiveName: "Ростове-на-Дону",
-        },
-        Рязань: {
-          coordinationPoint: ["39.7364", "54.6292"],
-          genitiveName: "Рязани",
-        },
-      },
-      С: {
-        Самара: {
-          coordinationPoint: ["50.1008", "53.1959"],
-          genitiveName: "Самаре",
-        },
-        "Санкт-Петербург": {
-          coordinationPoint: ["30.3351", "59.9343"],
-          genitiveName: "Санкт-Петербурге",
-        },
-        Саратов: {
-          coordinationPoint: ["46.0343", "51.5336"],
-          genitiveName: "Саратове",
-        },
-        Смоленск: {
-          coordinationPoint: ["32.0453", "54.7826"],
-          genitiveName: "Смоленске",
-        },
-        Ставрополь: {
-          coordinationPoint: ["41.9734", "45.0428"],
-          genitiveName: "Ставрополе",
-        },
-      },
-      Т: {
-        Томск: {
-          coordinationPoint: ["84.9476", "56.4846"],
-          genitiveName: "Томске",
-        },
-        Тула: {
-          coordinationPoint: ["37.6178", "54.1930"],
-          genitiveName: "Туле",
-        },
-      },
-      Х: {
-        Хабаровск: {
-          coordinationPoint: ["135.0719", "48.4802"],
-          genitiveName: "Хабаровске",
-        },
-      },
-      Ч: {
-        Чебоксары: {
-          coordinationPoint: ["47.2519", "56.1322"],
-          genitiveName: "Чебоксарах",
-        },
-        Челябинск: {
-          coordinationPoint: ["61.4368", "55.1644"],
-          genitiveName: "Челябинске",
-        },
-      },
-    },
-    belarus: {
-      М: {
-        Минск: {
-          coordinationPoint: ["27.5590", "53.9006"],
-          genitiveName: "Минске",
-        },
-      },
-    },
-  };
 
   initScrollTop();
 
@@ -429,8 +390,29 @@ document.addEventListener("DOMContentLoaded", function () {
     const selfMapSlot = selfRoot.querySelector(".map__container");
     const chooseMapSlot = chooseRoot.querySelector(".map__container");
 
+    modalPassportRecipientOpen();
+    modalAddCarOpen();
+    carFormValidation();
+    initSelectedCar();
+    const chooseCarModal = modalChooseCarAdd();
+    chooseCar({
+      cars: carsSaveOrder,
+      onConfirm: (car) => {
+        chooseCarModal.close();
+        saveSelectedCar(car);
+      },
+    });
+
     otherPeopleAccordion();
-    modalAddRecipientOpen();
+    const chooseRecipientModal = modalChooseRecipientAdd();
+    chooseRecipient({
+      recipients: recipientsOrder,
+      onConfirm: (recipient) => {
+        chooseRecipientModal.close();
+        setOtherRecipient(recipient);
+      },
+    });
+    initOtherRecipient();
     const recipientTabs = tabAddRecipient();
     recipientTabs.init();
 
@@ -562,7 +544,6 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
       mapInit({
         placemarks: placemarksByDeliveryTab[0],
-        modalTownsPlacemarks: modalTownsPlacemarks,
         onPointSelect: choosePvz,
         isPointSelected: (point) => getSelectedPvz()?.point.id === point.id,
       });

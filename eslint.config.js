@@ -47,6 +47,7 @@ export default [
 				navigator: "readonly",
 				location: "readonly",
 				history: "readonly",
+				localStorage: "readonly",
 
 				MutationObserver: "readonly",
 				ResizeObserver: "readonly",

@@ -5,7 +5,6 @@ export let map = null;
 export let placemarkObjects = {};
 
 let placemarks = [];
-let modalTownsPlacemarks = {};
 let renderPlacemarks = () => {};
 let focusPlacemarkById = () => {};
 
@@ -78,49 +77,6 @@ export function centerMapOnCoordinates(coordinates, zoom = 10) {
   });
 }
 
-// Функция для центрирования по городу с проверкой кук
-export function centerMapOnCity(country, cityName, customCoordinates = null) {
-  if (!map) return;
-
-  // Сначала проверяем куки
-  const savedCoordinates = parseCoordinatesFromCookie();
-
-  if (savedCoordinates) {
-    console.log("Центрируем по координатам из куки:", savedCoordinates);
-    centerMapOnCoordinates(savedCoordinates, 10);
-    return;
-  }
-
-  // Если переданы кастомные координаты, используем их
-  if (customCoordinates) {
-    centerMapOnCoordinates(customCoordinates, 10);
-    return;
-  }
-
-  // Иначе ищем в modalTownsPlacemarks
-  if (!modalTownsPlacemarks[country]) {
-    console.warn(`Страна ${country} не найдена в данных`);
-    centerMapOnCoordinates([55.751574, 37.573856], 10);
-    return;
-  }
-
-  const countryData = modalTownsPlacemarks[country];
-  const letters = Object.keys(countryData);
-
-  for (const letter of letters) {
-    if (countryData[letter] && countryData[letter][cityName]) {
-      const cityData = countryData[letter][cityName];
-      if (cityData.coordinationPoint) {
-        centerMapOnCoordinates(cityData.coordinationPoint, 10);
-        return;
-      }
-    }
-  }
-
-  console.warn(`Город ${cityName} не найден в modalTownsPlacemarks`);
-  centerMapOnCoordinates([55.751574, 37.573856], 10);
-}
-
 // Функция для центрирования при инициализации карты
 function centerMapOnSavedLocation() {
   const savedCoordinates = parseCoordinatesFromCookie();
@@ -142,7 +98,6 @@ function centerMapOnSavedLocation() {
 
 export function mapInit({
   placemarks: placemarksData = [],
-  modalTownsPlacemarks: townsData = {},
   marksLayoutSvg: customMarksLayoutSvg = marksLayoutSvg,
   onPointSelect = () => {},
   isPointSelected = () => false,
@@ -150,7 +105,6 @@ export function mapInit({
   placemarkObjects = {};
 
   placemarks = placemarksData;
-  modalTownsPlacemarks = townsData;
 
   let activeMarkerId = null;
   let hoverTimeout = null;
@@ -557,5 +511,3 @@ export function mapInit({
   // Инициализация карты
   ymaps3.ready.then(initMap);
 }
-
-window.centerMapOnCity = centerMapOnCity;

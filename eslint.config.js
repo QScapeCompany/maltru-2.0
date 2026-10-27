@@ -55,6 +55,7 @@ export default [
 
 				gsap: "readonly",
 				ScrollTrigger: "readonly",
+				Dadata: "readonly",
 			},
 		},
 		plugins: {

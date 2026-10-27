@@ -1,0 +1,105 @@
+<section class="modal-add-address">
+  <div class="modal-add-address__container">
+    <div class="modal-add-address__close modal-add-address-close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-add-address__title">
+      Добавить адрес
+    </p>
+
+    <div class="modal-add-address__body">
+      <form class="modal-add-address__form">
+        <div class="modal-add-address__form-item">
+          <label for="order-town">Город или населённый пункт</label>
+          <input
+            type="text"
+            id="order-town"
+            name="orderTown"
+            placeholder="Введите название города"
+            autocomplete="given-order-town"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-add-address__form-item">
+          <label for="order-street">Улица</label>
+          <input
+            type="text"
+            id="order-street"
+            name="orderStreet"
+            placeholder="Введите название улицы"
+            autocomplete="given-order-street"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-add-address__form-items">
+          <div class="modal-add-address__form-item">
+            <label for="order-house">Дом</label>
+            <input
+              type="text"
+              id="order-house"
+              name="orderHouse"
+              placeholder="Введите номер дома"
+              autocomplete="given-order-house"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-address__form-item">
+            <label for="order-building">Корпус / Строение</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="order-building"
+              name="orderBuilding"
+              placeholder="Введите номер"
+              autocomplete="given-order-building"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-add-address__form-items">
+          <div class="modal-add-address__form-item">
+            <label for="recipient-car-brand">Квартира / Офис</label>
+            <input
+              type="text"
+              id="order-apartment"
+              name="orderApartment"
+              placeholder="Введите номер"
+              autocomplete="given-order-apartment"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-address__form-item">
+            <label for="order-postal-code">Почтовый индекс</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="order-postal-code"
+              name="orderPostalCode"
+              placeholder="Введите индекс"
+              autocomplete="given-order-postal-code"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-add-address__footer">
+          <button class="modal-add-address__footer-save btn-green">
+            Сохранить и выбрать
+          </button>
+
+          <button class="modal-add-address__back" type="button">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

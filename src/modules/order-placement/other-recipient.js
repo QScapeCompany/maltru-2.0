@@ -27,7 +27,9 @@ function renderOtherRecipient(recipient) {
     current.querySelector("[data-other-recipient-representative]").textContent =
       recipient.representative;
   } else {
-    current.querySelector("[data-other-recipient-representative]").style.display = "none";
+    current.querySelector(
+      "[data-other-recipient-representative]",
+    ).style.display = "none";
   }
   current.querySelector("[data-other-recipient-phone]").textContent =
     recipient.phone;
@@ -65,4 +67,9 @@ export function initOtherRecipient() {
 export function setOtherRecipient(recipient) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(recipient));
   renderOtherRecipient(recipient);
+}
+
+export function clearOtherRecipient() {
+  window.localStorage.removeItem(STORAGE_KEY);
+  renderOtherRecipient(null);
 }

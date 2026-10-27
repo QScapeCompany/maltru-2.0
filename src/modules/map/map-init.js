@@ -77,28 +77,8 @@ export function centerMapOnCoordinates(coordinates, zoom = 10) {
   });
 }
 
-// Функция для центрирования при инициализации карты
-function centerMapOnSavedLocation() {
-  const savedCoordinates = parseCoordinatesFromCookie();
-
-  if (savedCoordinates) {
-    console.log(
-      "Инициализация карты по сохраненным координатам:",
-      savedCoordinates,
-    );
-
-    // Небольшая задержка для гарантии инициализации карты
-    setTimeout(() => {
-      if (map) {
-        centerMapOnCoordinates(savedCoordinates, 10);
-      }
-    }, 100);
-  }
-}
-
 export function mapInit({
   placemarks: placemarksData = [],
-  marksLayoutSvg: customMarksLayoutSvg = marksLayoutSvg,
   onPointSelect = () => {},
   isPointSelected = () => false,
 } = {}) {
@@ -107,7 +87,6 @@ export function mapInit({
   placemarks = placemarksData;
 
   let activeMarkerId = null;
-  let hoverTimeout = null;
   let currentBalloon = null;
 
   // Используем базовые импорты из ymaps3

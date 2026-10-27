@@ -1,4 +1,5 @@
 import gsap from "gsap";
+import { clearOtherRecipient } from "../order-placement/other-recipient.js";
 
 export function otherPeopleAccordion() {
   const items = document.querySelectorAll(
@@ -23,6 +24,9 @@ export function otherPeopleAccordion() {
 
     if (input.checked) gsap.set(options, { height: "auto" });
 
-    input.addEventListener("change", () => toggle(input.checked));
+    input.addEventListener("change", () => {
+      if (!input.checked) clearOtherRecipient();
+      toggle(input.checked);
+    });
   });
 }

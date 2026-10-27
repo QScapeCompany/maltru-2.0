@@ -66,6 +66,9 @@ function setWarehouseFields(warehouse) {
   block.querySelector(
     ".order-placement__town-self-select-pickup__warehouse-adress",
   ).value = warehouse.address;
+  block.querySelector(
+    ".order-placement__town-self-select-pickup__warehouse-work-time",
+  ).value = warehouse.schedule;
   getWarehousePickupInput().value = JSON.stringify(warehouse);
 }
 
@@ -77,6 +80,9 @@ function resetWarehouseFields() {
   ).value = "";
   block.querySelector(
     ".order-placement__town-self-select-pickup__warehouse-adress",
+  ).value = "";
+  block.querySelector(
+    ".order-placement__town-self-select-pickup__warehouse-work-time",
   ).value = "";
   getWarehousePickupInput().value = "";
 }
@@ -93,6 +99,13 @@ function fillPvzFields(selector, point) {
   block.querySelector(".order-placement__town-self-select-price").value =
     point.price;
 
+  const deliveryLabel = block.querySelector(
+    ".order-placement__town-self-select-delivery-label",
+  );
+  if (deliveryLabel) {
+    deliveryLabel.textContent = `${point.delivery_time} после отправки со склада`;
+  }
+
   getPvzPickupInput().value = JSON.stringify({ ...point });
 }
 
@@ -106,6 +119,14 @@ function resetPvzFields(selector) {
     ".order-placement__town-self-select-delivery-time",
   ).value = "";
   block.querySelector(".order-placement__town-self-select-price").value = "";
+
+  const deliveryLabel = block.querySelector(
+    ".order-placement__town-self-select-delivery-label",
+  );
+  if (deliveryLabel) {
+    deliveryLabel.textContent = "после отправки со склада";
+  }
+
   getPvzPickupInput().value = "";
 }
 
@@ -131,6 +152,10 @@ export function readWarehouse(item) {
     products: item
       .querySelector(".modal-self-pickup__item-products-full")
       .textContent.trim(),
+    schedule:
+      item
+        .querySelector(".modal-self-pickup__item-schedule")
+        ?.textContent.trim() || "",
   };
 }
 

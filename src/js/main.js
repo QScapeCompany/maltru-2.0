@@ -96,6 +96,7 @@ import { modalAddCarOpen } from "../modules/modal-add-car/modal-add-car-open.js"
 import { carFormValidation } from "../modules/modal-add-car/car-form-validation.js";
 import { chooseCar } from "../modules/modal-choose-car/choose-car.js";
 import { modalChooseCarAdd } from "../modules/modal-choose-car/modal-choose-car-add.js";
+import { openModalSelectInfo } from "../modules/order-placement/open-modal-select-info.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
@@ -394,6 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
     modalAddCarOpen();
     carFormValidation();
     initSelectedCar();
+    openModalSelectInfo();
     const chooseCarModal = modalChooseCarAdd();
     chooseCar({
       cars: carsSaveOrder,

@@ -83,192 +83,199 @@
                 </label>
               </div>
 
-              <div class="order-placement__town-self-def">
-                <!-- ТИП САМОВЫВОЗА (radio, показывается только для pickup_self) -->
-                <div class="order-placement__town-selfs">
-                  <label class="order-placement__town-self">
+              <!-- СПОСОБ ПОЛУЧЕНИЯ ЗАБЕРУ САМ -->
+              <div class="order-placement__town-deliverys__content">
+                <div class="order-placement__town-self-def">
+                  <!-- ТИП САМОВЫВОЗА (radio, показывается только для pickup_self) -->
+                  <div class="order-placement__town-selfs">
+                    <label class="order-placement__town-self">
+                      <input
+                        type="radio"
+                        name="pickup_type"
+                        value="warehouse"
+                        checked
+                        hidden
+                      >
+                      Самовывоз со склада
+                    </label>
+
+                    <label class="order-placement__town-self">
+                      <input type="radio" name="pickup_type" value="pvz" hidden>
+                      Самовывоз из ПВЗ партнёра
+                    </label>
+                  </div>
+
+                  <!-- МЕСТО ПОЛУЧЕНИЯ -->
+                  <div class="order-placement__town-receipt">
+                    <p class="order-placement__town-receipt-title">Место получения:</p>
+
+                    <!-- Скрытое поле для выбранного склада/ПВЗ -->
                     <input
-                      type="radio"
-                      name="pickup_type"
-                      value="warehouse"
-                      checked
-                      hidden
+                      type="hidden"
+                      name="pickup_point"
+                      value=""
+                      data-pickup-point-input
                     >
-                    Самовывоз со склада
-                  </label>
 
-                  <label class="order-placement__town-self">
-                    <input type="radio" name="pickup_type" value="pvz" hidden>
-                    Самовывоз из ПВЗ партнёра
-                  </label>
-                </div>
-
-                <!-- МЕСТО ПОЛУЧЕНИЯ -->
-                <div class="order-placement__town-receipt">
-                  <p class="order-placement__town-receipt-title">Место получения:</p>
-
-                  <!-- Скрытое поле для выбранного склада/ПВЗ -->
-                  <input
-                    type="hidden"
-                    name="pickup_point"
-                    value=""
-                    data-pickup-point-input
-                  >
-
-                  <div class="order-placement__town-receipt-not">
+                    <div class="order-placement__town-receipt-not">
                   <span class="order-placement__town-receipt-desc">
                     Выберите удобный склад
                   </span>
-                    <button type="button" class="btn-border modal-self-pickup-open" data-tab="0">
-                      Выбрать склад
-                    </button>
+                      <button type="button" class="btn-border modal-self-pickup-open" data-tab="0">
+                        Выбрать склад
+                      </button>
+                    </div>
+
+                    <!-- Блок выбранного склада (по умолчанию скрыт) -->
+                    <div class="order-placement__town-receipt-selected">
+
+                    </div>
                   </div>
 
-                  <!-- Блок выбранного склада (по умолчанию скрыт) -->
-                  <div class="order-placement__town-receipt-selected">
+                  <!-- МЕСТО ПОЛУЧЕНИЯ -->
+                  <div class="order-placement__town-receipt">
+                    <!-- Скрытое поле для выбранного склада/ПВЗ -->
+                    <input
+                      type="hidden"
+                      name="pickup_point"
+                      value=""
+                      data-pickup-point-input
+                    >
 
+                    <div class="order-placement__town-receipt-not">
+                      <img src="../assets/images/order-placement/fon-pvz-choose.svg" alt="">
+                      <button type="button" class="order-placement__town-receipt-btn-pvz-choose modal-self-pickup-open" data-tab="1">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_1122_6359)">
+                            <path d="M14 6.66675C14 11.3334 8 15.3334 8 15.3334C8 15.3334 2 11.3334 2 6.66675C2 5.07545 2.63214 3.54933 3.75736 2.42411C4.88258 1.29889 6.4087 0.666748 8 0.666748C9.5913 0.666748 11.1174 1.29889 12.2426 2.42411C13.3679 3.54933 14 5.07545 14 6.66675Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1A1A"/>
+                            <path d="M10 6.66675C10 7.77132 9.10457 8.66675 8 8.66675C6.89543 8.66675 6 7.77132 6 6.66675C6 5.56218 6.89543 4.66675 8 4.66675C9.10457 4.66675 10 5.56218 10 6.66675Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1A1A"/>
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_1122_6359">
+                              <rect width="16" height="16" fill="white"/>
+                            </clipPath>
+                          </defs>
+                        </svg>
+
+                        Выбрать ПВЗ на карте
+                      </button>
+                    </div>
+
+                    <!-- Блок выбранного склада (по умолчанию скрыт) -->
+                    <div class="order-placement__town-receipt-selected">
+
+                    </div>
                   </div>
                 </div>
 
-                <!-- МЕСТО ПОЛУЧЕНИЯ -->
-                <div class="order-placement__town-receipt">
-                  <!-- Скрытое поле для выбранного склада/ПВЗ -->
-                  <input
-                    type="hidden"
-                    name="pickup_point"
-                    value=""
-                    data-pickup-point-input
-                  >
-
-                  <div class="order-placement__town-receipt-not">
-                    <img src="../assets/images/order-placement/fon-pvz-choose.svg" alt="">
-                    <button type="button" class="order-placement__town-receipt-btn-pvz-choose modal-self-pickup-open" data-tab="1">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g clip-path="url(#clip0_1122_6359)">
-                          <path d="M14 6.66675C14 11.3334 8 15.3334 8 15.3334C8 15.3334 2 11.3334 2 6.66675C2 5.07545 2.63214 3.54933 3.75736 2.42411C4.88258 1.29889 6.4087 0.666748 8 0.666748C9.5913 0.666748 11.1174 1.29889 12.2426 2.42411C13.3679 3.54933 14 5.07545 14 6.66675Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1A1A"/>
-                          <path d="M10 6.66675C10 7.77132 9.10457 8.66675 8 8.66675C6.89543 8.66675 6 7.77132 6 6.66675C6 5.56218 6.89543 4.66675 8 4.66675C9.10457 4.66675 10 5.56218 10 6.66675Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#1A1A1A"/>
-                        </g>
-                        <defs>
-                          <clipPath id="clip0_1122_6359">
-                            <rect width="16" height="16" fill="white"/>
-                          </clipPath>
-                        </defs>
-                      </svg>
-
-                      Выбрать ПВЗ на карте
-                    </button>
-                  </div>
-
-                  <!-- Блок выбранного склада (по умолчанию скрыт) -->
-                  <div class="order-placement__town-receipt-selected">
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="order-placement__town-self-select">
-                <div class="order-placement__town-self-select-place">
-                  <p>
-                    Место получения:
-                  </p>
-
-                  <button type="button" class="order-placement__town-self-select-clean">
-                    Очистить выбор
-                  </button>
-                </div>
-
-                <div class="order-placement__town-self-select-block">
-                  <div class="order-placement__town-self-select-def-pvz">
+                <div class="order-placement__town-self-select">
+                  <div class="order-placement__town-self-select-place">
                     <p>
-                      Пункт
+                      Место получения:
                     </p>
 
-                    <img src="" alt="">
+                    <button type="button" class="order-placement__town-self-select-clean">
+                      Очистить выбор
+                    </button>
                   </div>
+
+                  <div class="order-placement__town-self-select-block">
+                    <div class="order-placement__town-self-select-def-pvz">
+                      <p>
+                        Пункт
+                      </p>
+
+                      <img src="" alt="">
+                    </div>
 
                     <input type="text" name="pickup_address" class="order-placement__town-self-select-adress" value="" readonly aria-label="Адрес ПВЗ">
 
 
-                <div class="order-placement__town-self-select-input">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3.72396 3H13.0573C13.7937 3 14.3906 3.59695 14.3906 4.33333V13.6667C14.3906 14.403 13.7937 15 13.0573 15H3.72396C2.98758 15 2.39062 14.403 2.39062 13.6667V4.33333C2.39062 3.59695 2.98758 3 3.72396 3Z" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    <path d="M11.0547 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    <path d="M5.72266 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    <path d="M2.39062 7H14.3906" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                  </svg>
-
-                  <p>
-                    Срок доставки:
-                  </p>
-
-                  <input type="text" name="pickup_delivery_time" class="order-placement__town-self-select-delivery-time" value="" readonly aria-label="Срок доставки">
-
-                  <div class="order-placement__town-self-select-input-info">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M14.6654 8.00004C14.6654 11.6819 11.6806 14.6667 7.9987 14.6667C4.3168 14.6667 1.33203 11.6819 1.33203 8.00004C1.33203 4.31814 4.3168 1.33337 7.9987 1.33337C11.6806 1.33337 14.6654 4.31814 14.6654 8.00004Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 5.33337H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    </svg>
-
-                    <div class="order-placement__town-self-select-input-info-block">
-                      <svg width="19" height="13" viewBox="0 0 19 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.09375 0L18.187 12.75H0.000483513L9.09375 0Z" fill="white"/>
-                        <mask id="stroke0_1508_381" fill="white">
-                          <path d="M9.09375 0L18.187 12.75H0.000483513L9.09375 0Z"/>
-                        </mask>
-                        <path d="M9.09375 0L18.187 12.75H0.000483513L9.09375 0Z" stroke-width="2" stroke="#E8E3DE" mask="url(#stroke0_1508_381)"/>
+                    <div class="order-placement__town-self-select-input">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.72396 3H13.0573C13.7937 3 14.3906 3.59695 14.3906 4.33333V13.6667C14.3906 14.403 13.7937 15 13.0573 15H3.72396C2.98758 15 2.39062 14.403 2.39062 13.6667V4.33333C2.39062 3.59695 2.98758 3 3.72396 3Z" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M11.0547 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M5.72266 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M2.39062 7H14.3906" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
                       </svg>
 
                       <p>
-                        Срок указан без учёта подготовки заказа к отправке. Фактическое время доставки может отличаться
+                        Срок доставки:
                       </p>
+
+                      <input type="hidden" name="pickup_delivery_time" class="order-placement__town-self-select-delivery-time" value="" aria-label="Срок доставки">
+
+                      <div class="order-placement__town-self-select-input-info">
+                        <p class="order-placement__town-self-select-delivery-label">
+                          после отправки со склада
+                        </p>
+                        <svg class="order-placement__town-self-select-input-info-svg-open" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14.6654 8.00004C14.6654 11.6819 11.6806 14.6667 7.9987 14.6667C4.3168 14.6667 1.33203 11.6819 1.33203 8.00004C1.33203 4.31814 4.3168 1.33337 7.9987 1.33337C11.6806 1.33337 14.6654 4.31814 14.6654 8.00004Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                          <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                          <path d="M8 5.33337H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        </svg>
+
+                        <div class="order-placement__town-self-select-input-info-block">
+                          <svg width="21" height="17" viewBox="0 0 21 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.5 0L19.5933 12.75H1.40673L10.5 0Z" fill="white"/>
+                            <mask id="stroke0_1510_111" fill="white">
+                              <path d="M10.5 0L19.5933 12.75H1.40673L10.5 0Z"/>
+                            </mask>
+                            <path d="M10.5 0L19.5933 12.75H1.40673L10.5 0Z" stroke-width="2" stroke="#E8E3DE" mask="url(#stroke0_1510_111)"/>
+                            <path d="M20 13L18.3235 13L2.11765 13H1" stroke-width="3" stroke="white"/>
+                          </svg>
+
+
+                          <p>
+                            Срок указан без учёта подготовки заказа к отправке. Фактическое время доставки может отличаться
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-                  <div class="order-placement__town-self-select-input">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M10.8906 10.333C10.758 10.333 10.6308 10.3857 10.5371 10.4795C10.4433 10.5732 10.3906 10.7004 10.3906 10.833C10.3906 10.9656 10.4433 11.0928 10.5371 11.1866C10.6308 11.2803 10.758 11.333 10.8906 11.333H12.8906C13.0232 11.333 13.1504 11.2803 13.2442 11.1866C13.3379 11.0928 13.3906 10.9656 13.3906 10.833C13.3906 10.7004 13.3379 10.5732 13.2442 10.4795C13.1504 10.3857 13.0232 10.333 12.8906 10.333H10.8906ZM1.39062 5.83301C1.39063 5.16997 1.65402 4.53408 2.12286 4.06524C2.5917 3.5964 3.22758 3.33301 3.89062 3.33301H12.8906C13.5537 3.33301 14.1896 3.5964 14.6584 4.06524C15.1272 4.53408 15.3906 5.16997 15.3906 5.83301V10.833C15.3906 11.496 15.1272 12.1319 14.6584 12.6008C14.1896 13.0696 13.5537 13.333 12.8906 13.333H3.89062C3.22758 13.333 2.5917 13.0696 2.12286 12.6008C1.65402 12.1319 1.39062 11.496 1.39062 10.833V5.83301ZM14.3906 6.33301V5.83301C14.3906 5.43518 14.2326 5.05365 13.9513 4.77235C13.67 4.49104 13.2884 4.33301 12.8906 4.33301H3.89062C3.4928 4.33301 3.11127 4.49104 2.82996 4.77235C2.54866 5.05365 2.39062 5.43518 2.39062 5.83301V6.33301H14.3906ZM2.39062 7.33301V10.833C2.39062 11.2308 2.54866 11.6124 2.82996 11.8937C3.11127 12.175 3.4928 12.333 3.89062 12.333H12.8906C13.2884 12.333 13.67 12.175 13.9513 11.8937C14.2326 11.6124 14.3906 11.2308 14.3906 10.833V7.33301H2.39062Z" fill="#9D9D9D"/>
-                    </svg>
+                    <div class="order-placement__town-self-select-input">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.8906 10.333C10.758 10.333 10.6308 10.3857 10.5371 10.4795C10.4433 10.5732 10.3906 10.7004 10.3906 10.833C10.3906 10.9656 10.4433 11.0928 10.5371 11.1866C10.6308 11.2803 10.758 11.333 10.8906 11.333H12.8906C13.0232 11.333 13.1504 11.2803 13.2442 11.1866C13.3379 11.0928 13.3906 10.9656 13.3906 10.833C13.3906 10.7004 13.3379 10.5732 13.2442 10.4795C13.1504 10.3857 13.0232 10.333 12.8906 10.333H10.8906ZM1.39062 5.83301C1.39063 5.16997 1.65402 4.53408 2.12286 4.06524C2.5917 3.5964 3.22758 3.33301 3.89062 3.33301H12.8906C13.5537 3.33301 14.1896 3.5964 14.6584 4.06524C15.1272 4.53408 15.3906 5.16997 15.3906 5.83301V10.833C15.3906 11.496 15.1272 12.1319 14.6584 12.6008C14.1896 13.0696 13.5537 13.333 12.8906 13.333H3.89062C3.22758 13.333 2.5917 13.0696 2.12286 12.6008C1.65402 12.1319 1.39062 11.496 1.39062 10.833V5.83301ZM14.3906 6.33301V5.83301C14.3906 5.43518 14.2326 5.05365 13.9513 4.77235C13.67 4.49104 13.2884 4.33301 12.8906 4.33301H3.89062C3.4928 4.33301 3.11127 4.49104 2.82996 4.77235C2.54866 5.05365 2.39062 5.43518 2.39062 5.83301V6.33301H14.3906ZM2.39062 7.33301V10.833C2.39062 11.2308 2.54866 11.6124 2.82996 11.8937C3.11127 12.175 3.4928 12.333 3.89062 12.333H12.8906C13.2884 12.333 13.67 12.175 13.9513 11.8937C14.2326 11.6124 14.3906 11.2308 14.3906 10.833V7.33301H2.39062Z" fill="#9D9D9D"/>
+                      </svg>
 
-                    <p>
-                      Стоимость:
+                      <p>
+                        Стоимость:
+                      </p>
+
+                      <input type="text" name="pickup_price" class="order-placement__town-self-select-price" value="" readonly aria-label="Стоимость">
+                    </div>
+
+                    <div class="order-placement__town-self-select-items">
+                      <p class="order-placement__town-self-select-items-title">
+                        2 товара
+                      </p>
+
+                      <div class="order-placement__town-self-select-items-block">
+                        <a href="#" class="order-placement__town-self-select-item">
+                          <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                        </a>
+                        <a href="#" class="order-placement__town-self-select-item">
+                          <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                        </a>
+                      </div>
+                    </div>
+
+                    <p class="order-placement__town-self-select-info">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.6693 7.99967C14.6693 11.6816 11.6845 14.6663 8.0026 14.6663C4.32071 14.6663 1.33594 11.6816 1.33594 7.99967C1.33594 4.31778 4.32071 1.33301 8.0026 1.33301C11.6845 1.33301 14.6693 4.31778 14.6693 7.99967Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M8 5.33301V7.99967" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M8 10.667H8.00667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      </svg>
+
+                      Когда заказ поступит в ПВЗ, вы получите уведомление
                     </p>
 
-                    <input type="text" name="pickup_price" class="order-placement__town-self-select-price" value="" readonly aria-label="Стоимость">
+                    <button class="order-placement__town-self-select-change modal-self-pickup-open" data-tab="1">
+                      Изменить
+                    </button>
                   </div>
 
-                  <div class="order-placement__town-self-select-items">
-                    <p class="order-placement__town-self-select-items-title">
-                      2 товара
-                    </p>
-
-                    <div class="order-placement__town-self-select-items-block">
-                      <a href="#" class="order-placement__town-self-select-item">
-                        <img src="../assets/images/modal-self-pickup/photo.png" alt="">
-                      </a>
-                      <a href="#" class="order-placement__town-self-select-item">
-                        <img src="../assets/images/modal-self-pickup/photo.png" alt="">
-                      </a>
-                    </div>
-                  </div>
-
-                  <p class="order-placement__town-self-select-info">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M14.6693 7.99967C14.6693 11.6816 11.6845 14.6663 8.0026 14.6663C4.32071 14.6663 1.33594 11.6816 1.33594 7.99967C1.33594 4.31778 4.32071 1.33301 8.0026 1.33301C11.6845 1.33301 14.6693 4.31778 14.6693 7.99967Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 5.33301V7.99967" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 10.667H8.00667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    </svg>
-
-                    Когда заказ поступит в ПВЗ, вы получите уведомление
-                  </p>
-
-                  <button class="order-placement__town-self-select-change modal-self-pickup-open" data-tab="1">
-                    Изменить
-                  </button>
-                </div>
-
-                <div class="order-placement__town-self-select-pickup__warehouse">
+                  <div class="order-placement__town-self-select-pickup__warehouse">
                     <div class="order-placement__town-self-select-pickup__warehouse-title">
                       Склад:
                       <input type="text" value="rwertwer">
@@ -278,28 +285,28 @@
 
                     <input class="order-placement__town-self-select-pickup__warehouse-work-time" type="text" value="rrrrrr">
 
-                  <div class="order-placement__town-self-select-pickup__warehouse-input">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3.33333 2.66687H12.6667C13.403 2.66687 14 3.26382 14 4.0002V13.3335C14 14.0699 13.403 14.6669 12.6667 14.6669H3.33333C2.59695 14.6669 2 14.0699 2 13.3335V4.0002C2 3.26382 2.59695 2.66687 3.33333 2.66687Z" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M10.666 1.33313V3.9998" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M5.33398 1.33313V3.9998" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M2 6.66687H14" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    </svg>
+                    <div class="order-placement__town-self-select-pickup__warehouse-input">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.33333 2.66687H12.6667C13.403 2.66687 14 3.26382 14 4.0002V13.3335C14 14.0699 13.403 14.6669 12.6667 14.6669H3.33333C2.59695 14.6669 2 14.0699 2 13.3335V4.0002C2 3.26382 2.59695 2.66687 3.33333 2.66687Z" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M10.666 1.33313V3.9998" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M5.33398 1.33313V3.9998" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M2 6.66687H14" stroke-width="1.29476" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      </svg>
 
-                    <p>
-                      Самовывоз:
-                    </p>
+                      <p>
+                        Самовывоз:
+                      </p>
 
-                    <input type="text" value="dfsdfsdf">
-                  </div>
+                      <input type="text" value="dfsdfsdf">
+                    </div>
 
-                  <div class="order-placement__town-self-select-pickup__warehouse-input">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M10.8906 10.333C10.758 10.333 10.6308 10.3857 10.5371 10.4795C10.4433 10.5732 10.3906 10.7004 10.3906 10.833C10.3906 10.9656 10.4433 11.0928 10.5371 11.1866C10.6308 11.2803 10.758 11.333 10.8906 11.333H12.8906C13.0232 11.333 13.1504 11.2803 13.2442 11.1866C13.3379 11.0928 13.3906 10.9656 13.3906 10.833C13.3906 10.7004 13.3379 10.5732 13.2442 10.4795C13.1504 10.3857 13.0232 10.333 12.8906 10.333H10.8906ZM1.39062 5.83301C1.39063 5.16997 1.65402 4.53408 2.12286 4.06524C2.5917 3.5964 3.22758 3.33301 3.89062 3.33301H12.8906C13.5537 3.33301 14.1896 3.5964 14.6584 4.06524C15.1272 4.53408 15.3906 5.16997 15.3906 5.83301V10.833C15.3906 11.496 15.1272 12.1319 14.6584 12.6008C14.1896 13.0696 13.5537 13.333 12.8906 13.333H3.89062C3.22758 13.333 2.5917 13.0696 2.12286 12.6008C1.65402 12.1319 1.39062 11.496 1.39062 10.833V5.83301ZM14.3906 6.33301V5.83301C14.3906 5.43518 14.2326 5.05365 13.9513 4.77235C13.67 4.49104 13.2884 4.33301 12.8906 4.33301H3.89062C3.4928 4.33301 3.11127 4.49104 2.82996 4.77235C2.54866 5.05365 2.39062 5.43518 2.39062 5.83301V6.33301H14.3906ZM2.39062 7.33301V10.833C2.39062 11.2308 2.54866 11.6124 2.82996 11.8937C3.11127 12.175 3.4928 12.333 3.89062 12.333H12.8906C13.2884 12.333 13.67 12.175 13.9513 11.8937C14.2326 11.6124 14.3906 11.2308 14.3906 10.833V7.33301H2.39062Z" fill="#9D9D9D"/>
-                    </svg>
+                    <div class="order-placement__town-self-select-pickup__warehouse-input">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.8906 10.333C10.758 10.333 10.6308 10.3857 10.5371 10.4795C10.4433 10.5732 10.3906 10.7004 10.3906 10.833C10.3906 10.9656 10.4433 11.0928 10.5371 11.1866C10.6308 11.2803 10.758 11.333 10.8906 11.333H12.8906C13.0232 11.333 13.1504 11.2803 13.2442 11.1866C13.3379 11.0928 13.3906 10.9656 13.3906 10.833C13.3906 10.7004 13.3379 10.5732 13.2442 10.4795C13.1504 10.3857 13.0232 10.333 12.8906 10.333H10.8906ZM1.39062 5.83301C1.39063 5.16997 1.65402 4.53408 2.12286 4.06524C2.5917 3.5964 3.22758 3.33301 3.89062 3.33301H12.8906C13.5537 3.33301 14.1896 3.5964 14.6584 4.06524C15.1272 4.53408 15.3906 5.16997 15.3906 5.83301V10.833C15.3906 11.496 15.1272 12.1319 14.6584 12.6008C14.1896 13.0696 13.5537 13.333 12.8906 13.333H3.89062C3.22758 13.333 2.5917 13.0696 2.12286 12.6008C1.65402 12.1319 1.39062 11.496 1.39062 10.833V5.83301ZM14.3906 6.33301V5.83301C14.3906 5.43518 14.2326 5.05365 13.9513 4.77235C13.67 4.49104 13.2884 4.33301 12.8906 4.33301H3.89062C3.4928 4.33301 3.11127 4.49104 2.82996 4.77235C2.54866 5.05365 2.39062 5.43518 2.39062 5.83301V6.33301H14.3906ZM2.39062 7.33301V10.833C2.39062 11.2308 2.54866 11.6124 2.82996 11.8937C3.11127 12.175 3.4928 12.333 3.89062 12.333H12.8906C13.2884 12.333 13.67 12.175 13.9513 11.8937C14.2326 11.6124 14.3906 11.2308 14.3906 10.833V7.33301H2.39062Z" fill="#9D9D9D"/>
+                      </svg>
 
-                    <p>Бесплатно</p>
-                  </div>
+                      <p>Бесплатно</p>
+                    </div>
                     <div class="order-placement__town-self-select-pickup__warehouse-items">
                       <p>
                         6 товаров
@@ -337,127 +344,140 @@
                     </button>
                   </div>
 
-                <div class="order-placement__town-self-select-pickup__pvz">
-                  <div class="order-placement__town-self-select-def-pvz">
-                    <p>
-                      Пункт
-                    </p>
-
-                    <img src="" alt="">
-                  </div>
-
-                  <input type="text" name="pickup_pvz_address" class="order-placement__town-self-select-adress" value="" readonly aria-label="Адрес ПВЗ">
-
-                  <div class="order-placement__town-self-select-input">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3.72396 3H13.0573C13.7937 3 14.3906 3.59695 14.3906 4.33333V13.6667C14.3906 14.403 13.7937 15 13.0573 15H3.72396C2.98758 15 2.39062 14.403 2.39062 13.6667V4.33333C2.39062 3.59695 2.98758 3 3.72396 3Z" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M11.0547 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M5.72266 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M2.39062 7H14.3906" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    </svg>
-
-                    <p>
-                      Срок доставки:
-                    </p>
-
-                    <input type="text" name="pickup_pvz_delivery_time" class="order-placement__town-self-select-delivery-time" value="" readonly aria-label="Срок доставки">
-
-                    <div class="order-placement__town-self-select-input-info">
+                  <div class="order-placement__town-self-select-pickup__pvz">
+                    <div class="order-placement__town-self-select-def-pvz">
                       <p>
-                        после отправки со склада
+                        Пункт
                       </p>
+
+                      <img src="" alt="">
+                    </div>
+
+                    <input type="text" name="pickup_pvz_address" class="order-placement__town-self-select-adress" value="" readonly aria-label="Адрес ПВЗ">
+
+                    <div class="order-placement__town-self-select-input">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14.6654 8.00004C14.6654 11.6819 11.6806 14.6667 7.9987 14.6667C4.3168 14.6667 1.33203 11.6819 1.33203 8.00004C1.33203 4.31814 4.3168 1.33337 7.9987 1.33337C11.6806 1.33337 14.6654 4.31814 14.6654 8.00004Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                        <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                        <path d="M8 5.33337H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M3.72396 3H13.0573C13.7937 3 14.3906 3.59695 14.3906 4.33333V13.6667C14.3906 14.403 13.7937 15 13.0573 15H3.72396C2.98758 15 2.39062 14.403 2.39062 13.6667V4.33333C2.39062 3.59695 2.98758 3 3.72396 3Z" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M11.0547 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M5.72266 1.66602V4.33268" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M2.39062 7H14.3906" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
                       </svg>
 
-                      <div class="order-placement__town-self-select-input-info-block">
-                        <svg width="19" height="13" viewBox="0 0 19 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9.09375 0L18.187 12.75H0.000483513L9.09375 0Z" fill="white"/>
-                          <mask id="stroke0_1508_381" fill="white">
-                            <path d="M9.09375 0L18.187 12.75H0.000483513L9.09375 0Z"/>
-                          </mask>
-                          <path d="M9.09375 0L18.187 12.75H0.000483513L9.09375 0Z" stroke-width="2" stroke="#E8E3DE" mask="url(#stroke0_1508_381)"/>
+                      <p>
+                        Срок доставки:
+                      </p>
+
+                      <input type="hidden" name="pickup_pvz_delivery_time" class="order-placement__town-self-select-delivery-time" value="" aria-label="Срок доставки">
+
+                      <div class="order-placement__town-self-select-input-info">
+                        <p class="order-placement__town-self-select-delivery-label">
+                          после отправки со склада
+                        </p>
+                        <svg class="order-placement__town-self-select-input-info-svg-open" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14.6654 8.00004C14.6654 11.6819 11.6806 14.6667 7.9987 14.6667C4.3168 14.6667 1.33203 11.6819 1.33203 8.00004C1.33203 4.31814 4.3168 1.33337 7.9987 1.33337C11.6806 1.33337 14.6654 4.31814 14.6654 8.00004Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                          <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                          <path d="M8 5.33337H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
                         </svg>
 
-                        <p>
-                          Срок указан без учёта подготовки заказа к отправке. Фактическое время доставки может отличаться
-                        </p>
+                        <div class="order-placement__town-self-select-input-info-block">
+                          <svg width="21" height="17" viewBox="0 0 21 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.5 0L19.5933 12.75H1.40673L10.5 0Z" fill="white"/>
+                            <mask id="stroke0_1510_111" fill="white">
+                              <path d="M10.5 0L19.5933 12.75H1.40673L10.5 0Z"/>
+                            </mask>
+                            <path d="M10.5 0L19.5933 12.75H1.40673L10.5 0Z" stroke-width="2" stroke="#E8E3DE" mask="url(#stroke0_1510_111)"/>
+                            <path d="M20 13L18.3235 13L2.11765 13H1" stroke-width="3" stroke="white"/>
+                          </svg>
+
+
+                          <p>
+                            Срок указан без учёта подготовки заказа к отправке. Фактическое время доставки может отличаться
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="order-placement__town-self-select-input">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M10.8906 10.333C10.758 10.333 10.6308 10.3857 10.5371 10.4795C10.4433 10.5732 10.3906 10.7004 10.3906 10.833C10.3906 10.9656 10.4433 11.0928 10.5371 11.1866C10.6308 11.2803 10.758 11.333 10.8906 11.333H12.8906C13.0232 11.333 13.1504 11.2803 13.2442 11.1866C13.3379 11.0928 13.3906 10.9656 13.3906 10.833C13.3906 10.7004 13.3379 10.5732 13.2442 10.4795C13.1504 10.3857 13.0232 10.333 12.8906 10.333H10.8906ZM1.39062 5.83301C1.39063 5.16997 1.65402 4.53408 2.12286 4.06524C2.5917 3.5964 3.22758 3.33301 3.89062 3.33301H12.8906C13.5537 3.33301 14.1896 3.5964 14.6584 4.06524C15.1272 4.53408 15.3906 5.16997 15.3906 5.83301V10.833C15.3906 11.496 15.1272 12.1319 14.6584 12.6008C14.1896 13.0696 13.5537 13.333 12.8906 13.333H3.89062C3.22758 13.333 2.5917 13.0696 2.12286 12.6008C1.65402 12.1319 1.39062 11.496 1.39062 10.833V5.83301ZM14.3906 6.33301V5.83301C14.3906 5.43518 14.2326 5.05365 13.9513 4.77235C13.67 4.49104 13.2884 4.33301 12.8906 4.33301H3.89062C3.4928 4.33301 3.11127 4.49104 2.82996 4.77235C2.54866 5.05365 2.39062 5.43518 2.39062 5.83301V6.33301H14.3906ZM2.39062 7.33301V10.833C2.39062 11.2308 2.54866 11.6124 2.82996 11.8937C3.11127 12.175 3.4928 12.333 3.89062 12.333H12.8906C13.2884 12.333 13.67 12.175 13.9513 11.8937C14.2326 11.6124 14.3906 11.2308 14.3906 10.833V7.33301H2.39062Z" fill="#9D9D9D"/>
-                    </svg>
+                    <div class="order-placement__town-self-select-input">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.8906 10.333C10.758 10.333 10.6308 10.3857 10.5371 10.4795C10.4433 10.5732 10.3906 10.7004 10.3906 10.833C10.3906 10.9656 10.4433 11.0928 10.5371 11.1866C10.6308 11.2803 10.758 11.333 10.8906 11.333H12.8906C13.0232 11.333 13.1504 11.2803 13.2442 11.1866C13.3379 11.0928 13.3906 10.9656 13.3906 10.833C13.3906 10.7004 13.3379 10.5732 13.2442 10.4795C13.1504 10.3857 13.0232 10.333 12.8906 10.333H10.8906ZM1.39062 5.83301C1.39063 5.16997 1.65402 4.53408 2.12286 4.06524C2.5917 3.5964 3.22758 3.33301 3.89062 3.33301H12.8906C13.5537 3.33301 14.1896 3.5964 14.6584 4.06524C15.1272 4.53408 15.3906 5.16997 15.3906 5.83301V10.833C15.3906 11.496 15.1272 12.1319 14.6584 12.6008C14.1896 13.0696 13.5537 13.333 12.8906 13.333H3.89062C3.22758 13.333 2.5917 13.0696 2.12286 12.6008C1.65402 12.1319 1.39062 11.496 1.39062 10.833V5.83301ZM14.3906 6.33301V5.83301C14.3906 5.43518 14.2326 5.05365 13.9513 4.77235C13.67 4.49104 13.2884 4.33301 12.8906 4.33301H3.89062C3.4928 4.33301 3.11127 4.49104 2.82996 4.77235C2.54866 5.05365 2.39062 5.43518 2.39062 5.83301V6.33301H14.3906ZM2.39062 7.33301V10.833C2.39062 11.2308 2.54866 11.6124 2.82996 11.8937C3.11127 12.175 3.4928 12.333 3.89062 12.333H12.8906C13.2884 12.333 13.67 12.175 13.9513 11.8937C14.2326 11.6124 14.3906 11.2308 14.3906 10.833V7.33301H2.39062Z" fill="#9D9D9D"/>
+                      </svg>
 
-                    <p>
-                      Стоимость:
-                    </p>
+                      <p>
+                        Стоимость:
+                      </p>
 
-                    <input type="text" name="pickup_pvz_price" class="order-placement__town-self-select-price" value="" readonly aria-label="Стоимость">
-                  </div>
-
-                  <div class="order-placement__town-self-select-items">
-                    <p class="order-placement__town-self-select-items-title">
-                      2 товара
-                    </p>
-
-                    <div class="order-placement__town-self-select-items-block">
-                      <a href="#" class="order-placement__town-self-select-item">
-                        <img src="../assets/images/modal-self-pickup/photo.png" alt="">
-                      </a>
-                      <a href="#" class="order-placement__town-self-select-item">
-                        <img src="../assets/images/modal-self-pickup/photo.png" alt="">
-                      </a>
+                      <input type="text" name="pickup_pvz_price" class="order-placement__town-self-select-price" value="" readonly aria-label="Стоимость">
                     </div>
-                  </div>
 
-                  <p class="order-placement__town-self-select-info">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M14.6693 7.99967C14.6693 11.6816 11.6845 14.6663 8.0026 14.6663C4.32071 14.6663 1.33594 11.6816 1.33594 7.99967C1.33594 4.31778 4.32071 1.33301 8.0026 1.33301C11.6845 1.33301 14.6693 4.31778 14.6693 7.99967Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 5.33301V7.99967" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 10.667H8.00667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    </svg>
+                    <div class="order-placement__town-self-select-items">
+                      <p class="order-placement__town-self-select-items-title">
+                        2 товара
+                      </p>
 
-                    Когда заказ поступит в ПВЗ, вы получите уведомление
-                  </p>
+                      <div class="order-placement__town-self-select-items-block">
+                        <a href="#" class="order-placement__town-self-select-item">
+                          <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                        </a>
+                        <a href="#" class="order-placement__town-self-select-item">
+                          <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                        </a>
+                      </div>
+                    </div>
 
-                  <button type="button" class="order-placement__town-self-select-pickup__pvz-change">
-                    Изменить
-                  </button>
-                </div>
+                    <p class="order-placement__town-self-select-info">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.6693 7.99967C14.6693 11.6816 11.6845 14.6663 8.0026 14.6663C4.32071 14.6663 1.33594 11.6816 1.33594 7.99967C1.33594 4.31778 4.32071 1.33301 8.0026 1.33301C11.6845 1.33301 14.6693 4.31778 14.6693 7.99967Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M8 5.33301V7.99967" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M8 10.667H8.00667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      </svg>
 
-                <div class="order-placement__town-self-select-pickup__basket">
-                  <p class="order-placement__town-self-select-pickup__basket-title">
-                    Эти товары останутся в корзине
-                  </p>
-
-                  <p class="order-placement__town-self-select-pickup__basket-subtitle">
-                    Товары не войдут в текущий заказ. Вы сможете оформить их позднее
-                  </p>
-
-                  <div class="order-placement__town-self-select-pickup__basket-items">
-                    <p>
-                      2 товара
+                      Когда заказ поступит в ПВЗ, вы получите уведомление
                     </p>
 
-                    <div class="order-placement__town-self-select-pickup__basket-items-block">
-                      <a href="#" class="order-placement__town-self-select-pickup__basket-item">
-                        <img src="../assets/images/modal-self-pickup/photo.png" alt="">
-                      </a>
-                      <a href="#" class="order-placement__town-self-select-pickup__basket-item">
-                        <img src="../assets/images/modal-self-pickup/photo.png" alt="">
-                      </a>
-                    </div>
+                    <button type="button" class="order-placement__town-self-select-pickup__pvz-change">
+                      Изменить
+                    </button>
                   </div>
 
-                  <button type="button" class="order-placement__town-self-select-pickup__basket-choose">
-                    Изменить
-                  </button>
+                  <div class="order-placement__town-self-select-pickup__basket">
+                    <p class="order-placement__town-self-select-pickup__basket-title">
+                      Эти товары останутся в корзине
+                    </p>
+
+                    <p class="order-placement__town-self-select-pickup__basket-subtitle">
+                      Товары не войдут в текущий заказ. Вы сможете оформить их позднее
+                    </p>
+
+                    <div class="order-placement__town-self-select-pickup__basket-items">
+                      <p>
+                        2 товара
+                      </p>
+
+                      <div class="order-placement__town-self-select-pickup__basket-items-block">
+                        <a href="#" class="order-placement__town-self-select-pickup__basket-item">
+                          <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                        </a>
+                        <a href="#" class="order-placement__town-self-select-pickup__basket-item">
+                          <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                        </a>
+                      </div>
+                    </div>
+
+                    <button type="button" class="order-placement__town-self-select-pickup__basket-choose">
+                      Изменить
+                    </button>
+                  </div>
                 </div>
+              </div>
+
+              <!-- СПОСОБ ПОЛУЧЕНИЯ ДОСТАВКА ПО АДРЕСУ -->
+              <div class="order-placement__town-deliverys__content">
+
+              </div>
+
+              <!-- СПОСОБ ПОЛУЧЕНИЯ ТРАНСПОРТНАЯ КОМПАНИЯ -->
+              <div class="order-placement__town-deliverys__content">
+
               </div>
             </div>
           </div>

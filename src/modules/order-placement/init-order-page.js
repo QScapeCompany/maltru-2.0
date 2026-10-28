@@ -42,9 +42,33 @@ import { chooseCar } from "../modal-choose-car/choose-car.js";
 import { modalChooseCarAdd } from "../modal-choose-car/modal-choose-car-add.js";
 import { dadataInit } from "../../reused-js/dadata-init.js";
 import { initAddressPostalCode } from "../modal-add-address/address-postal-code.js";
+import { modalAddAddressOpen } from "../modal-add-address/modal-add-address-open.js";
+import { addressFormValidation } from "../modal-add-address/car-form-validation.js";
+import { chooseAddress } from "../modal-choose-address/choose-address.js";
+import { modalChooseAddressAdd } from "../modal-choose-address/modal-choose-address-add.js";
+import { tabChooseDelivery } from "./choose-delivery-tab.js";
+import { dopPreferredAccordion } from "../modal-preferred-warehouse/dop-accordion.js";
+import { modalPreferredWarehouseOpen } from "../modal-preferred-warehouse/modal-preferred-warehouse-open.js";
+import {
+  clearSelectedPreferredWarehouse,
+  initPreferredWarehouseSelection,
+  loadSelectedPreferredWarehouse,
+  renderPreferredWarehouseItems,
+  setSelectedPreferredWarehouse,
+  updateActiveItem,
+} from "../modal-preferred-warehouse/preferred-warehouse.js";
+import {
+  bindPreferredWarehouseClean,
+  renderPreferredWarehouseDisplay,
+} from "./preferred-warehouse-display.js";
+import {
+  modalPreferredWarehouseCleanOpen
+} from "../modal-preferred-warehouse-clean/modal-preferred-warehouse-clean-open.js";
 export function initOrderPage({
+  addressSaveOrder,
   carsSaveOrder,
   placemarksByDeliveryTab,
+  placemarksPreferredWarehouse,
   recipientsOrder,
 }) {
   choosePointCheckbox();
@@ -63,6 +87,47 @@ export function initOrderPage({
   openModalSelectInfo();
   dadataInit();
   initAddressPostalCode();
+  modalAddAddressOpen();
+  addressFormValidation();
+  modalPreferredWarehouseCleanOpen();
+  renderPreferredWarehouseItems(placemarksPreferredWarehouse);
+
+  const preferredWarehouseModal = modalPreferredWarehouseOpen({
+    onOpen: updateActiveItem,
+  });
+
+  initPreferredWarehouseSelection(placemarksPreferredWarehouse, (warehouse) => {
+    preferredWarehouseModal.close();
+    renderPreferredWarehouseDisplay(warehouse);
+  });
+
+  const savedPreferredWarehouse = loadSelectedPreferredWarehouse();
+  if (savedPreferredWarehouse) {
+    setSelectedPreferredWarehouse(savedPreferredWarehouse.id);
+    renderPreferredWarehouseDisplay(savedPreferredWarehouse);
+  } else {
+    renderPreferredWarehouseDisplay(null);
+  }
+
+  bindPreferredWarehouseClean(() => {
+    clearSelectedPreferredWarehouse();
+    renderPreferredWarehouseDisplay(null);
+  });
+
+  dopPreferredAccordion();
+
+  const tabChooseDeliveryInit = tabChooseDelivery();
+  tabChooseDeliveryInit.init();
+
+  const chooseAddressModal = modalChooseAddressAdd();
+  const addressSearchInput = document.getElementById("order-address-search");
+  chooseAddress({
+    addresses: addressSaveOrder,
+    onConfirm: (address) => {
+      chooseAddressModal.close();
+      if (addressSearchInput) addressSearchInput.value = address.address;
+    },
+  });
 
   const chooseCarModal = modalChooseCarAdd();
   chooseCar({

@@ -51,8 +51,11 @@ import {
   bindPassportClearButton,
   renderPassportDisplay,
 } from "../modules/order-placement/passport-display.js";
-import { tabChooseDelivery } from "../modules/order-placement/choose-delivery-tab.js";
-
+import { registrationFormValidation } from "../modules/modal-registration/registration-form-validation.js";
+import {
+  handleKeyUp,
+  initCodeInputs,
+} from "../modules/modal-registration/handle-key-up.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -79,6 +82,10 @@ document.addEventListener("DOMContentLoaded", function () {
   passportApplyButton();
   renderPassportDisplay();
   bindPassportClearButton();
+  registrationFormValidation();
+  initCodeInputs(
+    document.querySelector(".modal-registration__form-code-items"),
+  );
 
   const tabs = tabOpenCatalog();
   tabs.init();
@@ -172,6 +179,41 @@ document.addEventListener("DOMContentLoaded", function () {
       delivery_time: "5-7 дней",
       name_delivery: "../assets/images/map/name-delivery-three.png",
       price: "150 рублей",
+    },
+  ];
+
+  const placemarksPreferredWarehouse = [
+    {
+      id: "preferred-1",
+      name: "Московская область",
+      address:
+        "Грейнрус склад, Горки Ленинские 2ГИС: Московская область, рп. Горки Ленинские, квартал Пронино, вл. 1, стр. 1. Яндекс: Каширское шоссе, 30-й километр, вл. 1 стр. 1.",
+      schedule: "Пн–Вс 09:00-21:00",
+      products: "Доступно товаров 8 из 8",
+    },
+    {
+      id: "preferred-2",
+      name: "Московская область",
+      address:
+        "Грейнрус склад, Горки Ленинские 2ГИС: Московская область, рп. Горки Ленинские, квартал Пронино, вл. 1, стр. 1. Яндекс: Каширское шоссе, 30-й километр, вл. 1 стр. 1.",
+      schedule: "Пн–Вс 09:00-21:00",
+      products: "Доступно товаров 8 из 8",
+    },
+    {
+      id: "preferred-3",
+      name: "Московская область",
+      address:
+        "Грейнрус склад, Горки Ленинские 2ГИС: Московская область, рп. Горки Ленинские, квартал Пронино, вл. 1, стр. 1. Яндекс: Каширское шоссе, 30-й километр, вл. 1 стр. 1.",
+      schedule: "Пн–Вс 09:00-21:00",
+      products: "Доступно товаров 4 из 8",
+    },
+    {
+      id: "preferred-4",
+      name: "Московская область",
+      address:
+        "Грейнрус склад, Горки Ленинские 2ГИС: Московская область, рп. Горки Ленинские, квартал Пронино, вл. 1, стр. 1. Яндекс: Каширское шоссе, 30-й километр, вл. 1 стр. 1.",
+      schedule: "Пн–Вс 09:00-21:00",
+      products: "Доступно товаров 8 из 8",
     },
   ];
 
@@ -273,6 +315,44 @@ document.addEventListener("DOMContentLoaded", function () {
     },
   ];
 
+  const addressSaveOrder = [
+    {
+      id: "address-1",
+      address: "г. Москва ул. Лесная, д. 12, кв. 34",
+      postalCode: "125047",
+    },
+    {
+      id: "address-2",
+      address: "г. Москва ул. Правды, д. 7, офис 12",
+      postalCode: "125047",
+    },
+    {
+      id: "address-3",
+      address: "г. Москва ул. Лесная, д. 12, кв. 34",
+      postalCode: "125047",
+    },
+    {
+      id: "address-4",
+      address: "г. Москва ул. Правды, д. 7, офис 12",
+      postalCode: "125047",
+    },
+    {
+      id: "address-5",
+      address: "г. Москва ул. Лесная, д. 12, кв. 34",
+      postalCode: "125047",
+    },
+    {
+      id: "address-6",
+      address: "г. Москва ул. Правды, д. 7, офис 12",
+      postalCode: "125047",
+    },
+    {
+      id: "address-7",
+      address: "г. Москва ул. Лесная, д. 12, кв. 34",
+      postalCode: "125047",
+    },
+  ];
+
   // Порядок совпадает с вкладками служб доставки в modal-self-pickup.html
   const placemarksByDeliveryTab = [
     placemarksBoxberry,
@@ -330,12 +410,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isOrderPage) {
     initOrderPage({
+      addressSaveOrder,
       carsSaveOrder,
       placemarksByDeliveryTab,
+      placemarksPreferredWarehouse,
       recipientsOrder,
     });
-
-    const tabChooseDeliveryInit = tabChooseDelivery();
-    tabChooseDeliveryInit.init();
   }
 });

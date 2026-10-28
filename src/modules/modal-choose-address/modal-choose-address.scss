@@ -1,0 +1,161 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-choose-address {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: none;
+  overflow: hidden;
+
+  &__container {
+    width: 520px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    height: auto;
+    padding: 34px 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    cursor: pointer;
+  }
+
+  &__title {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    font-family: $font-manrope-600;
+    color: #1A1A1A;
+    margin-bottom: 20px;
+  }
+
+  &__subtitle {
+    margin-top: 20px;
+    padding-bottom: 2px;
+
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    color: #9C9A9B;
+    font-weight: 400;
+  }
+
+  &__body {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__items {
+    height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar-thumb {
+      background: #CBCBCB;
+      border-radius: 30px;
+      width: 8px;
+    }
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+  }
+
+  &__item {
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #CBCBCB;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    &:hover,
+    &-active {
+      border: 1px solid #75B86B;
+    }
+
+    &-title {
+      font-size: 16px;
+      line-height:18px;
+      font-family: $font-manrope-600;
+      color: #1A1A1A;
+      font-weight: 600;
+    }
+
+    &-subtitle {
+      font-size: 12px;
+      line-height:16px;
+      font-family: $font-manrope-400;
+      color: #3B4046;
+      font-weight: 400;
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      margin-top: 2px;
+      align-items: center;
+
+      a {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        align-items: center;
+        font-size: 12px;
+        line-height:16px;
+        font-family: $font-manrope-400;
+        color: #3B4046;
+        font-weight: 400;
+      }
+
+      p {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        align-items: center;
+        font-size: 12px;
+        line-height:16px;
+        font-family: $font-manrope-400;
+        color: #3B4046;
+        font-weight: 400;
+      }
+    }
+  }
+
+  &__footer {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+
+    button {
+      width: 100%;
+      padding: 13px 0;
+    }
+  }
+}

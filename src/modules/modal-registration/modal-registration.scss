@@ -1,0 +1,188 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-registration {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  overflow: hidden;
+
+  &__container {
+    width: 640px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    height: auto;
+    padding: 44px 22px 42px;
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+  }
+
+  &__title {
+    font-size: 24px;
+    line-height: 26px;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  &__subtitle {
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #000000;
+    margin-top: 18px;
+  }
+
+  &__form {
+    margin-top: 30px;
+    width: 407px;
+    gap: 20px;
+
+    button {
+      padding: 13px 0;
+    }
+  }
+
+
+  &__login-open {
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #579A4D;
+    text-align: center;
+    width: max-content;
+    margin: 24px auto 0;
+    position: relative;
+    left: 0;
+    right: 0;
+    display: flex;
+
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__step-not-found {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .modal-registration__subtitle {
+      width: 327px;
+      text-align: center;
+    }
+
+    .modal-registration__step-link {
+      padding: 13px 108.5px;
+      margin-top: 34px;
+    }
+
+    .modal-registration__change-phone {
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #579A4D;
+      text-align: center;
+      width: max-content;
+      margin: 22px auto 0;
+      position: relative;
+      left: 0;
+      right: 0;
+      display: flex;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__step-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+  }
+
+  &__step-code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    .error-text {
+      left: auto;
+      margin-right: auto;
+      margin-left: auto;
+      right: auto;
+    }
+  }
+
+  &__form-code-items {
+    display: flex;
+    flex-direction: row;
+    gap: 9px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__form-code-item {
+    border-radius: 8px;
+    border: 1px solid #CBCBCB;
+    background-color: transparent;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px;
+
+    &:nth-child(3) {
+      margin-right: 34px;
+    }
+
+    input {
+      background-color: transparent;
+      border: none;
+      padding: 0 0 2px 0;
+
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #1A1A1A;
+      border-radius: 0;
+      text-align: center;
+
+      &:focus {
+        border-bottom: 1px solid #CBCBCB;
+      }
+    }
+  }
+}

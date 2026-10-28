@@ -1,0 +1,170 @@
+<section class="modal-registration">
+  <div class="modal-registration__container">
+    <div class="modal-registration__close">
+      <svg width="9" height="10" viewBox="0 0 9 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.25 0.75L0.75 9.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+        <path d="M0.75 0.75L8.25 9.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+      </svg>
+    </div>
+
+    <!-- шаг 1 ВВОД НОМЕРА
+    <div class="modal-registration__step" data-step="phone" hidden>
+      <p class="modal-registration__title">
+        Войти или зарегистрироваться
+      </p>
+
+      <p class="modal-registration__subtitle">
+        Чтобы продолжить, войдите или зарегистрируйтесь
+      </p>
+
+      <form action="" class="modal-registration__form">
+        <div class="modal-add-recipient__form-item">
+          <input
+            class="phone-input"
+            id="registration-phone"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <button class="btn-green-disabled modal-registration__form-submit">
+          Продолжить
+        </button>
+      </form>
+
+      <button class="modal-registration__login-open">
+        Войти по логину и паролю
+      </button>
+    </div>-->
+
+
+    <!-- шаг 2.1 НЕ УДАЛОСЬ НАЙТИ ПОЛЬЗОВАТЕЛЯ С ТАКИМ НОМЕРОМ
+    <div class="modal-registration__step modal-registration__step-not-found" data-step="not-found-user">
+      <div class="modal-registration__step-back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 12H5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+          <path d="M12 19L5 12L12 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+        </svg>
+      </div>
+
+      <p class="modal-registration__title">
+        Аккаунт с таким номером не найден
+      </p>
+
+      <p class="modal-registration__subtitle">
+        Мы не нашли аккаунта с указанным номером телефона, создайте аккаунт, чтобы продолжить покупку
+      </p>
+
+      <a href="#" class="btn-green modal-registration__step-link">
+        Перейти к регистрации
+      </a>
+
+      <button class="modal-registration__change-phone">
+        Указать другой номер телефона
+      </button>
+
+      <button class="modal-registration__login-open">
+        Войти по логину и паролю
+      </button>
+    </div>-->
+
+    <!-- шаг 2.2 ВВОД КОДА-->
+    <div class="modal-registration__step modal-registration__step-code" data-step="code">
+      <div class="modal-registration__step-back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 12H5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+          <path d="M12 19L5 12L12 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+        </svg>
+      </div>
+
+      <p class="modal-registration__title">
+        Введите код из СМС
+      </p>
+
+      <p class="modal-registration__subtitle">
+        Отправили код подтверждения на +7 920 *** 0804
+      </p>
+
+      <form action="" class="modal-registration__form">
+        <div class="modal-registration__form-code-items">
+          <div class="modal-registration__form-code-item">
+            <input
+              type="text"
+              name="code"
+              pattern="\d*"
+              id="code-1"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="1"
+              aria-label="Цифра 1"
+            >
+          </div>
+          <div class="modal-registration__form-code-item">
+            <input
+              type="text"
+              name="code"
+              pattern="\d*"
+              id="code-2"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="1"
+              aria-label="Цифра 2"
+            >
+          </div>
+          <div class="modal-registration__form-code-item">
+            <input
+              type="text"
+              name="code-3"
+              pattern="\d*"
+              id="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="1"
+              aria-label="Цифра 3"
+            >
+          </div>
+          <div class="modal-registration__form-code-item">
+            <input
+              type="text"
+              name="code-4"
+              pattern="\d*"
+              id="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="1"
+              aria-label="Цифра 4"
+            >
+          </div>
+          <div class="modal-registration__form-code-item">
+            <input
+              type="text"
+              name="code-5"
+              pattern="\d*"
+              id="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="1"
+              aria-label="Цифра 5"
+            >
+          </div>
+          <div class="modal-registration__form-code-item">
+            <input
+              type="text"
+              name="code-6"
+              pattern="\d*"
+              id="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="1"
+              aria-label="Цифра 6"
+            >
+          </div>
+        </div>
+        <p class="error-text">аааа</p>
+      </form>
+
+      <button class="modal-registration__login-open">
+        Войти по логину и паролю
+      </button>
+    </div>
+  </div>
+</section>

@@ -403,6 +403,122 @@
     }
   }
 
+  &__town-transport-company__warehouse {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #75B86B;
+
+    input {
+      font-size: 12px !important;
+      line-height: 16px !important;
+      font-weight: 600 !important;
+      color: #191919;
+      font-family: $font-manrope-600 !important;
+      border-radius: 0;
+
+      background: transparent !important;
+      padding: 0 !important;
+      border: none !important;
+    }
+
+    &-title {
+      display: flex;
+      flex-direction: row;
+      gap: 2px;
+
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+
+      input {
+        font-size: 14px !important;
+        line-height: 18px !important;
+      }
+
+      &-adress {
+        margin-top: 8px;
+      }
+
+      &-work-time {
+        margin-top: 4px;
+      }
+    }
+
+    &-input {
+      display: flex;
+      flex-direction: row;
+      margin-top: 8px;
+      align-items: center;
+
+      p {
+        color: #191919;
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        margin-left: 4px;
+        margin-right: 2px;
+      }
+    }
+
+    &-items {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+
+      p {
+        font-size: 14px;
+        line-height: 16px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+      }
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+    }
+
+    &-item {
+      width: 72px;
+      height: 72px;
+      min-width: 72px;
+      min-height: 72px;
+      border-radius: 8px;
+      border: 1px solid #EDEDED;
+    }
+
+    &-choose {
+      margin-top: 18px;
+      padding: 0 !important;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      font-family: $font-manrope-400;
+      color: #579A4D;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #75B86B;
+      }
+    }
+
+    &-adress {
+      color: #3B4046 !important;
+      margin-top: 8px !important;
+    }
+
+    &-work-time {
+      color: #3B4046 !important;
+      margin-top: 4px !important;
+    }
+  }
+
   &__town-self-select-pickup__warehouse {
     padding: 12px 16px;
     border-radius: 10px;
@@ -1188,6 +1304,21 @@
         font-weight: 400;
         color: #1A1A1A;
       }
+
+      &-info {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+
+        p {
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #EAB100;
+        }
+      }
     }
 
     &-footer {
@@ -1242,7 +1373,7 @@
     }
 
     &-info {
-      padding: 12px 24px 61.47px;
+      padding: 12px 24px 20px;
       font-size: 12px;
       line-height: 16px;
       font-family: $font-manrope-400;
@@ -1468,6 +1599,7 @@
       border-radius: 8px;
       width: 170px;
       height: 90px;
+      margin-top: 0 !important;
       min-height: 90px;
       max-height: 90px;
       display: flex;
@@ -1476,6 +1608,19 @@
       cursor: pointer;
 
       transition: all 0.3s ease;
+
+      .order-placement__town-address-option-delivery-input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+      }
+
+      // Стиль выбранного варианта
+      &:has(.order-placement__town-address-option-delivery-input:checked) {
+        border-color: #75B86B;
+      }
 
       &:has(.order-placement__town-address-option-delivery-item-loading) {
         &:hover {
@@ -1570,5 +1715,127 @@
         border: 1px solid #75B86B;
       }
     }
+  }
+}
+
+.order-placement__town-transport-company {
+  &-header {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &-block {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+
+      button {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #9C9A9B;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: $color-accent;
+        }
+      }
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A212B;
+    }
+
+    span {
+      padding: 4px 0;
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+    }
+  }
+
+  &-title {
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #191919;
+  }
+
+  &-choose {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &-items {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  &-item {
+    max-width: 170px;
+    width: 170px;
+    height: 63px;
+    border-radius: 8px;
+    border: 1px solid #CBCBCB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    .order-placement__town-address-option-delivery-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    &:hover {
+      border: 1px solid #75B86B;
+    }
+
+    // Стиль выбранного варианта
+    &:has(.order-placement__town-address-option-delivery-input:checked) {
+      border-color: $color-accent;
+    }
+  }
+
+  &-select {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    button {
+      padding: 13px 71.5px;
+      width: max-content;
+    }
+  }
+
+  &-info {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+
+    font-size: 12px;
+    line-height: 16px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #9C9A9B;
   }
 }

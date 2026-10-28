@@ -82,176 +82,6 @@
                   </div>
                 </label>
               </div>
-              <!-- СПОСОБ ПОЛУЧЕНИЯ ДОСТАВКА ПО АДРЕСУ -->
-              <div class="order-placement__town-deliverys__content">
-                <div class="order-placement__town-address">
-                  <p class="order-placement__town-address-title">
-                    Адрес доставки:
-                  </p>
-
-                  <form class="header-nav__search-open" action="">
-                    <label>
-                      <div class="header-nav__search__form-input">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M14 6.66675C14 11.3334 8 15.3334 8 15.3334C8 15.3334 2 11.3334 2 6.66675C2 5.07545 2.63214 3.54933 3.75736 2.42411C4.88258 1.29889 6.4087 0.666748 8 0.666748C9.5913 0.666748 11.1174 1.29889 12.2426 2.42411C13.3679 3.54933 14 5.07545 14 6.66675Z" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
-                          <path d="M10 6.66675C10 7.77132 9.10457 8.66675 8 8.66675C6.89543 8.66675 6 7.77132 6 6.66675C6 5.56218 6.89543 4.66675 8 4.66675C9.10457 4.66675 10 5.56218 10 6.66675Z" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
-                        </svg>
-
-                        <input id="order-address-search" type="text" placeholder="Введите адрес доставки" class="header-nav__search__form-text">
-
-                        <!-- ПРИ НАЖАТИИ ПЕРЕЗАГРУЖАТЬ СТРАНИЦУ И ПОДТЯГИВАТЬ НОВЫЕ ДАННЫЕ ПО НОВОМУ АДРЕСУ -->
-                        <button class="header-nav__search__form-input-change">
-                          Изменить
-                        </button>
-                      </div>
-                    </label>
-                  </form>
-
-                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ПОЛЬЗОВАТЕЛЬ ВОШЁЛ/ЗАРЕГИСТРИРОВАЛСЯ -->
-                  <div class="order-placement__town-address-change">
-                    <button>
-                      Выбрать из сохраненных
-                    </button>
-                    <button>
-                      Добавить новый
-                    </button>
-                  </div>
-
-                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ПОЛЬЗОВАТЕЛЬ ВЫБРАЛ КОНКРЕТНЫЙ АДРЕС -->
-                  <div class="order-placement__town-address-option-delivery">
-                    <div class="order-placement__town-address-option-delivery-header">
-                      <p>
-                        Вариант доставки:
-                      </p>
-
-                      <span>
-                        Доступно 3 варианта, выберите подходящий
-                      </span>
-                    </div>
-
-                    <div class="order-placement__town-address-option-delivery-items">
-                      <div class="order-placement__town-address-option-delivery-item">
-                        <img src="../assets/images/map/name-delivery-two.png" alt="">
-
-                        <p>
-                          2-4 дня
-                        </p>
-
-                        <span>
-                          805 ₽
-                        </span>
-                      </div>
-
-
-
-                      <div class="order-placement__town-address-option-delivery-item">
-                        <img src="../assets/images/map/name-delivery-four.png" alt="">
-
-                        <p>
-                          5–7 дней
-                        </p>
-
-                        <span>
-                          685 ₽
-                        </span>
-                      </div>
-
-                      <div class="order-placement__town-address-option-delivery-item">
-                        <img src="../assets/images/map/name-delivery-three.png" alt="">
-
-                        <p>
-                          3–5 дней
-                        </p>
-
-                        <span>
-                          745 ₽
-                        </span>
-                      </div>
-                    </div>
-
-                    <!-- БЛОК ВЫВОДИТСЯ, КОГДА ЗАКАЗ ВЕСИТ МЕНЬШЕ 30КГ -->
-                    <div class="order-placement__town-address-info">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                        <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                        <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      </svg>
-
-                      <p>
-                        Доставка оплачивается отдельно курьеру при получении заказа
-                      </p>
-                    </div>
-
-                  </div>
-
-                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ПОЛЬЗОВАТЕЛЬ КОРРЕКТИРУЕТ АДРЕС ВМЕСТО БЛОКА order-placement__town-address-option-delivery С УЖЕ УКАЗАННЫМ АДРЕСОМ
-                  <div class="order-placement__town-address-option-delivery">
-                    <div class="order-placement__town-address-option-delivery-header">
-                      <p>
-                        Вариант доставки:
-                      </p>
-                    </div>
-
-                    <div class="order-placement__town-address-option-delivery-items">
-                      <div class="order-placement__town-address-option-delivery-item">
-                        <div class="order-placement__town-address-option-delivery-item-loading">
-                          <div class="order-placement__town-address-option-delivery-item-loading-top"></div>
-                          <div class="order-placement__town-address-option-delivery-item-loading-body"></div>
-                          <div class="order-placement__town-address-option-delivery-item-loading-bottom"></div>
-                        </div>
-                      </div>
-
-                      <div class="order-placement__town-address-option-delivery-item">
-                        <div class="order-placement__town-address-option-delivery-item-loading">
-                          <div class="order-placement__town-address-option-delivery-item-loading-top"></div>
-                          <div class="order-placement__town-address-option-delivery-item-loading-body"></div>
-                          <div class="order-placement__town-address-option-delivery-item-loading-bottom"></div>
-                        </div>
-                      </div>
-
-                      <div class="order-placement__town-address-option-delivery-item">
-                        <div class="order-placement__town-address-option-delivery-item-loading">
-                          <div class="order-placement__town-address-option-delivery-item-loading-top"></div>
-                          <div class="order-placement__town-address-option-delivery-item-loading-body"></div>
-                          <div class="order-placement__town-address-option-delivery-item-loading-bottom"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>-->
-
-                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ЗАКАЗ ВЕСИТ МЕНЬШЕ 30КГ И НЕ ВВЕДЕНО НАЖАТА КНОПКА "ИЗМЕНИТЬ"
-                  <div class="order-placement__town-address-info">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                      <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
-                    </svg>
-
-                    <p>
-                      Стоимость и сроки доставки будут рассчитаны после выбора адреса
-                    </p>
-                  </div>-->
-
-                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ЗАКАЗ ВЕСИТ МЕНЬШЕ 30КГ
-                  <div class="order-placement__town-address-info-weight">
-                    <p>
-                      Стоимость и сроки доставки будут рассчитаны после выбора адреса
-                    </p>
-
-                    <div class="order-placement__town-address-info-weight-dop">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9300"/>
-                        <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9300"/>
-                        <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9300"/>
-                      </svg>
-
-                      <p>
-                        Заказы весом более 30 кг доставляются до подъезда
-                      </p>
-                    </div>
-                  </div>-->
-                </div>
-              </div>
 
               <!-- СПОСОБ ПОЛУЧЕНИЯ ЗАБЕРУ САМ -->
               <div class="order-placement__town-deliverys__content">
@@ -640,9 +470,328 @@
                 </div>
               </div>
 
+              <!-- СПОСОБ ПОЛУЧЕНИЯ ДОСТАВКА ПО АДРЕСУ -->
+              <div class="order-placement__town-deliverys__content">
+                <div class="order-placement__town-address">
+                  <p class="order-placement__town-address-title">
+                    Адрес доставки:
+                  </p>
+
+                  <form class="header-nav__search-open" action="">
+                    <label>
+                      <div class="header-nav__search__form-input">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14 6.66675C14 11.3334 8 15.3334 8 15.3334C8 15.3334 2 11.3334 2 6.66675C2 5.07545 2.63214 3.54933 3.75736 2.42411C4.88258 1.29889 6.4087 0.666748 8 0.666748C9.5913 0.666748 11.1174 1.29889 12.2426 2.42411C13.3679 3.54933 14 5.07545 14 6.66675Z" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                          <path d="M10 6.66675C10 7.77132 9.10457 8.66675 8 8.66675C6.89543 8.66675 6 7.77132 6 6.66675C6 5.56218 6.89543 4.66675 8 4.66675C9.10457 4.66675 10 5.56218 10 6.66675Z" stroke-linecap="round" stroke-linejoin="round" stroke="#191919"/>
+                        </svg>
+
+                        <input id="order-address-search" type="text" placeholder="Введите адрес доставки" class="header-nav__search__form-text">
+
+                        <!-- ПРИ НАЖАТИИ ПЕРЕЗАГРУЖАТЬ СТРАНИЦУ И ПОДТЯГИВАТЬ НОВЫЕ ДАННЫЕ ПО НОВОМУ АДРЕСУ -->
+                        <button class="header-nav__search__form-input-change">
+                          Изменить
+                        </button>
+                      </div>
+                    </label>
+                  </form>
+
+                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ПОЛЬЗОВАТЕЛЬ ВОШЁЛ/ЗАРЕГИСТРИРОВАЛСЯ -->
+                  <div class="order-placement__town-address-change">
+                    <button class="modal-choose-address-open">
+                      Выбрать из сохраненных
+                    </button>
+                    <button class="modal-add-address-open">
+                      Добавить новый
+                    </button>
+                  </div>
+
+                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ПОЛЬЗОВАТЕЛЬ ВЫБРАЛ КОНКРЕТНЫЙ АДРЕС -->
+                  <div class="order-placement__town-address-option-delivery">
+                    <div class="order-placement__town-address-option-delivery-header">
+                      <p>
+                        Вариант доставки:
+                      </p>
+
+                      <span>
+                        Доступно 3 варианта, выберите подходящий
+                      </span>
+                    </div>
+
+                    <form class="order-placement__town-address-option-delivery-items">
+                      <label class="order-placement__town-address-option-delivery-item">
+                        <input
+                          type="radio"
+                          name="deliveryVariant"
+                          value="2-4"
+                          data-price="805"
+                          class="order-placement__town-address-option-delivery-input"
+                        >
+
+                        <img src="../assets/images/map/name-delivery-two.png" alt="">
+
+                        <p>
+                          2-4 дня
+                        </p>
+
+                        <span>
+                          805 ₽
+                        </span>
+                      </label>
+
+                      <label class="order-placement__town-address-option-delivery-item">
+                        <input
+                          type="radio"
+                          name="deliveryVariant"
+                          value="5-7"
+                          data-price="685"
+                          class="order-placement__town-address-option-delivery-input"
+                        >
+                        <img src="../assets/images/map/name-delivery-four.png" alt="">
+
+                        <p>
+                          5–7 дней
+                        </p>
+
+                        <span>
+                          685 ₽
+                        </span>
+                      </label>
+
+                      <label class="order-placement__town-address-option-delivery-item">
+                        <input
+                          type="radio"
+                          name="deliveryVariant"
+                          value="3-5"
+                          data-price="745"
+                          class="order-placement__town-address-option-delivery-input"
+                        >
+                        <img src="../assets/images/map/name-delivery-three.png" alt="">
+
+                        <p>
+                          3–5 дней
+                        </p>
+
+                        <span>
+                          745 ₽
+                        </span>
+                      </label>
+                    </form>
+
+                    <!-- БЛОК ВЫВОДИТСЯ, КОГДА ЗАКАЗ ВЕСИТ МЕНЬШЕ 30КГ -->
+                    <div class="order-placement__town-address-info">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                        <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      </svg>
+
+                      <p>
+                        Доставка оплачивается отдельно курьеру при получении заказа
+                      </p>
+                    </div>
+
+                  </div>
+
+                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ПОЛЬЗОВАТЕЛЬ КОРРЕКТИРУЕТ АДРЕС ВМЕСТО БЛОКА order-placement__town-address-option-delivery С УЖЕ УКАЗАННЫМ АДРЕСОМ
+                  <div class="order-placement__town-address-option-delivery">
+                    <div class="order-placement__town-address-option-delivery-header">
+                      <p>
+                        Вариант доставки:
+                      </p>
+                    </div>
+
+                    <div class="order-placement__town-address-option-delivery-items">
+                      <div class="order-placement__town-address-option-delivery-item">
+                        <div class="order-placement__town-address-option-delivery-item-loading">
+                          <div class="order-placement__town-address-option-delivery-item-loading-top"></div>
+                          <div class="order-placement__town-address-option-delivery-item-loading-body"></div>
+                          <div class="order-placement__town-address-option-delivery-item-loading-bottom"></div>
+                        </div>
+                      </div>
+
+                      <div class="order-placement__town-address-option-delivery-item">
+                        <div class="order-placement__town-address-option-delivery-item-loading">
+                          <div class="order-placement__town-address-option-delivery-item-loading-top"></div>
+                          <div class="order-placement__town-address-option-delivery-item-loading-body"></div>
+                          <div class="order-placement__town-address-option-delivery-item-loading-bottom"></div>
+                        </div>
+                      </div>
+
+                      <div class="order-placement__town-address-option-delivery-item">
+                        <div class="order-placement__town-address-option-delivery-item-loading">
+                          <div class="order-placement__town-address-option-delivery-item-loading-top"></div>
+                          <div class="order-placement__town-address-option-delivery-item-loading-body"></div>
+                          <div class="order-placement__town-address-option-delivery-item-loading-bottom"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>-->
+
+                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ЗАКАЗ ВЕСИТ МЕНЬШЕ 30КГ И НЕ ВВЕДЕНО НАЖАТА КНОПКА "ИЗМЕНИТЬ"
+                  <div class="order-placement__town-address-info">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                    </svg>
+
+                    <p>
+                      Стоимость и сроки доставки будут рассчитаны после выбора адреса
+                    </p>
+                  </div>-->
+
+                  <!-- БЛОК ВЫВОДИТСЯ, КОГДА ЗАКАЗ ВЕСИТ МЕНЬШЕ 30КГ
+                  <div class="order-placement__town-address-info-weight">
+                    <p>
+                      Стоимость и сроки доставки будут рассчитаны после выбора адреса
+                    </p>
+
+                    <div class="order-placement__town-address-info-weight-dop">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9300"/>
+                        <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9300"/>
+                        <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#CC9300"/>
+                      </svg>
+
+                      <p>
+                        Заказы весом более 30 кг доставляются до подъезда
+                      </p>
+                    </div>
+                  </div>-->
+                </div>
+              </div>
+
               <!-- СПОСОБ ПОЛУЧЕНИЯ ТРАНСПОРТНАЯ КОМПАНИЯ -->
               <div class="order-placement__town-deliverys__content">
-                ТРАНСПОРТНАЯ КОМПАНИЯ
+                <div class="order-placement__town-transport-company">
+                  <div class="order-placement__town-transport-company-header">
+                    <div class="order-placement__town-transport-company-header-block">
+                      <p>
+                        Отправка транспортной компанией
+                      </p>
+
+                      <button class="modal-preferred-warehouse-clean-open">
+                        Очистить выбор
+                      </button>
+                    </div>
+
+                    <span>
+                      Выберите из опций ниже или укажите в комментариях адрес доставки. Менеджер согласует с вами условия и стоимость доставки после оформления заказа
+                    </span>
+                  </div>
+
+                  <div class="order-placement__town-transport-company-choose">
+                    <p class="order-placement__town-transport-company-title">
+                      Предпочтительная транспортная компания
+                    </p>
+
+                    <form>
+                      <div class="order-placement__town-transport-company-items">
+                        <label class="order-placement__town-transport-company-item">
+                          <input
+                            type="radio"
+                            name="deliveryVariant"
+                            value="baikal"
+                            class="order-placement__town-address-option-delivery-input"
+                          >
+
+                          <img src="../assets/images/order-placement/transport-company-one.png" alt="">
+                        </label>
+                        <label class="order-placement__town-transport-company-item">
+                          <input
+                            type="radio"
+                            name="deliveryVariant"
+                            value="sdek"
+                            class="order-placement__town-address-option-delivery-input"
+                          >
+
+                          <img src="../assets/images/order-placement/transport-company-two.png" alt="">
+                        </label>
+                        <label class="order-placement__town-transport-company-item">
+                          <input
+                            type="radio"
+                            name="deliveryVariant"
+                            value="business"
+                            class="order-placement__town-address-option-delivery-input"
+                          >
+
+                          <img src="../assets/images/order-placement/transport-company-three.png" alt="">
+                        </label>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="order-placement__town-transport-company-select">
+                    <p class="order-placement__town-transport-company-title">
+                      Предпочтительный склад отправки
+                    </p>
+
+                    <div class="order-placement__town-transport-company-select-current">
+                      <div class="order-placement__town-transport-company__warehouse">
+                        <div class="order-placement__town-transport-company__warehouse-title">
+                          Склад:
+                          <input type="text" value="rwertwer">
+                        </div>
+
+                        <input class="order-placement__town-transport-company__warehouse-adress" type="text" value="rrrrrr">
+
+                        <input class="order-placement__town-transport-company__warehouse-work-time" type="text" value="rrrrrr">
+
+                        <div class="order-placement__town-transport-company__warehouse-items">
+                          <p>
+                            6 товаров
+                          </p>
+
+                          <div class="order-placement__town-transport-company__warehouse-items-block">
+                            <a href="#" class="order-placement__town-transport-company__warehouse-item">
+                              <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                            </a>
+
+                            <a href="#" class="order-placement__town-transport-company__warehouse-item">
+                              <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                            </a>
+
+                            <a href="#" class="order-placement__town-transport-company__warehouse-item">
+                              <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                            </a>
+
+                            <a href="#" class="order-placement__town-transport-company__warehouse-item">
+                              <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                            </a>
+
+                            <a href="#" class="order-placement__town-transport-company__warehouse-item">
+                              <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                            </a>
+
+                            <a href="#" class="order-placement__town-transport-company__warehouse-item">
+                              <img src="../assets/images/modal-self-pickup/photo.png" alt="">
+                            </a>
+                          </div>
+                        </div>
+
+                        <button type="button" class="order-placement__town-transport-company__warehouse-choose modal-preferred-warehouse-open" data-tab="0">
+                          Изменить склад
+                        </button>
+                      </div>
+                    </div>
+
+                    <button class="btn-border modal-preferred-warehouse-open">
+                      Выбрать из списка
+                    </button>
+                  </div>
+
+                  <div class="order-placement__town-transport-company-info">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                      <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9A9B"/>
+                    </svg>
+
+                    <p>
+                      Окончательные условия доставки подтвердит менеджер после оформления заказа
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -966,12 +1115,27 @@
 
         <div class="order-placement__buy-item">
           <p>
-            2 товара
+            Скидка
           </p>
 
           <span class="color-raspberry">
-            4 108 ₽
+            -566 ₽
           </span>
+        </div>
+
+        <!-- НАДО УТОЧНИТЬ, КОГДА ВЫВОДИТСЯ ЭТОТ БЛОК -->
+        <div class="order-placement__buy-item">
+          <div class="order-placement__buy-item-info">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.6673 8.00016C14.6673 11.6821 11.6825 14.6668 8.00065 14.6668C4.31875 14.6668 1.33398 11.6821 1.33398 8.00016C1.33398 4.31826 4.31875 1.3335 8.00065 1.3335C11.6825 1.3335 14.6673 4.31826 14.6673 8.00016Z" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#EAB100"/>
+              <path d="M8 10.6667V8" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#EAB100"/>
+              <path d="M8 5.33325H8.00667" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" stroke="#EAB100"/>
+            </svg>
+
+            <p>
+              Доставка оплачивается отдельно при получении заказа
+            </p>
+          </div>
         </div>
       </div>
 

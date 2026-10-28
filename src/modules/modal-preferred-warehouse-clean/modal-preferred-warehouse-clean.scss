@@ -1,0 +1,70 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-preferred-warehouse-clean {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: none;
+  overflow: hidden;
+
+  &__container {
+    width: 520px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    height: auto;
+    padding: 44px 22px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+  }
+
+  &__title {
+    font-size: 24px;
+    line-height: 26px;
+    text-align: center;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  &__subtitle {
+    width: 387px;
+    position: relative;
+    margin: 18px auto 0;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #000000;
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+
+    position: relative;
+    margin: 66px auto 0;
+    left: 0;
+    right: 0;
+    justify-content: center;
+
+    button {
+      width: 172px;
+      padding: 13px 0 ;
+    }
+  }
+}

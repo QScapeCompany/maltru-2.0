@@ -1,6 +1,6 @@
-export function modalAddCarOpen() {
-  const modal = document.querySelector(".modal-add-address");
-  const btnOpenSearch = document.querySelectorAll(".modal-add-address-open");
+export function modalPreferredWarehouseCleanOpen() {
+  const modal = document.querySelector(".modal-preferred-warehouse-clean");
+  const btnOpenSearch = document.querySelectorAll(".modal-preferred-warehouse-clean-open");
 
   const closeModal = () => {
     modal.style.display = "none";
@@ -16,7 +16,7 @@ export function modalAddCarOpen() {
 
   btnOpenSearch.forEach((btn) => {
     const btnCloseSearch = document.querySelectorAll(
-      ".modal-add-address-close",
+      ".modal-preferred-warehouse-clean-close",
     );
 
     btn?.addEventListener("click", (e) => {

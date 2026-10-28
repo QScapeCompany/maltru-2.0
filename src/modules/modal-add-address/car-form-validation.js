@@ -1,21 +1,26 @@
-export function carFormValidation() {
-  const carBrand = document.getElementById("recipient-car-brand");
-  const carNumber = document.getElementById("recipient-car-number");
+export function addressFormValidation() {
+  const orderTown = document.getElementById("order-town");
+  const orderStreet = document.getElementById("order-street");
+  const orderHouse = document.getElementById("order-house");
+  const orderApartment = document.getElementById("order-apartment");
   const buttonForm = document.querySelector(".modal-add-address__footer-save");
 
-  if (!carBrand || !carNumber || !buttonForm) return;
+  if (!orderTown || !orderStreet || !buttonForm) return;
 
   const updateButton = () => {
     const isValid =
-      carBrand.value.trim().length > 0 && carNumber.value.trim().length > 0;
+      orderApartment.value.trim().length > 0 &&
+      orderHouse.value.trim().length > 0 &&
+      orderStreet.value.trim().length > 0 &&
+      orderTown.value.trim().length > 0;
 
     buttonForm.classList.toggle("btn-green", isValid);
     buttonForm.classList.toggle("btn-green-disabled", !isValid);
     buttonForm.disabled = !isValid;
   };
 
-  carBrand.addEventListener("input", updateButton);
-  carNumber.addEventListener("input", updateButton);
+  orderTown.addEventListener("input", updateButton);
+  orderStreet.addEventListener("input", updateButton);
 
   updateButton();
 }

@@ -1,0 +1,184 @@
+<section class="registration def-section">
+  <div class="registration__container max-width__container">
+    <form action="" class="registration__form">
+      <div class="registration__form-title">
+        Контактные данные
+      </div>
+
+      <div class="registration__form-items">
+        <div class="registration__form-item">
+          <label for="recipient-name">Номер телефона</label>
+          <input
+            class="phone-input"
+            id="registration-phone"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="registration__form-item">
+          <label for="recipient-name">Электронная почта</label>
+          <input
+            class="registration-email"
+            placeholder="example@mail.ru"
+            type="email"
+            name="name"
+            id="recipient-name"
+          >
+          <p class="error-text"></p>
+        </div>
+      </div>
+
+      <div class="registration__form-title">
+        Личные данные
+      </div>
+
+      <div class="registration__form-items">
+        <div class="registration__form-item">
+          <label for="recipient-surname">Фамилия</label>
+          <input
+            class="registration-surname"
+            id="registration-surname"
+            placeholder="Введите фамилию"
+            type="text"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="registration__form-item">
+          <label for="recipient-name">Имя</label>
+          <input
+            class="registration-name"
+            id="registration-name"
+            placeholder="Введите имя"
+            type="text"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="registration__form-item">
+          <label for="recipient-patronymic">Отчество</label>
+          <input
+            class="registration-patronymic"
+            id="registration-patronymic"
+            placeholder="Введите отчество"
+            type="text"
+          >
+
+          <p class="required-field">Это поле необязательное</p>
+          <p class="error-text"></p>
+        </div>
+      </div>
+
+      <div class="registration__form-title">
+        Данные для входа
+      </div>
+
+      <div class="registration__form-items">
+        <div class="modal-add-recipient__form-item">
+          <label for="">
+            Пароль
+          </label>
+          <div class="modal-add-recipient__form-item-password">
+            <input
+              id="login-password"
+              class="modal-add-recipient__form-item-password__input"
+              type="password"
+              name="password"
+              placeholder="Введите пароль"
+            >
+            <button type="button" class="show-password">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1372_18502)">
+                  <path d="M13.455 13.455C12.1729 14.4323 10.6118 14.9737 9 15C3.75 15 0.75 9.00002 0.75 9.00002C1.68292 7.26144 2.97685 5.74247 4.545 4.54502M7.425 3.18002C7.94125 3.05918 8.4698 2.99877 9 3.00002C14.25 3.00002 17.25 9.00002 17.25 9.00002C16.7947 9.85172 16.2518 10.6536 15.63 11.3925M10.59 10.59C10.384 10.8111 10.1356 10.9884 9.85961 11.1114C9.58362 11.2343 9.28568 11.3005 8.98357 11.3058C8.68146 11.3111 8.38137 11.2556 8.10121 11.1424C7.82104 11.0292 7.56654 10.8608 7.35288 10.6471C7.13923 10.4335 6.97079 10.179 6.85763 9.89881C6.74447 9.61865 6.68889 9.31856 6.69423 9.01645C6.69956 8.71434 6.76568 8.4164 6.88866 8.1404C7.01163 7.86441 7.18894 7.61601 7.41 7.41002" stroke-width="1.35" stroke="#6B6B6B"/>
+                  <path d="M0.75 0.75L17.25 17.25" stroke-width="1.35" stroke="#6B6B6B"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_1372_18502">
+                    <rect width="18" height="18" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </button>
+          </div>
+
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-add-recipient__form-item">
+          <label for="">
+            Подтвердите пароль
+          </label>
+          <div class="modal-add-recipient__form-item-password">
+            <input
+              id="login-password"
+              class="modal-add-recipient__form-item-password__input"
+              type="password"
+              name="password"
+              placeholder="Повторите пароль"
+            >
+            <button type="button" class="show-password">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1372_18502)">
+                  <path d="M13.455 13.455C12.1729 14.4323 10.6118 14.9737 9 15C3.75 15 0.75 9.00002 0.75 9.00002C1.68292 7.26144 2.97685 5.74247 4.545 4.54502M7.425 3.18002C7.94125 3.05918 8.4698 2.99877 9 3.00002C14.25 3.00002 17.25 9.00002 17.25 9.00002C16.7947 9.85172 16.2518 10.6536 15.63 11.3925M10.59 10.59C10.384 10.8111 10.1356 10.9884 9.85961 11.1114C9.58362 11.2343 9.28568 11.3005 8.98357 11.3058C8.68146 11.3111 8.38137 11.2556 8.10121 11.1424C7.82104 11.0292 7.56654 10.8608 7.35288 10.6471C7.13923 10.4335 6.97079 10.179 6.85763 9.89881C6.74447 9.61865 6.68889 9.31856 6.69423 9.01645C6.69956 8.71434 6.76568 8.4164 6.88866 8.1404C7.01163 7.86441 7.18894 7.61601 7.41 7.41002" stroke-width="1.35" stroke="#6B6B6B"/>
+                  <path d="M0.75 0.75L17.25 17.25" stroke-width="1.35" stroke="#6B6B6B"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_1372_18502">
+                    <rect width="18" height="18" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </button>
+          </div>
+
+          <p class="required-field">Не менее 6 символов: цифры и буквы</p>
+          <p class="error-text"></p>
+        </div>
+      </div>
+
+      <div class="subscribe-newsletter__modifi">
+        <div class="modifications-options">
+          <label class="modification-option">
+            <input type="checkbox" name="consent" checked>
+            <span class="modification-checkbox">
+            <span class="consultation__decor">
+              <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon"/>
+            </span>
+          </span>
+          </label>
+        </div>
+
+        <p>
+          Я согласен на <a href="https://santehnika-online.ru/personal-data-processing-consent/">обработку персональных данных</a>
+          и принимаю <a href="https://santehnika-online.ru/politika-konfidencialnosti/">Публичную оферту</a>,
+        </p>
+      </div>
+
+      <div class="subscribe-newsletter__modifi">
+        <div class="modifications-options">
+          <label class="modification-option">
+            <input type="checkbox" name="consent" checked>
+            <span class="modification-checkbox">
+            <span class="consultation__decor">
+              <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon"/>
+            </span>
+          </span>
+          </label>
+        </div>
+
+        <p>
+          Я согласен на получение рекламно-информационной рассылки по электронной почте в отношении брендов и мероприятий ООО «Грейнрус»
+        </p>
+      </div>
+
+      <button class="btn-green-disabled registration__form-submit">
+        Зарегистрироваться
+      </button>
+    </form>
+
+    <div class="registration__relocate-login">
+      <p>Уже есть аккаунт?</p>
+      <a href="#">Войти</a>
+    </div>
+  </div>
+</section>

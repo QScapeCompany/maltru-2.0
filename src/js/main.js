@@ -52,10 +52,14 @@ import {
   renderPassportDisplay,
 } from "../modules/order-placement/passport-display.js";
 import { registrationFormValidation } from "../modules/modal-registration/registration-form-validation.js";
+import { initCodeInputs} from "../modules/modal-registration/handle-key-up.js";
+import { sendCodeAgain } from "../modules/modal-registration/send-code-again.js";
 import {
-  handleKeyUp,
-  initCodeInputs,
-} from "../modules/modal-registration/handle-key-up.js";
+  modalLoginEmailValidation,
+  modalLoginFormValidation,
+} from "../modules/modal-registration/login-form-validation.js";
+import { handlePasswordVisible } from "../modules/modal-registration/handle-password-visible.js";
+import { modalAuthOpen } from "../modules/modal-registration/modal-auth-open.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -86,6 +90,11 @@ document.addEventListener("DOMContentLoaded", function () {
   initCodeInputs(
     document.querySelector(".modal-registration__form-code-items"),
   );
+  sendCodeAgain();
+  modalLoginFormValidation();
+  modalLoginEmailValidation();
+  handlePasswordVisible();
+  modalAuthOpen();
 
   const tabs = tabOpenCatalog();
   tabs.init();

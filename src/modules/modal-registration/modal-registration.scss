@@ -10,7 +10,7 @@
   inset: 0;
   align-items: center;
   justify-content: center;
-  display: flex;
+  display: none;
   overflow: hidden;
 
   &__container {
@@ -25,6 +25,14 @@
     align-items: center;
     display: flex;
     flex-direction: column;
+  }
+
+  &__step-cant-code {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
   }
 
   &__close {
@@ -59,8 +67,30 @@
     button {
       padding: 13px 0;
     }
-  }
 
+    .modal-add-recipient__form-item-password {
+      display: flex;
+      flex-direction: row;
+      padding: 13.2px 15.6px 13.2px 14px;
+      border-radius: 8px;
+      border: 0.8px solid #CBCBCB;
+      gap: 15.2px;
+
+      input {
+        padding: 0;
+        border: none;
+        border-radius: 0;
+      }
+
+      svg {
+        cursor: pointer;
+      }
+
+      button {
+        padding: 0;
+      }
+    }
+  }
 
   &__login-open {
     font-size: 16px;
@@ -130,7 +160,7 @@
   }
 
   &__step-code {
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
     flex-direction: column;
@@ -140,6 +170,33 @@
       margin-right: auto;
       margin-left: auto;
       right: auto;
+    }
+
+    &-again {
+      display: none;
+    }
+
+
+
+    &__cant-login {
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #579A4D;
+      text-align: center;
+      width: max-content;
+      margin: 24px auto 0;
+      position: relative;
+      left: 0;
+      right: 0;
+      display: flex;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $color-accent;
+      }
     }
   }
 
@@ -185,4 +242,152 @@
       }
     }
   }
+
+  &__step-cant-login {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    &-button {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #579A4D;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    .modal-registration__subtitle-info {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #191919;
+      width: 396px;
+      text-align: center;
+    }
+
+    &-relocate {
+      padding: 13px 99px;
+      margin-top: 16px;
+    }
+
+    &-footer {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      margin-top: 31px;
+
+      p {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #191919;
+      }
+
+      a {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #579A4D;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: $color-accent;
+        }
+      }
+    }
+  }
+
+  //LOGIN
+
+  &__step-login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__register-open {
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #579A4D;
+    text-align: center;
+    width: max-content;
+    margin: 24px auto 0;
+    position: relative;
+    left: 0;
+    right: 0;
+    display: flex;
+
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__reset-password {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+    .modal-registration__form {
+      width: 456px;
+    }
+
+    .modal-registration__subtitle {
+      width: 346px;
+      text-align: center;
+    }
+
+    &-footer {
+      display: flex;
+      width: 456px;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 10px;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  &__reset-password-successful {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+    .modal-registration__subtitle {
+      width: 365px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 34px;
+      padding: 13px 194px;
+    }
+  }
+}
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
 }

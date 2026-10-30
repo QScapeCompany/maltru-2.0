@@ -171,6 +171,7 @@
         </p>
       </div>
 
+      <!-- ПРИ УСПЕШНОМ ЗАПОЛНЕНИИ ВСЕХ ПОЛЕЙ МЕНЯТЬ КНОПКУ НА btn-green -->
       <button class="btn-green-disabled registration__form-submit">
         Зарегистрироваться
       </button>
@@ -178,7 +179,14 @@
 
     <div class="registration__relocate-login">
       <p>Уже есть аккаунт?</p>
-      <a href="#">Войти</a>
+      <a
+        href="#"
+        class="modal-registration-open"
+        data-open-auth="login"
+        data-open-step="login-email"
+      >
+        Войти
+      </a>
     </div>
   </div>
 </section>

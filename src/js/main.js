@@ -52,7 +52,7 @@ import {
   renderPassportDisplay,
 } from "../modules/order-placement/passport-display.js";
 import { registrationFormValidation } from "../modules/modal-registration/registration-form-validation.js";
-import { initCodeInputs} from "../modules/modal-registration/handle-key-up.js";
+import { initCodeInputs } from "../modules/modal-registration/handle-key-up.js";
 import { sendCodeAgain } from "../modules/modal-registration/send-code-again.js";
 import {
   modalLoginEmailValidation,
@@ -60,11 +60,24 @@ import {
 } from "../modules/modal-registration/login-form-validation.js";
 import { handlePasswordVisible } from "../modules/modal-registration/handle-password-visible.js";
 import { modalAuthOpen } from "../modules/modal-registration/modal-auth-open.js";
+import { validateRegistration } from "../modules/registration/registration-validation.js";
+import { modalPersonalDataOpen } from "../modules/modal-personal-data/modal-personal-data-open.js";
+import { modalPersonalPhoneOpen } from "../modules/modal-personal-phone/modal-personal-phone-open.js";
+import { modalPersonalEmailOpen } from "../modules/modal-personal-email/modal-personal-email-open.js";
+import { modalPersonalMailingOpen } from "../modules/modal-personal-mailing/modal-personal-mailing-open.js";
+import { initMailingCheckboxLogic } from "../modules/modal-personal-mailing/mailing-checkbox.js";
+import { modalPersonalSecurityOpen } from "../modules/modal-personal-security/modal-personal-security-open.js";
+import { modalConfirmSubscriptionOpen } from "../modules/modal-confirm-subscription/modal-confirm-subscription-open.js";
+import { modalSuccessfulPasswordChangeOpen } from "../modules/modal-successful-password-change/modal-successful-password-change-open.js";
+import { modalUnsubscribeMailingOpen } from "../modules/modal-unsubscribe-mailing/modal-unsubscribe-mailing-open.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
   const isOrderPage = document.body.classList.contains("order-placement__body");
+  const isPersonalAccountPage = document.body.classList.contains(
+    "personal-account__body",
+  );
   const isCatalogCardPage =
     document.body.classList.contains("catalog-card__body");
 
@@ -95,6 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
   modalLoginEmailValidation();
   handlePasswordVisible();
   modalAuthOpen();
+  validateRegistration();
 
   const tabs = tabOpenCatalog();
   tabs.init();
@@ -425,5 +439,18 @@ document.addEventListener("DOMContentLoaded", function () {
       placemarksPreferredWarehouse,
       recipientsOrder,
     });
+  }
+
+  if (isPersonalAccountPage) {
+    modalPersonalDataOpen();
+    modalPersonalPhoneOpen();
+    modalPersonalEmailOpen();
+    modalPersonalMailingOpen();
+    initMailingCheckboxLogic();
+    modalPersonalSecurityOpen();
+    modalConfirmSubscriptionOpen();
+    modalSuccessfulPasswordChangeOpen();
+    modalUnsubscribeMailingOpen();
+    circleSwap();
   }
 });

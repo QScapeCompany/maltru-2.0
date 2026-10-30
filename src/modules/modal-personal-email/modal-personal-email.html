@@ -1,0 +1,47 @@
+<section class="modal-personal-email">
+  <div class="modal-personal-email__container">
+    <div class="modal-personal-email__header">
+      <p>
+        Контактные данные
+      </p>
+
+      <button class="modal-personal-email__close modal-personal-email-close">
+        <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+        </svg>
+      </button>
+    </div>
+
+    <form class="modal-personal-email__form">
+      <div class="modal-personal-email__form-items">
+        <!-- ИЗМЕНЯЕМ ЧЕРЕЗ ОТПРАВКУ ССЫЛКИ НА УКАЗАННУЮ ПОЧТУ -->
+        <div class="modal-personal-email__form-item">
+          <label for="personal-data-email">Электронная почта</label>
+          <input
+            type="email"
+            id="personal-data-email"
+            name="email"
+            autocomplete="personal-data-email"
+            value="general@mail.ru"
+          >
+        </div>
+      </div>
+
+      <p class="modal-personal-email__form-info">
+        Используется для восстановления доступа и получения важных уведомлений
+      </p>
+
+      <div class="modal-personal-email__form-footer">
+        <button
+          type="button"
+          class="btn-green"
+        >
+          Сохранить
+        </button>
+        <button type="button" class="btn-border modal-personal-email-close">
+          Отмена
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

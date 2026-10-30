@@ -2,6 +2,7 @@
 
 .registration {
   margin-top: -52px;
+  margin-bottom: 136px;
 
   &__form {
     width: 575px;
@@ -42,8 +43,6 @@
         margin-top: 6px;
       }
     }
-
-
 
     .modal-add-recipient__form-item-password {
       display: flex;
@@ -136,4 +135,12 @@
       }
     }
   }
+}
+
+.registration__body-back-order-placement {
+  font-size: 14px !important;
+  line-height: 18px !important;
+  font-family: $font-manrope-600 !important;
+  font-weight: 600 !important;
+  color: #3B4046 !important;
 }

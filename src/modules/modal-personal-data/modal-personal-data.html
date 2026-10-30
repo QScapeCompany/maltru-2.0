@@ -1,0 +1,61 @@
+<section class="modal-personal-data">
+  <div class="modal-personal-data__container">
+    <div class="modal-personal-data__header">
+      <p>
+        Личные данные
+      </p>
+
+      <button class="modal-personal-data__close modal-personal-data-close">
+        <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+        </svg>
+      </button>
+    </div>
+
+    <form class="modal-personal-data__form">
+      <div class="modal-personal-data__form-items">
+        <div class="modal-personal-data__form-item">
+          <label for="personal-data-firstname">Фамилия</label>
+          <input
+            type="text"
+            id="personal-data-firstname"
+            name="lastName"
+            autocomplete="family-name"
+            value="Иванов"
+          >
+        </div>
+
+        <div class="modal-personal-data__form-item">
+          <label for="personal-data-name">Имя</label>
+          <input
+            type="text"
+            id="personal-data-name"
+            name="firstName"
+            autocomplete="given-name"
+            value="Сергей"
+          >
+        </div>
+
+        <div class="modal-personal-data__form-item">
+          <label for="personal-data-patronymic">Отчество</label>
+          <input
+            type="text"
+            id="personal-data-patronymic"
+            name="middleName"
+            autocomplete="additional-name"
+            value="Николаевич"
+          >
+        </div>
+      </div>
+
+      <div class="modal-personal-data__form-footer">
+        <button type="submit" class="btn-green">
+          Сохранить
+        </button>
+        <button type="button" class="btn-border modal-personal-data-close">
+          Отмена
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

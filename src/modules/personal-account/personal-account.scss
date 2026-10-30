@@ -1,0 +1,115 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.personal-account {
+  margin-top: -63px;
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  &__tabs {
+    border-radius: 12px;
+    border: 0.8px solid #EDEDED;
+    min-width: 260px;
+    width: 260px;
+    max-width: 260px;
+    height: max-content;
+    padding: 0 14.2px;
+  }
+
+  &__tab {
+
+  }
+
+  &__personal-data {
+    width: 760px;
+    padding-bottom: 73px;
+
+    &-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+      margin-bottom: 20px;
+    }
+
+    &-subtitle {
+      margin-top: 40px;
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+      margin-bottom: 20px;
+    }
+
+    &-delete {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 28px;
+      width: 100%;
+      font-size: 14px;
+      line-height: 21px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #CA3232;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &-block {
+      border-radius: 9px;
+      border: 0.8px solid #E8E3DE;
+      padding: 12px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      &-left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+
+        p {
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #3B4046;
+        }
+      }
+
+      &-right {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        color: #CC9300;
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+      }
+    }
+
+    &-item-info {
+      padding: 8px 12px;
+
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #9C9A9B;
+    }
+  }
+}

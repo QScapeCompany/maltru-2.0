@@ -56,6 +56,12 @@ h6 {
 
     &-active {
       color: rgba(25, 25, 25, 1) !important;
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      gap: 10px;
+      font-size: 12px !important;
+      line-height: 16px !important;
     }
   }
 
@@ -582,6 +588,10 @@ form {
       color: $color-accent;
     }
   }
+}
+
+.error-input-block {
+  border: 0.8px solid #CA3232 !important;
 }
 
 .hidden-select {

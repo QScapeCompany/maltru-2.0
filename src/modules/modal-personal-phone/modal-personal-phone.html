@@ -1,0 +1,49 @@
+<section class="modal-personal-phone">
+  <div class="modal-personal-phone__container">
+    <div class="modal-personal-phone__header">
+      <p>
+        Контактные данные
+      </p>
+
+      <button class="modal-personal-phone__close modal-personal-phone-close">
+        <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+        </svg>
+      </button>
+    </div>
+
+    <form class="modal-personal-phone__form">
+      <div class="modal-personal-phone__form-items">
+        <!-- ИЗМЕНЯЕМ ЧЕРЕЗ ОТПРАВКУ КОДА НА УКАЗАННУЮ ПОЧТУ -->
+        <div class="modal-personal-phone__form-item">
+          <label for="personal-data-phone">Номер телефона</label>
+          <input
+            type="text"
+            id="personal-data-phone"
+            class="phone-input"
+            name="phone"
+            autocomplete="personal-data-phone"
+          >
+        </div>
+      </div>
+
+      <p class="modal-personal-phone__form-info">
+        Номер телефона используется для входа в аккаунт и подтверждения операций
+      </p>
+
+      <div class="modal-personal-phone__form-footer">
+        <button
+          type="button"
+          class="btn-green modal-registration-open"
+          data-open-auth="registration"
+          data-open-step="code"
+        >
+          Сохранить
+        </button>
+        <button type="button" class="btn-border modal-personal-phone-close">
+          Отмена
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

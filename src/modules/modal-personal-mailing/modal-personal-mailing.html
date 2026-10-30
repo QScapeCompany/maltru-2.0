@@ -1,0 +1,83 @@
+<section class="modal-personal-mailing">
+  <div class="modal-personal-mailing__container">
+    <div class="modal-personal-mailing__header">
+      <p>
+        Подписаться на рассылку
+      </p>
+
+      <button class="modal-personal-mailing__close modal-personal-mailing-close">
+        <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+        </svg>
+      </button>
+    </div>
+
+    <form class="modal-personal-mailing__form">
+      <p class="modal-personal-mailing__form-info">
+        Новости, акции и полезные материалы о пивоварении
+      </p>
+
+      <div class="modal-personal-mailing__form-items">
+        <!-- ИЗМЕНЯЕМ ЧЕРЕЗ ОТПРАВКУ ССЫЛКИ НА УКАЗАННУЮ ПОЧТУ -->
+        <div class="modal-personal-mailing__form-item">
+          <label for="personal-data-email">Электронная почта</label>
+          <input
+            type="email"
+            id="personal-data-email"
+            name="email"
+            autocomplete="personal-data-email"
+            value="general@mail.ru"
+          >
+        </div>
+      </div>
+
+
+      <div class="subscribe-newsletter__modifi">
+        <div class="modifications-options">
+          <label class="modification-option">
+            <input type="checkbox" name="consent" checked>
+            <span class="modification-checkbox">
+            <span class="consultation__decor">
+              <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon"/>
+            </span>
+          </span>
+          </label>
+        </div>
+
+        <p>
+          Я согласен на <a href="https://santehnika-online.ru/personal-data-processing-consent/">обработку персональных данных</a>
+          и принимаю <a href="https://santehnika-online.ru/politika-konfidencialnosti/">Публичную оферту</a>,
+        </p>
+      </div>
+
+      <div class="subscribe-newsletter__modifi">
+        <div class="modifications-options">
+          <label class="modification-option">
+            <input type="checkbox" name="consent" checked>
+            <span class="modification-checkbox">
+            <span class="consultation__decor">
+              <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon"/>
+            </span>
+          </span>
+          </label>
+        </div>
+
+        <p>
+          Я согласен на получение рекламно-информационной рассылки по электронной почте в отношении брендов и мероприятий ООО «Грейнрус»
+        </p>
+      </div>
+
+      <div class="modal-personal-mailing__form-footer">
+        <button
+          type="button"
+          class="btn-green"
+        >
+          Подписаться
+        </button>
+        <button type="button" class="btn-border modal-personal-mailing-close">
+          Отмена
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-unsubscribe-mailing {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: none;
+  overflow: hidden;
+
+  &__container {
+    width: 504px;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 22px 24px 24px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+
+  &__title {
+    font-size: 20px;
+    line-height: 24px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #1A1A1A;
+  }
+
+  &__subtitle {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #3B4046;
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 44px;
+
+    button {
+      padding: 13px 0;
+      width: 100%;
+    }
+  }
+}

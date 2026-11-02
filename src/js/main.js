@@ -70,6 +70,9 @@ import { modalPersonalSecurityOpen } from "../modules/modal-personal-security/mo
 import { modalConfirmSubscriptionOpen } from "../modules/modal-confirm-subscription/modal-confirm-subscription-open.js";
 import { modalSuccessfulPasswordChangeOpen } from "../modules/modal-successful-password-change/modal-successful-password-change-open.js";
 import { modalUnsubscribeMailingOpen } from "../modules/modal-unsubscribe-mailing/modal-unsubscribe-mailing-open.js";
+import { personalAccountHistoryPointTab } from "../modules/personal-account/personal-account-history-point-tab.js";
+import { historyAccordionAccordion } from "../modules/personal-account/history-accordion-accordion.js";
+import { personalOrdersTab } from "../modules/personal-account/personal-orders-tab.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -452,5 +455,15 @@ document.addEventListener("DOMContentLoaded", function () {
     modalSuccessfulPasswordChangeOpen();
     modalUnsubscribeMailingOpen();
     circleSwap();
+
+    const historyAccordion = historyAccordionAccordion();
+    const tabsHistoryPoint = personalAccountHistoryPointTab({
+      onTabChange: (index) => historyAccordion.update(index),
+    });
+    tabsHistoryPoint.init();
+    historyAccordion.init();
+
+    const tabsPersonalOrders = personalOrdersTab();
+    tabsPersonalOrders.init();
   }
 });

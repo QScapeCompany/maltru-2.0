@@ -2,6 +2,13 @@
 
 .personal-account {
   margin-top: -63px;
+  padding-bottom: 60px;
+
+  &__body {
+    main {
+      background-color: #FBFAF8;
+    }
+  }
 
   &__container {
     display: flex;
@@ -9,23 +16,129 @@
     gap: 32px;
   }
 
+  &__logout {
+    padding: 16px 26px 13px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+
+    p {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400-600;
+      font-weight: 400;
+      color: #191919;
+      transition: all 0.3s ease;
+    }
+
+    &:hover {
+      p {
+        font-weight: 600;
+      }
+    }
+  }
+
   &__tabs {
+    background-color: #FFFFFF;
     border-radius: 12px;
     border: 0.8px solid #EDEDED;
-    min-width: 260px;
-    width: 260px;
-    max-width: 260px;
+    min-width: 258.5px;
+    width: 258.5px;
+    max-width: 258.5px;
     height: max-content;
-    padding: 0 14.2px;
   }
 
   &__tab {
+    padding: 4px 16px;
 
+    &-active {
+      background-color: #F9FAFB;
+    }
+
+    &__container {
+      padding: 11px 10px;
+      cursor: pointer;
+
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      gap: 12px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400-600;
+        font-weight: 400;
+        color: #191919;
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        background-color: #F9FAFB;
+
+        p {
+          font-weight: 600;
+        }
+      }
+    }
+
+    &-setting {
+      padding: 16px 14.2px;
+      border-bottom: 1px solid #EDEDED;
+
+      &-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      &-name {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A1A1A;
+      }
+
+      &-phone {
+        margin-left: 24px;
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #6B6B6B;
+      }
+
+      &__container {
+        padding: 5.5px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+
+        border-radius: 10px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #F9FAFB;
+        }
+      }
+    }
   }
 
   &__personal-data {
     width: 760px;
-    padding-bottom: 73px;
+    padding-bottom: 13px;
 
     &-title {
       font-size: 20px;
@@ -110,6 +223,858 @@
       font-family: $font-manrope-400;
       font-weight: 400;
       color: #9C9A9B;
+    }
+  }
+
+  &__content__main-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  &__content__main-link-block {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 0.8px solid #E8E3DE;
+    padding: 20px 18.2px 20px 20px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &:nth-child(5) {
+      grid-column: span 2;
+    }
+
+    &:nth-child(6) {
+      grid-column: span 2;
+    }
+  }
+
+  &__content__main-link {
+    font-size: 12px;
+    line-height: 16px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #4EB03F;
+  }
+
+  &__content__main-link {
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    &-body {
+      height: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+      }
+
+      p {
+        font-size: 20px;
+        line-height: 24px;
+        font-family: $font-manrope-500;
+        font-weight: 500;
+        color: #191919;
+      }
+      
+      span {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #9C9A9B;
+      }
+    }
+  }
+
+  //MAIN LINK ACTIVE ORDER
+
+  &__content__main-active-order {
+    width: 100%;
+  }
+
+  &__content__main-active-order-links {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
+    gap: 16px;
+  }
+
+  &__content__main-active-order-link-block {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 0.8px solid #E8E3DE;
+    padding: 20px 18.2px 20px 20px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    &-img {
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    &:nth-child(1) {
+      background-color: #FDFDFD;
+      grid-column: 1 / -1;
+    }
+
+    &:nth-child(2) {
+      grid-column: 1 / 3;
+    }
+
+    &:nth-child(3) {
+      grid-column: 3 / 5;
+    }
+
+    &:nth-child(4) {
+      grid-column: 5 / 7;
+    }
+
+    &:nth-child(5) {
+      grid-column: 1 / 4;   // если хотите по 3 колонки
+    }
+
+    &:nth-child(6) {
+      grid-column: 4 / 7;
+    }
+  }
+
+  &__content__main-active-order-link {
+    font-size: 12px;
+    line-height: 16px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #4EB03F;
+  }
+
+  &__content__main-active-order-link {
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    &-body {
+      height: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      &-block {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+      }
+
+      p {
+        font-size: 20px;
+        line-height: 24px;
+        font-family: $font-manrope-500;
+        font-weight: 500;
+        color: #191919;
+      }
+
+      span {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #9C9A9B;
+      }
+    }
+
+    &-body-info {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    &-active-order {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+
+      font-size: 14px !important;
+      line-height: 18px !important;
+      font-family: $font-manrope-400 !important;
+      font-weight: 400;
+      color: #1A1A1A !important;
+    }
+
+    &-number {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      margin-left: 12px;
+
+      font-size: 14px !important;
+      line-height: 18px !important;
+      font-family: $font-manrope-400 !important;
+      font-weight: 400;
+      color: #1A1A1A !important;
+    }
+
+    &-data {
+      display: flex;
+      margin-left: 4px;
+
+      font-size: 14px !important;
+      line-height: 18px !important;
+      font-family: $font-manrope-400 !important;
+      font-weight: 400;
+      color: #1A1A1A !important;
+    }
+
+    &-status {
+      margin-left: 23px;
+      border-radius: 16px;
+      background-color: #E5F7E3;
+      padding: 4px 8px;
+
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-500;
+      font-weight: 500;
+      color:#3B4046;
+    }
+  }
+
+  &__content-points {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  &__content-points__loyalty-program {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #FFFFFF;
+    border-radius: 11.92px;
+    border: 0.79px solid #E8E3DE;
+
+    padding: 19.86px 23.83px 18.2px;
+
+    &-title {
+      font-size: 15.89px;
+      line-height: 17.87px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    &-body {
+      margin-top: 15.89px;
+      display: flex;
+      flex-direction: row;
+      gap: 23.83px;
+
+      &-left {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        min-height: 139.01px;
+        min-width: 242.28px;
+        max-height: 139.01px;
+        max-width: 242.28px;
+        gap: 7.82px;
+
+        padding: 19.86px 23.83px;
+        border-radius: 13.9px;
+        background-color: #579A4D;
+        overflow: hidden;
+
+        svg {
+          position: absolute;
+          bottom: -10px;
+          right: 0;
+        }
+
+        p {
+          font-size: 13.9px;
+          line-height: 17.87px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #FFFFFF;
+        }
+
+       span {
+          font-size: 24px;
+          line-height: 26px;
+          font-family: $font-manrope-700;
+          font-weight: 700;
+          color: #FFFFFF;
+        }
+      }
+
+      &-right {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 13.9px;
+
+        &-header {
+          display: grid;
+          width: 100%;
+          grid-template-columns: 1fr 1fr;
+          gap: 11.92px;
+
+          &-block {
+            padding: 11.92px 15.89px;
+            background-color: #FBFAF8;
+            border-radius: 7.94px;
+            gap: 5px;
+
+            p {
+              font-size: 14px;
+              line-height: 18px;
+              font-family: $font-manrope-400;
+              font-weight: 400;
+              color: #3B4046;
+            }
+
+            span {
+              font-size: 20px;
+              line-height: 24px;
+              font-family: $font-manrope-600;
+              font-weight: 600;
+              color: #191919;
+            }
+          }
+        }
+
+        &-progress-header {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          p {
+            font-size: 11.92px;
+            line-height: 15.89px;
+            font-family: $font-manrope-400;
+            font-weight: 400;
+            color: #9C9A9B;
+
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            gap: 4px;
+
+            span {
+              font-size: 13.9px;
+              line-height: 17.87px;
+              font-family: $font-manrope-600;
+              font-weight: 600;
+              color: #191919;
+            }
+          }
+        }
+
+        &-progress-block {
+          width: 100%;
+          margin-top: 7.98px;
+          height: 5.96px;
+          background-color: #E8E3DE;
+          border-radius: 2.89px;
+          overflow: hidden;
+
+          &-fill {
+            height: 100%;
+            background-color: #579A4D;
+            border-radius: 2.89px;
+            // ширина вычисляется автоматически
+            width: calc(var(--value) / var(--max) * 100%);
+            transition: width 0.3s ease;
+          }
+        }
+      }
+    }
+
+    &-footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 34px;
+
+      p {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 7.94px;
+
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #6B6B6B;
+      }
+
+      a {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #2D7D3A;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__content-points-history {
+    border-radius: 11.92px;
+    border: 0.79px solid #E8E3DE;
+    background-color: #FFFFFF;
+    padding: 19.86px 23.83px 40.71px;
+
+    &-title {
+      font-size: 15.89px;
+      line-height: 17.87px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &-tabs {
+      display: flex;
+      flex-direction: row;
+      gap: 7.94px;
+      margin-top: 15.89px;
+    }
+
+    &-tab {
+      border: 0.79px solid #E8E3DE;
+      border-radius: 30px;
+      padding: 7.09px 15.89px;
+
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400-600;
+      font-weight: 400;
+      color: #3B4046;
+      cursor: pointer;
+
+      transition: all 0.3s ease;
+
+      &-active {
+        background-color: #579A4D;
+        font-weight: 600;
+        color: #FFFFFF;
+      }
+
+      &:hover {
+        background-color: #579A4D;
+        font-weight: 600;
+        color: #FFFFFF;
+      }
+    }
+
+    &-items {
+      display: flex;
+      margin-top: 28px;
+      flex-direction: column;
+      gap: 26px;
+
+      &-block {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        overflow: hidden;
+      }
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+
+      &-data {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #9C9A9B;
+      }
+
+      &-body {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      &-left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 7.94px;
+
+        &-icon {
+          border-radius: 50%;
+          border: 0.79px solid #E8E3DE;
+          min-width: 31.77px;
+          min-height: 31.77px;
+          max-width: 31.77px;
+          max-height: 31.77px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        &-info {
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+
+          p {
+            font-size: 13.9px;
+            line-height: 17.87px;
+            font-family: $font-manrope-600;
+            font-weight: 600;
+            color: #1A1A1A;
+          }
+
+          span {
+            font-size: 12px;
+            line-height: 16px;
+            font-family: $font-manrope-400;
+            font-weight: 400;
+            color: #9C9A9B;
+          }
+        }
+      }
+
+      &-right-plus {
+        font-size: 13.9px;
+        line-height: 17.87px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #2D7D3A;
+      }
+
+      &-right-minus {
+        font-size: 13.9px;
+        line-height: 17.87px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A1A1A;
+      }
+    }
+
+    &-show-more {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      margin-top: 7px;
+      align-items: center;
+
+      justify-content: center;
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #2D7D3A;
+      cursor: pointer;
+
+      svg {
+        transition: transform 0.3s ease;
+      }
+
+      &.active {
+        svg {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  &__content-orders-not {
+    width: 100%;
+    display: flex;
+    border-radius: 11.92px;
+    border: 0.79px solid #E8E3DE;
+    background-color: #FFFFFF;
+    flex-direction: column;
+    height: 468px;
+    overflow: hidden;
+    align-items: center;
+
+    img {
+      object-fit: cover;
+      width: fit-content;
+      margin-top: 88px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 20px;
+      margin-top: 43px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #1A1A1A;
+    }
+
+    a {
+      margin-top: 26px;
+      padding: 13px 139.5px;
+    }
+  }
+
+  &__content-orders {
+    width: 100%;
+    &-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &-tabs {
+      width: 100%;
+      border-bottom: 1px solid #E8E3DE;
+      display: flex;
+      flex-direction: row;
+      gap: 29.28px;
+      margin-top: 20px;
+    }
+
+    &-tab {
+      padding: 12.5px 5px;
+
+      transition: all 0.3s ease;
+      border-bottom: 1px solid transparent;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400-600;
+        font-weight: 400;
+        color: #9C9A9B;
+        transition: all 0.3s ease;
+      }
+
+      &-count {
+        padding: 0 8px;
+        background-color: #E8E3DE;
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #3B4046;
+        border-radius: 10px;
+      }
+
+      &-active {
+        border-bottom: 1px solid #579A4D;
+        color: #1A1A1A;
+
+        p {
+          font-weight: 600;
+          color: #1A1A1A;
+        }
+      }
+
+      &:hover {
+        border-bottom: 1px solid #579A4D;
+        font-weight: 600;
+        color: #1A1A1A;
+
+        p {
+          font-weight: 600;
+          color: #1A1A1A;
+        }
+      }
+    }
+
+    &-items {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &-item {
+      border: 0.8px solid #E8E3DE;
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 24px;
+
+      &-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        p {
+          font-size: 16px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #191919;
+
+          span {
+            font-size: 12px;
+            line-height: 16px;
+            font-family: $font-manrope-400;
+            font-weight: 400;
+            color: #9C9A9B;
+          }
+        }
+
+        &-status {
+          padding: 3px 9px;
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #3B4046;
+          background-color: #F3F4F6;
+          border-radius: 12px;
+        }
+
+        &-status-payment {
+          padding: 3px 9px;
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #3B4046;
+          background-color: #FDF4D7;
+          border-radius: 12px;
+        }
+      }
+
+      &-info {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+
+        &-delivery {
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color:#9C9A9B;
+        }
+
+        &-money {
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #579A4D;
+        }
+
+        &-money-return {
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #579A4D;
+        }
+
+        &-money-not {
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #EAB100;
+        }
+      }
+
+      &-products {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        gap: 8px;
+        margin-top: 16px;
+        margin-bottom: 14px;
+        user-select: none;
+
+        &::-webkit-scrollbar-thumb {
+          background: linear-gradient(to bottom, #2D6A3F, #579A4D);
+          border-radius: 20px;
+          height: 5px;
+        }
+        &::-webkit-scrollbar {
+          height: 5px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background-color: #E5E5E5;
+        }
+      }
+
+      &-product {
+        width: 72px;
+        height: 72px;
+        min-width: 72px;
+        min-height: 72px;
+        border-radius: 8px;
+        border: 1px solid #EDEDED;
+      }
+
+      &-footer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 6px;
+
+        &-return {
+          padding: 13px 82.5px;
+        }
+
+        &-info {
+          background-color: #FDF4D7;
+          border-radius: 8px;
+          padding: 12px 16px;
+
+          font-size: 13px;
+          line-height: 19.5px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #92400E;
+        }
+
+        button {
+          padding: 13px 45px;
+        }
+      }
     }
   }
 }

@@ -1,0 +1,39 @@
+export function personalOrdersTab() {
+  const tabButtons = document.querySelectorAll(
+    ".personal-account__content-orders-tab",
+  );
+  const tabContent = document.querySelectorAll(
+    ".personal-account__content-orders-items",
+  );
+  function showTab(index) {
+    if (index < 0 || index >= tabButtons.length) return;
+
+    tabContent.forEach((content) => {
+      content.style.display = "none";
+      content.classList.remove("personal-account__content-orders-items-active");
+    });
+
+    tabButtons.forEach((button) => {
+      button.classList.remove("personal-account__content-orders-tab-active");
+    });
+
+    // Показываем выбранный
+    tabContent[index].style.display = "flex";
+    tabContent[index].classList.add(
+      "personal-account__content-orders-items-active",
+    );
+    tabButtons[index].classList.add(
+      "personal-account__content-orders-tab-active",
+    );
+  }
+
+  function init() {
+    tabButtons.forEach((button, index) => {
+      button.addEventListener("click", () => showTab(index));
+    });
+
+    showTab(0);
+  }
+
+  return { init, showTab };
+}

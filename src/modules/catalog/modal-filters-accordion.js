@@ -1,13 +1,17 @@
 import gsap from "gsap";
 
 export function filtersAccordion() {
-  const items = document.querySelectorAll(".modal-filters__item");
+  const items = document.querySelectorAll(
+    ".personal-account__content-points-history-items",
+  );
   if (!items.length) return;
 
   items.forEach((item, index) => {
-    const header = item.querySelector(".modal-filters__item-header");
+    const header = item.querySelector(
+      ".personal-account__content-points-history-item",
+    );
     const options = item.querySelector(
-      ".modal-filters__item-modifications-options",
+      ".personal-account__content-points-history-show-more",
     );
     if (!header || !options) return;
 

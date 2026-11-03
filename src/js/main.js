@@ -465,5 +465,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const tabsPersonalOrders = personalOrdersTab();
     tabsPersonalOrders.init();
+
+    catalogSelect();
   }
 });

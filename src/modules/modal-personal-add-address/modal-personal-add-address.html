@@ -1,0 +1,105 @@
+<section class="modal-personal-add-address">
+  <div class="modal-personal-add-address__container">
+    <div class="modal-personal-add-address__close modal-personal-add-address-close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-personal-add-address__title">
+      Добавление адреса
+    </p>
+
+    <div class="modal-personal-add-address__body">
+      <form class="modal-personal-add-address__form">
+        <div class="modal-personal-add-address__form-item">
+          <label for="personal-address-town">Город или населённый пункт</label>
+          <input
+            type="text"
+            id="personal-address-town"
+            name="personalAddressTown"
+            placeholder="Введите название города"
+            autocomplete="personal-address-town"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-personal-add-address__form-item">
+          <label for="personal-address-street">Улица</label>
+          <input
+            type="text"
+            id="personal-address-street"
+            name="personalAddressStreet"
+            placeholder="Введите название улицы"
+            autocomplete="personal-address-street"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-personal-add-address__form-items">
+          <div class="modal-personal-add-address__form-item">
+            <label for="personal-address-house">Дом</label>
+            <input
+              type="text"
+              id="personal-address-house"
+              name="personalAddressHouse"
+              placeholder="Введите номер дома"
+              autocomplete="personal-address-house"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-personal-add-address__form-item">
+            <label for="personal-address-building">Корпус / Строение</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="personal-address-building"
+              name="personalAddressBuilding"
+              placeholder="Введите номер"
+              autocomplete="personal-address-building"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-personal-add-address__form-items">
+          <div class="modal-personal-add-address__form-item">
+            <label for="personal-address-apartment">Квартира / Офис</label>
+            <input
+              type="text"
+              id="personal-address-apartment"
+              name="personalAddressApartment"
+              placeholder="Введите номер"
+              autocomplete="personal-address-apartment"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-personal-add-address__form-item">
+            <label for="personal-address-postal-code">Почтовый индекс</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="personal-address-postal-code"
+              name="personalAddressPostalCode"
+              placeholder="Введите индекс"
+              autocomplete="personal-address-postal-code"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-personal-add-address__footer">
+          <button class="modal-personal-add-address__footer-save btn-green">
+            Сохранить
+          </button>
+
+          <button class="modal-personal-add-address__back modal-personal-add-address-close" type="button">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

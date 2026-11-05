@@ -162,6 +162,77 @@
             <p class="required-field">Это поле обязательное</p>
             <p class="error-text"></p>
           </div>
+
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-bill">Юридический адрес</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="recipient-bill-org"
+              name="bill"
+              placeholder="770000000000"
+              maxlength="12"
+              autocomplete="given-bill"
+            >
+            <p class="required-field">Это поле обязательное</p>
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-recipient__form-item-representative">
+            <p>
+              Представитель организации
+            </p>
+            <span>
+              С ним можно связаться по вопросам получения заказа
+            </span>
+          </div>
+
+          <div class="modal-add-recipient__form-items">
+            <div class="modal-add-recipient__form-item">
+              <label for="recipient-representative-name">Имя</label>
+              <input
+                type="text"
+                name="name"
+                id="recipient-representative-name"
+                placeholder="Введите имя"
+                autocomplete="given-name"
+              >
+              <p class="error-text"></p>
+            </div>
+
+            <div class="modal-add-recipient__form-item">
+              <label for="recipient-representative-lastname">Фамилия</label>
+              <input
+                type="text"
+                id="recipient-representative-lastname"
+                name="lastname"
+                placeholder="Введите фамилию"
+                autocomplete="given-lastname"
+              >
+              <p class="error-text"></p>
+            </div>
+          </div>
+
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-representative-name">Номер телефона</label>
+            <input
+              class="phone-input"
+              id="recipient-representative-name"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-add-recipient__form-item">
+            <label for="recipient-representative-email">Электронная почта</label>
+            <input
+              type="email"
+              id="recipient-representative-email"
+              name="email"
+              placeholder="example@mail.ru"
+              autocomplete="given-email"
+            >
+            <p class="error-text"></p>
+          </div>
         </div>
 
         <div class="modal-add-recipient__footer">

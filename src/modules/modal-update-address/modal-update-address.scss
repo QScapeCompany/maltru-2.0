@@ -1,0 +1,201 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-update-address {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: none;
+  overflow: hidden;
+
+  &__container {
+    width: 520px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    height: auto;
+    padding: 32px 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__close {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    cursor: pointer;
+  }
+
+  &__title {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    font-family: $font-manrope-600;
+    color: #1A1A1A;
+  }
+
+  &__tabs {
+    margin-top: 26px;
+    border-radius: 10px;
+    border: 0.8px solid #E8E3DE;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  &__tab {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 0;
+    cursor: pointer;
+
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400-600;
+    font-weight: 400;
+    transition: all 0.3s ease;
+
+    &:hover {
+      font-weight: 600;
+      background-color: #E5F7E3;
+    }
+
+    &-active {
+      background-color: #E5F7E3;
+      font-weight: 600;
+    }
+  }
+
+  &__body {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__info {
+    color: #9C9A9B;
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+  }
+
+  &__form {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+
+      label {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #3B4046;
+        padding-bottom: 3px;
+      }
+
+      input {
+        background-color: transparent;
+        border: 1px solid #CBCBCB;
+        border-radius: 8px;
+        padding: 12.2px 14px;
+
+        font-size: 14px;
+        line-height: 18px;
+
+        &::placeholder {
+          font-size: 14px;
+          line-height: 18px;
+          color: #9C9A9B;
+        }
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+
+    button {
+      padding: 13px 0;
+      width: 100%;
+    }
+  }
+
+  &__delete {
+    margin-top: 19.8px;
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #CA3232;
+    cursor: pointer;
+  }
+}
+
+.error-text {
+  font-size: 12px;
+  line-height: 18px;
+  font-family: $font-manrope-400;
+  font-weight: 400;
+  color: #CA3232;
+  left: auto;
+  margin-right: 0;
+  margin-left: auto;
+  right: 0;
+  position: relative;
+}
+
+.required-field {
+  font-size: 12px;
+  line-height: 16px;
+  font-family: $font-manrope-400;
+  font-weight: 400;
+  color: #9C9A9B;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0; /* Убирает лишние отступы */
+}
+
+/* Для Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Дополнительно: можно вернуть стрелки при наведении или фокусе */
+input[type="number"]:hover,
+input[type="number"]:focus {
+  -moz-appearance: number-input;
+}

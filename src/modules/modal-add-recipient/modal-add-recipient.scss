@@ -98,7 +98,7 @@
       gap: 16px;
       overflow-y: auto;
       height: 258px;
-      padding: 8px;
+      padding: 8px 8px 0 0;
 
       &::-webkit-scrollbar-thumb {
         background: #CBCBCB;
@@ -126,6 +126,26 @@
       flex-direction: column;
       gap: 6px;
       width: 100%;
+
+      &-representative {
+        p {
+          padding: 4px 0 0 0;
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #1A1A1A;
+        }
+
+        span {
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #9A9A9A;
+          padding: 4px 0 2px;
+        }
+      }
 
       label {
         font-size: 12px;

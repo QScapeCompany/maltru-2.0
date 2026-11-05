@@ -1,0 +1,56 @@
+<section class="modal-personal-add-car">
+  <div class="modal-personal-add-car__container">
+    <div class="modal-personal-add-car__close modal-personal-add-car-close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-personal-add-car__title">
+      Добавление автомобиля
+    </p>
+
+    <div class="modal-personal-add-car__body">
+      <p class="modal-personal-add-car__info">
+        Данные автомобиля для оформления выдачи заказа
+      </p>
+
+      <form class="modal-personal-add-car__form">
+        <div class="modal-personal-add-car__form-item">
+          <label for="recipient-car-brand">Марка и модель</label>
+          <input
+            type="text"
+            id="personal-car-brand"
+            name="recipientCarBrand"
+            placeholder="Kia Rio"
+            autocomplete="given-recipient-car-brand"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-personal-add-car__form-item">
+          <label for="recipient-car-number">Государственный номер</label>
+          <input
+            type="text"
+            id="personal-car-number"
+            name="recipientCarNumber"
+            placeholder="А123ВС 77"
+            autocomplete="given-recipient-car-number"
+          >
+          <p class="required-field">Укажите номер вместе с кодом региона</p>
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-personal-add-car__footer">
+          <button class="modal-personal-add-car__footer-save btn-green">
+            Сохранить
+          </button>
+
+          <button class="modal-personal-add-car__back modal-personal-add-car-close" type="button">
+            Отмена
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

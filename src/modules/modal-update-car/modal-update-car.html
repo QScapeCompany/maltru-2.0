@@ -1,0 +1,56 @@
+<section class="modal-update-car">
+  <div class="modal-update-car__container">
+    <div class="modal-update-car__close modal-update-car-close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-update-car__title">
+      Данные автомобиля
+    </p>
+
+    <div class="modal-update-car__body">
+      <form class="modal-update-car__form">
+        <div class="modal-update-car__form-item">
+          <label for="recipient-car-brand">Марка и модель</label>
+          <input
+            type="text"
+            id="recipient-car-brand"
+            name="recipientCarBrand"
+            value="А123ВС 77"
+            autocomplete="given-recipient-car-brand"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-update-car__form-item">
+          <label for="recipient-car-number">Государственный номер</label>
+          <input
+            type="text"
+            id="recipient-car-number"
+            name="recipientCarNumber"
+           value="Škoda"
+            autocomplete="given-recipient-car-number"
+          >
+          <p class="required-field">Укажите номер вместе с кодом региона</p>
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-update-car__footer">
+          <button class="modal-update-car__footer-save btn-green">
+            Сохранить и выбрать
+          </button>
+
+          <button class="modal-update-car__back modal-update-car-close" type="button">
+            Отмена
+          </button>
+        </div>
+
+        <button class="modal-update-car__delete">
+          Удалить
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

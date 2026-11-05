@@ -70,9 +70,19 @@ import { modalPersonalSecurityOpen } from "../modules/modal-personal-security/mo
 import { modalConfirmSubscriptionOpen } from "../modules/modal-confirm-subscription/modal-confirm-subscription-open.js";
 import { modalSuccessfulPasswordChangeOpen } from "../modules/modal-successful-password-change/modal-successful-password-change-open.js";
 import { modalUnsubscribeMailingOpen } from "../modules/modal-unsubscribe-mailing/modal-unsubscribe-mailing-open.js";
-import { personalAccountHistoryPointTab } from "../modules/personal-account/personal-account-history-point-tab.js";
-import { historyAccordionAccordion } from "../modules/personal-account/history-accordion-accordion.js";
+import { personalAccountHistoryTabs } from "../modules/personal-account/history-accordion-accordion.js";
 import { personalOrdersTab } from "../modules/personal-account/personal-orders-tab.js";
+import { modalAddRecipientOpen } from "../modules/modal-add-recipient/modal-add-recipient-open.js";
+import { tabAddRecipient } from "../modules/modal-add-recipient/add-recipinet-tab.js";
+import { personalRecipientsTab } from "../modules/personal-account/personal-recipients-tab.js";
+import { personalAccountTab } from "../modules/personal-account/personal-account-tab.js";
+import { modalUpdateAddressOpen } from "../modules/modal-update-address/modal-update-address-open.js";
+import { modalUpdateCarOpen } from "../modules/modal-update-car/modal-update-car-open.js";
+import { modalPersonalAddCarOpen } from "../modules/modal-personal-add-car/modal-personal-add-car-open.js";
+import { modalPersonalAddAddress } from "../modules/modal-personal-add-address/modal-personal-add-address.js";
+import { modalLogoutOpen } from "../modules/modal-logout/modal-logout-open.js";
+import { personalAddressFormValidation } from "../modules/modal-personal-add-address/personal-address-form-validation.js";
+import { personalCarFormValidation } from "../modules/modal-personal-add-car/personal-car-form-validation.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -445,6 +455,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (isPersonalAccountPage) {
+    const history = personalAccountHistoryTabs();
+    history.init();
     modalPersonalDataOpen();
     modalPersonalPhoneOpen();
     modalPersonalEmailOpen();
@@ -456,16 +468,27 @@ document.addEventListener("DOMContentLoaded", function () {
     modalUnsubscribeMailingOpen();
     circleSwap();
 
-    const historyAccordion = historyAccordionAccordion();
-    const tabsHistoryPoint = personalAccountHistoryPointTab({
-      onTabChange: (index) => historyAccordion.update(index),
-    });
-    tabsHistoryPoint.init();
-    historyAccordion.init();
+    const tabsPersonalAccount = personalAccountTab();
+    tabsPersonalAccount.init();
 
     const tabsPersonalOrders = personalOrdersTab();
     tabsPersonalOrders.init();
 
     catalogSelect();
+
+    modalAddRecipientOpen();
+    const tabsRecipient = tabAddRecipient();
+    tabsRecipient.init();
+
+    const tabsPersonalRecipient = personalRecipientsTab();
+    tabsPersonalRecipient.init();
+
+    modalUpdateAddressOpen();
+    modalUpdateCarOpen();
+    modalPersonalAddCarOpen();
+    modalPersonalAddAddress();
+    modalLogoutOpen();
+    personalAddressFormValidation();
+    personalCarFormValidation();
   }
 });

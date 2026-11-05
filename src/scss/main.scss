@@ -60,8 +60,13 @@
 @use "../modules/modal-successful-password-change/modal-successful-password-change.scss";
 @use "../modules/modal-subscribed-newsletter/modal-subscribed-newsletter.scss";
 @use "../modules/modal-unsubscribe-mailing/modal-unsubscribe-mailing.scss";
+@use "../modules/modal-update-address/modal-update-address.scss";
+@use "../modules/modal-update-car/modal-update-car.scss";
+@use "../modules/modal-personal-add-car/modal-personal-add-car.scss";
+@use "../modules/modal-personal-add-address/modal-personal-add-address.scss";
 
 @use "../modules/modal-registration/modal-registration.scss";
+@use "../modules/modal-logout/modal-logout.scss";
 
 @use "../modules/map/map.scss";
 

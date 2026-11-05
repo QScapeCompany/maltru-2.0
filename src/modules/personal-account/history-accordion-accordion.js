@@ -1,120 +1,127 @@
 import gsap from "gsap";
 
-export function historyAccordionAccordion() {
-  const items = document.querySelectorAll(
-    ".personal-account__content-points-history-items",
+const VISIBLE_COUNT = 3;
+
+const initializedAccordions = new WeakSet();
+
+function getCollapsedHeight(itemsBlock) {
+  const items = itemsBlock.querySelectorAll(
+    ".personal-account__content-points-history-item",
   );
-  if (!items.length) return { init: () => {}, update: () => {} };
+  const gap = parseFloat(window.getComputedStyle(itemsBlock).rowGap) || 0;
+  const count = Math.min(VISIBLE_COUNT, items.length);
 
-  const visibleCount = 3;
-  const blockStates = new Map();
+  let height = 0;
+  for (let i = 0; i < count; i++) {
+    height += items[i].offsetHeight;
+  }
 
-  const getGap = (itemsBlock) => {
-    const style = window.getComputedStyle(itemsBlock);
-    return parseInt(style.gap, 10) || 0;
-  };
+  return height + Math.max(0, count - 1) * gap;
+}
 
-  const getCollapsedHeight = (historyItems, gap) => {
-    let height = 0;
-    for (let i = 0; i < visibleCount && i < historyItems.length; i++) {
-      height += historyItems[i].offsetHeight;
-    }
-    return (
-      height +
-      Math.max(0, (Math.min(visibleCount, historyItems.length) - 1) * gap)
-    );
-  };
+function setButtonText(button, isOpen) {
+  const textNode = button.childNodes[0];
+  if (textNode && textNode.nodeType === 3) {
+    textNode.textContent = isOpen ? "Скрыть" : "Показать ещё";
+  }
+}
 
-  const isVisible = (element) => {
-    const rect = element.getBoundingClientRect();
-    return rect.width > 0 && rect.height > 0;
-  };
+function initAccordion(content) {
+  if (initializedAccordions.has(content)) return;
 
-  const initBlock = (item) => {
-    const itemsBlock = item.querySelector(
-      ".personal-account__content-points-history-items-block",
-    );
-    const historyItems = item.querySelectorAll(
-      ".personal-account__content-points-history-item",
-    );
-    const showMoreButton = item.querySelector(
-      ".personal-account__content-points-history-show-more",
-    );
+  const itemsBlock = content.querySelector(
+    ".personal-account__content-points-history-items-block",
+  );
+  const showMore = content.querySelector(
+    ".personal-account__content-points-history-show-more",
+  );
 
-    if (!itemsBlock || !historyItems.length || !showMoreButton) return;
+  if (!itemsBlock || !showMore) return;
 
-    const hasOverflow = historyItems.length > visibleCount;
+  const items = itemsBlock.querySelectorAll(
+    ".personal-account__content-points-history-item",
+  );
 
-    if (!hasOverflow) {
-      showMoreButton.style.display = "none";
-      gsap.set(itemsBlock, { maxHeight: "none" });
-      return;
-    }
+  if (items.length <= VISIBLE_COUNT) {
+    showMore.style.display = "none";
+    return;
+  }
 
-    showMoreButton.style.display = "";
+  showMore.style.display = "";
+  gsap.set(itemsBlock, { height: getCollapsedHeight(itemsBlock) });
+  initializedAccordions.add(content);
 
-    if (blockStates.has(item)) {
-      const state = blockStates.get(item);
-      applyState(item, state.isOpen);
-      return;
-    }
+  let isOpen = false;
 
-    const gap = getGap(itemsBlock);
-    const state = {
-      itemsBlock,
-      historyItems,
-      showMoreButton,
-      gap,
-      isOpen: false,
-    };
-    blockStates.set(item, state);
-
-    showMoreButton.addEventListener("click", () => {
-      state.isOpen = !state.isOpen;
-      applyState(item, state.isOpen);
-    });
-
-    applyState(item, false);
-  };
-
-  const applyState = (item, isOpen) => {
-    const state = blockStates.get(item);
-    if (!state) return;
-
-    const { itemsBlock, historyItems, gap, showMoreButton } = state;
-
+  showMore.addEventListener("click", () => {
     if (isOpen) {
       gsap.to(itemsBlock, {
-        maxHeight: itemsBlock.scrollHeight,
+        height: getCollapsedHeight(itemsBlock),
         duration: 0.4,
         ease: "power2.inOut",
       });
-      showMoreButton.classList.add("active");
     } else {
-      if (!isVisible(itemsBlock)) {
-        gsap.set(itemsBlock, {
-          maxHeight: getCollapsedHeight(historyItems, gap),
-        });
-      } else {
-        gsap.to(itemsBlock, {
-          maxHeight: getCollapsedHeight(historyItems, gap),
-          duration: 0.4,
-          ease: "power2.inOut",
-        });
-      }
-      showMoreButton.classList.remove("active");
+      gsap.to(itemsBlock, {
+        height: itemsBlock.scrollHeight,
+        duration: 0.4,
+        ease: "power2.inOut",
+      });
     }
-  };
 
-  const init = () => {
-    items.forEach((item) => initBlock(item));
-  };
+    isOpen = !isOpen;
+    setButtonText(showMore, isOpen);
+  });
+}
 
-  const update = (index) => {
-    const item = items[index];
-    if (!item) return;
-    initBlock(item);
-  };
+export function personalAccountHistoryTabs({ onTabChange } = {}) {
+  const tabButtons = document.querySelectorAll(
+    ".personal-account__content-points-history-tab",
+  );
+  const tabContent = document.querySelectorAll(
+    ".personal-account__content-points-history-items",
+  );
 
-  return { init, update };
+  if (!tabButtons.length || !tabContent.length) return { init: () => {} };
+
+  function showTab(index) {
+    if (index < 0 || index >= tabButtons.length) return;
+
+    tabContent.forEach((content) => {
+      content.style.display = "none";
+      content.classList.remove(
+        "personal-account__content-points-history-items-active",
+      );
+    });
+
+    tabButtons.forEach((button) => {
+      button.classList.remove(
+        "personal-account__content-points-history-tab-active",
+      );
+    });
+
+    const activeContent = tabContent[index];
+    activeContent.style.display = "flex";
+    activeContent.classList.add(
+      "personal-account__content-points-history-items-active",
+    );
+    tabButtons[index].classList.add(
+      "personal-account__content-points-history-tab-active",
+    );
+
+    initAccordion(activeContent);
+
+    if (onTabChange) {
+      onTabChange(index);
+    }
+  }
+
+  function init() {
+    tabButtons.forEach((button, index) => {
+      button.addEventListener("click", () => showTab(index));
+    });
+
+    showTab(0);
+  }
+
+  return { init, showTab };
 }

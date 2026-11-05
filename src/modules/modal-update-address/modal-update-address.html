@@ -1,0 +1,109 @@
+<section class="modal-update-address">
+  <div class="modal-update-address__container">
+    <div class="modal-update-address__close modal-update-address-close">
+      <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.465 19.8636L6.45366 11.8523L7.5332 10.7727L15.5446 18.7841L14.465 19.8636ZM7.5332 19.8636L6.45366 18.7841L14.465 10.7727L15.5446 11.8523L7.5332 19.8636Z" fill="#9A9A9A"/>
+      </svg>
+    </div>
+
+    <p class="modal-update-address__title">
+      Адрес доставки
+    </p>
+
+    <div class="modal-update-address__body">
+      <form class="modal-update-address__form">
+        <div class="modal-update-address__form-item">
+          <label for="order-town">Город или населённый пункт</label>
+          <input
+            type="text"
+            id="order-town"
+            name="orderTown"
+            value="Москва"
+            autocomplete="given-order-town"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-update-address__form-item">
+          <label for="order-street">Улица</label>
+          <input
+            type="text"
+            id="order-street"
+            name="orderStreet"
+            value="Лесная"
+            autocomplete="given-order-street"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="modal-update-address__form-items">
+          <div class="modal-update-address__form-item">
+            <label for="order-house">Дом</label>
+            <input
+              type="text"
+              id="order-house"
+              name="orderHouse"
+              value="12"
+              autocomplete="given-order-house"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-update-address__form-item">
+            <label for="order-building">Корпус / Строение</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="order-building"
+              name="orderBuilding"
+              placeholder="2"
+              autocomplete="given-order-building"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-update-address__form-items">
+          <div class="modal-update-address__form-item">
+            <label for="recipient-car-brand">Квартира / Офис</label>
+            <input
+              type="text"
+              id="order-apartment"
+              name="orderApartment"
+              value="34"
+              autocomplete="given-order-apartment"
+            >
+            <p class="error-text"></p>
+          </div>
+
+          <div class="modal-update-address__form-item">
+            <label for="order-postal-code">Почтовый индекс</label>
+            <input
+              type="text"
+              pattern="\d*"
+              id="order-postal-code"
+              name="orderPostalCode"
+              placeholder="Введите индекс"
+              autocomplete="given-order-postal-code"
+            >
+            <p class="error-text"></p>
+          </div>
+        </div>
+
+        <div class="modal-update-address__footer">
+          <button class="modal-update-address__footer-save btn-green">
+            Сохранить
+          </button>
+
+          <button class="btn-border modal-update-address__back modal-update-address-close" type="button">
+            Отмена
+          </button>
+        </div>
+
+        <button class="modal-update-address__delete">
+          Удалить адрес
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

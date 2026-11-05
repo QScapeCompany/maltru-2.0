@@ -196,23 +196,24 @@ function initUnsubscribeMailingModal(toggleBlock) {
     .querySelectorAll(".modal-unsubscribe-mailing-close")
     .forEach((closeBtn) => {
       closeBtn.addEventListener("click", () => {
+        closeModal(modal);
         resetState();
       });
     });
 
   modal.addEventListener("click", (e) => {
     if (e.target === modal) {
+      closeModal(modal);
       resetState();
     }
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal.style.display === "flex") {
+      closeModal(modal);
       resetState();
     }
   });
-
-  addModalCloseHandlers(modal, resetState);
 }
 
 export function initMailingCheckboxLogic() {

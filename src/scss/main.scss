@@ -40,6 +40,12 @@
 
 @use "../modules/personal-account/personal-account.scss";
 
+@use "../modules/payment/payment.scss";
+
+@use "../modules/delivery/delivery.scss";
+
+@use "../modules/warehouse-addresses/warehouse-addresses.scss";
+
 @use "../modules/modal-self-pickup/modal-self-pickup.scss";
 @use "../modules/modal-choose-pvz/modal-choose-pvz.scss";
 @use "../modules/modal-add-recipient/modal-add-recipient.scss";

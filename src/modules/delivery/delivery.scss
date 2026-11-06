@@ -1,0 +1,178 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.delivery {
+  margin-top: -72px;
+  margin-bottom: 148px;
+
+  &__body {
+    .section__def-header-nav-subtitle {
+      width: 620px;
+      margin-top: 4px;
+    }
+  }
+
+  &-title {
+    font-size: 20px;
+    line-height: 24px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #1A1A1A;
+    padding-bottom: 9px;
+  }
+
+  &-items {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &-item {
+    padding: 18px 22px;
+    border-radius: 10px;
+    border: 0.8px solid #EDEDED;
+    display: flex;
+    flex-direction: column;
+
+    &__header {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      position: relative;
+    }
+
+    &__show-more {
+      top: 0;
+      right: 0;
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      border: 1.39px solid #EDEDED;
+      cursor: pointer;
+    }
+
+    &__svg {
+      border-radius: 8px;
+      background-color: #E5F7E3;
+      padding: 10px;
+      height: max-content;
+      width: max-content;
+    }
+
+    &-block {
+      margin-left: 48px;
+      height: 0;
+      overflow: hidden;
+    }
+
+    &-title {
+      margin-top: 9px;
+      font-size: 16px;
+      line-height: 18px;
+      font-weight: 600;
+      color: #1A1A1A;
+      font-family: $font-manrope-600;
+    }
+
+    &-payment {
+      margin-top: 9px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #3B4046;
+      padding-bottom: 2px;
+      font-family: $font-manrope-400;
+    }
+
+    &-subtitle {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #191919;
+      font-family: $font-manrope-400;
+
+      &:nth-child(1) {
+        margin-top: 9px;
+      }
+
+      a {
+        color: #579A4D;
+      }
+    }
+
+    .btn-border {
+      padding: 13px 39.5px;
+      margin-top: 12px;
+      width: max-content;
+    }
+  }
+
+  &__dop-items {
+    display: grid;
+    flex-direction: row;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  &__dop-item {
+    border-radius: 12px;
+    background-color: #FBFAF8;
+    border: 0.8px solid #E8E3DE;
+    padding: 24px 20px 25.9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 600;
+      color: #1A1A1A;
+      font-family: $font-manrope-600;
+    }
+
+    &-subtitle {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #3B4046;
+      font-family: $font-manrope-400;
+    }
+  }
+
+  &__footer {
+    margin-top: 40px;
+
+    &-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 600;
+      color: #1A1A1A;
+      font-family: $font-manrope-600;
+    }
+
+    &-subtitle {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #3B4046;
+      font-family: $font-manrope-400;
+      margin-top: 12px;
+    }
+
+    .btn-border {
+      padding: 13px 37px;
+      width: max-content;
+      margin-top: 24px;
+    }
+  }
+}

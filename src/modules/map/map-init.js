@@ -1,5 +1,6 @@
-import { marksLayoutSvg } from "../../reused-js/const.js";
+import { marksLayoutSvg, warehouseMarkerSvg } from "../../reused-js/const.js";
 import { getCookie } from "../test-function/modal-town-your.js";
+import mapCustomization from "../test-function/customization.json";
 
 export let map = null;
 export let placemarkObjects = {};
@@ -17,8 +18,8 @@ export function focusPlacemark(id) {
   focusPlacemarkById(id);
 }
 
-export function attachMapTo(slot) {
-  const mapElement = document.getElementById("map");
+export function attachMapTo(slot, mapId = "map") {
+  const mapElement = document.getElementById(mapId);
   if (!mapElement || !slot) return;
 
   slot.appendChild(mapElement);
@@ -81,10 +82,35 @@ export function mapInit({
   placemarks: placemarksData = [],
   onPointSelect = () => {},
   isPointSelected = () => false,
+  theme = "default",
+  container = "#map",
 } = {}) {
+  const mapContainer =
+    typeof container === "string"
+      ? document.querySelector(container)
+      : container;
+
+  window.console.log(
+    "[mapInit] called with theme:",
+    theme,
+    "container:",
+    container,
+    "found:",
+    !!mapContainer,
+    "placemarks:",
+    placemarksData,
+  );
+
+  if (!mapContainer) {
+    window.console.error("[mapInit] Контейнер карты не найден:", container);
+    return;
+  }
+
   placemarkObjects = {};
 
   placemarks = placemarksData;
+
+  const isWarehouseTheme = theme === "warehouse";
 
   let activeMarkerId = null;
   let currentBalloon = null;
@@ -100,6 +126,7 @@ export function mapInit({
   } = ymaps3;
 
   async function initMap() {
+    window.console.log("[mapInit] initMap started");
     try {
       // Пытаемся загрузить UI-компоненты
       const { YMapZoomControl } =
@@ -107,8 +134,10 @@ export function mapInit({
       const savedCoordinates = parseCoordinatesFromCookie();
       const center = getInitialCenter(placemarks);
 
+      window.console.log("[mapInit] center:", center);
+
       // Задаём дефолтные параметры
-      map = new YMap(document.getElementById("map"), {
+      map = new YMap(mapContainer, {
         location: {
           center: center,
           zoom: 15,
@@ -116,11 +145,19 @@ export function mapInit({
         zoomRange: { min: 4, max: 20 },
       });
 
-      // Добавляем слой схематической карты с темой - светлая
-      map.addChild(new YMapDefaultSchemeLayer({ theme: "light" }));
+      // Добавляем слой схематической карты
+      map.addChild(
+        new YMapDefaultSchemeLayer(
+          isWarehouseTheme
+            ? { customization: mapCustomization }
+            : { theme: "light" },
+        ),
+      );
 
       // Добавляем слой поверх карты с изображением геообъектов
       map.addChild(new YMapDefaultFeaturesLayer());
+
+      window.console.log("[mapInit] map created");
 
       // Теперь YMapZoomControl доступен после импорта
       map.addChild(
@@ -140,6 +177,8 @@ export function mapInit({
       // Создаем метки
       createAndAddPlacemarks(placemarks);
 
+      window.console.log("[mapInit] placemarks added");
+
       // Если есть сохраненные координаты, дополнительно центрируем
       if (savedCoordinates) {
         setTimeout(() => {
@@ -147,7 +186,7 @@ export function mapInit({
         }, 500);
       }
     } catch (error) {
-      console.error("Ошибка загрузки UI-компонентов:", error);
+      window.console.error("[mapInit] Ошибка загрузки UI-компонентов:", error);
       // Продолжаем без UI-компонентов
       initMapWithoutUI();
     }
@@ -157,7 +196,7 @@ export function mapInit({
     const center = getInitialCenter(placemarks);
     const savedCoordinates = parseCoordinatesFromCookie();
 
-    map = new YMap(document.getElementById("map"), {
+    map = new YMap(mapContainer, {
       location: {
         center: center,
         zoom: 5,
@@ -165,7 +204,13 @@ export function mapInit({
       zoomRange: { min: 1, max: 15 },
     });
 
-    map.addChild(new YMapDefaultSchemeLayer({ theme: "light" }));
+    map.addChild(
+      new YMapDefaultSchemeLayer(
+        isWarehouseTheme
+          ? { customization: mapCustomization }
+          : { theme: "light" },
+      ),
+    );
     map.addChild(new YMapDefaultFeaturesLayer());
 
     // Добавляем слушатель кликов по карте для закрытия балуна
@@ -209,17 +254,43 @@ export function mapInit({
     content.classList.add("balloon");
     content.id = "balloon";
 
-    // Заполняем данные из markerData
-    const metroHTML =
-      markerData.metro && markerData.metro !== "м. Не создано"
-        ? `<div class="marker-modal__metro">${markerData.metro}</div>`
-        : "";
+    if (isWarehouseTheme) {
+      content.innerHTML = `
+        <div class="warehouse-addresses__marker-modal">
+          <div class="warehouse-addresses__marker-modal__content">
+            <div class="warehouse-addresses__marker-modal__body">
+              <div class="warehouse-addresses__marker-modal__info">
+                <div class="warehouse-addresses__marker-modal__title">${markerData.name || ""}</div>
+                <div class="warehouse-addresses__marker-modal__address">${markerData.address || ""}</div>
+                <div class="warehouse-addresses__marker-modal__schedule">${markerData.schedule || ""}</div>
+              </div>
 
-    const phone2HTML = markerData.phone_2
-      ? `<div class="marker-modal__mobile-2">${markerData.phone_2}</div>`
-      : "";
+              <a href="#" class="warehouse-addresses__marker-modal-relocate">
+                Открыть в навигаторе
 
-    const salonHref = `/map-card/map-card.html?salon=${encodeURIComponent(markerData.id)}`;
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.16675 2.33301H11.6667V5.83301" stroke-width="1.05" stroke="#2D6A3F"/>
+                  <path d="M11.6667 2.33301L6.41675 7.58301" stroke-width="1.05" stroke="#2D6A3F"/>
+                  <path d="M10.4999 7.58333V11.0833C10.4999 11.238 10.4385 11.3864 10.3291 11.4958C10.2197 11.6052 10.0713 11.6667 9.91658 11.6667H2.91659C2.76188 11.6667 2.6135 11.6052 2.50411 11.4958C2.39471 11.3864 2.33325 11.238 2.33325 11.0833V4.08333C2.33325 3.92862 2.39471 3.78025 2.50411 3.67085C2.6135 3.56146 2.76188 3.5 2.91659 3.5H6.41658" stroke-width="1.05" stroke="#2D6A3F"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const relocateLink = content.querySelector(
+        ".warehouse-addresses__marker-modal-relocate",
+      );
+      if (relocateLink && markerData.coordinatorsPoint) {
+        const coords = markerData.coordinatorsPoint.map(Number).join(",");
+        relocateLink.href = `https://yandex.ru/maps/?rtext=~${coords}`;
+        relocateLink.target = "_blank";
+        relocateLink.rel = "noopener noreferrer";
+      }
+
+      return content;
+    }
 
     content.innerHTML = `
             <div class="marker-modal">
@@ -242,7 +313,7 @@ export function mapInit({
                         </div>
 
                         <button class="btn-green">
-                            Выбрать этот ПВЗ
+                            Выбрать этот ПВЗ
                         </button>
                     </div>
                 </div>
@@ -273,17 +344,6 @@ export function mapInit({
 
         onPointSelect(markerData);
         markSelected();
-      });
-    }
-
-    // Обработчик для ссылки "Подробнее"
-    const detailsLink = content.querySelector("#cost-calculation-open");
-    if (detailsLink) {
-      detailsLink.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        // Здесь можно добавить логику для открытия дополнительной информации
-        console.log("Открыть подробности для:", markerData.name);
       });
     }
 
@@ -366,12 +426,14 @@ export function mapInit({
     const svgMarker = markerElement.querySelector("svg");
     if (!svgMarker) return;
 
+    markerElement.classList.toggle("active", isActive);
+
+    if (isWarehouseTheme) return;
+
     if (isActive) {
       svgMarker.style.fill = "#91844F";
-      markerElement.classList.add("active");
     } else {
       svgMarker.style.fill = "#FF5A5A";
-      markerElement.classList.remove("active");
     }
   };
 
@@ -400,7 +462,7 @@ export function mapInit({
       ];
 
       // Создаем DOM-элемент для метки
-      const markerElement = createMarkerElement(key, placemarkData);
+      const markerElement = createMarkerElement(key);
 
       // Создаем метку в новой версии API
       const placemark = new YMapMarker(
@@ -436,21 +498,25 @@ export function mapInit({
   }
 
   //Функция для создания элемента метки
-  function createMarkerElement(key, placemarkData) {
+  function createMarkerElement(key) {
     const element = document.createElement("div");
-    element.className = "yandex-marker";
+    element.className = isWarehouseTheme
+      ? "yandex-marker yandex-marker--warehouse"
+      : "yandex-marker";
     element.style.cursor = "pointer";
     element.style.position = "relative";
     element.setAttribute("data-marker-id", key);
 
     // 1. СНАЧАЛА добавляем SVG
-    element.innerHTML = marksLayoutSvg;
+    element.innerHTML = isWarehouseTheme ? warehouseMarkerSvg : marksLayoutSvg;
 
     // 2. ПОТОМ ищем SVG элемент для изменения
-    const svgMarker =
-      element.querySelector(".marker__svg") || element.querySelector("svg");
-    if (svgMarker) {
-      svgMarker.style.fill = "#FF5A5A";
+    if (!isWarehouseTheme) {
+      const svgMarker =
+        element.querySelector(".marker__svg") || element.querySelector("svg");
+      if (svgMarker) {
+        svgMarker.style.fill = "#FF5A5A";
+      }
     }
 
     return element;
@@ -488,5 +554,13 @@ export function mapInit({
   };
 
   // Инициализация карты
-  ymaps3.ready.then(initMap);
+  if (typeof ymaps3 === "undefined") {
+    window.console.error("[mapInit] ymaps3 не загружен");
+    return;
+  }
+
+  window.console.log("[mapInit] ymaps3 ready, waiting...");
+  ymaps3.ready.then(initMap).catch((error) => {
+    window.console.error("[mapInit] ymaps3.ready error:", error);
+  });
 }

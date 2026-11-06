@@ -83,10 +83,18 @@ import { modalPersonalAddAddress } from "../modules/modal-personal-add-address/m
 import { modalLogoutOpen } from "../modules/modal-logout/modal-logout-open.js";
 import { personalAddressFormValidation } from "../modules/modal-personal-add-address/personal-address-form-validation.js";
 import { personalCarFormValidation } from "../modules/modal-personal-add-car/personal-car-form-validation.js";
+import { tabsPayment } from "../modules/payment/payment-tabs.js";
+import { deliveryAccordion } from "../modules/delivery/delivery-accordion.js";
+import { mapInit } from "../modules/map/map-init.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
+  const isPaymentPage = document.body.classList.contains("payment__body");
+  const isDeliveryPage = document.body.classList.contains("delivery__body");
+  const isWarehouseAddressesPage = document.body.classList.contains(
+    "warehouse-addresses__body",
+  );
   const isOrderPage = document.body.classList.contains("order-placement__body");
   const isPersonalAccountPage = document.body.classList.contains(
     "personal-account__body",
@@ -127,6 +135,39 @@ document.addEventListener("DOMContentLoaded", function () {
   tabs.init();
 
   initScrollTop();
+
+  const placemarksWarehouse = [
+    {
+      id: "warehouse-one",
+      coordinatorsPoint: ["37.6551", "55.7840"],
+      name: "Московская область",
+      address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
+      schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+      phone: "89000000000",
+      email: "general@mail.ru",
+      contactPerson: "Вася Пупкин",
+    },
+    {
+      id: "warehouse-two",
+      coordinatorsPoint: ["37.6930", "55.7765"],
+      name: "Московская область",
+      address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
+      schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+      phone: "89000000000",
+      email: "general@mail.ru",
+      contactPerson: "Иван Пупкин",
+    },
+    {
+      id: "warehouse-three",
+      coordinatorsPoint: ["37.6284", "55.7313"],
+      name: "Московская область",
+      address: "115035, Россия, Москва, Садовническая ул., 21",
+      schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
+      phone: "89000000000",
+      email: "general@mail.ru",
+      contactPerson: "Петя Пупкин",
+    },
+  ];
 
   const placemarksSdek = [
     {
@@ -490,5 +531,24 @@ document.addEventListener("DOMContentLoaded", function () {
     modalLogoutOpen();
     personalAddressFormValidation();
     personalCarFormValidation();
+  }
+
+  if (isPaymentPage) {
+    const tabPayment = tabsPayment();
+    tabPayment.init();
+  }
+
+  if (isDeliveryPage) {
+    deliveryAccordion();
+  }
+
+  if (isWarehouseAddressesPage) {
+    setTimeout(() => {
+      mapInit({
+        placemarks: placemarksWarehouse,
+        theme: "warehouse",
+        container: "#warehouse-map",
+      });
+    }, 500);
   }
 });

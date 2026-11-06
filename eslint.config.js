@@ -29,6 +29,7 @@ export default [
 				createAnimationObserver: "readonly",
 				DataTransfer: "readonly",
 				ymaps: "readonly",
+				ymaps3: "readonly",
 
 				HTMLElement: "readonly",
 				Event: "readonly",

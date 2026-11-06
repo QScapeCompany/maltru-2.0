@@ -1,0 +1,75 @@
+.warehouse-addresses {
+
+  &__items {
+    flex: 0 0 380px;
+  }
+
+
+
+  &__map {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    #warehouse-map {
+      width: 100%;
+      height: 513px;
+    }
+  }
+
+  &__marker-modal {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    bottom: 20px;
+
+    &__content {
+      pointer-events: auto;
+      background: #ffffff;
+      box-shadow: 0 4px 10px 4px hsl(215 25% 15% / 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 280px;
+      max-width: 330px;
+    }
+
+    &__title {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &__address,
+    &__schedule {
+      margin-top: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      color: #3b4046;
+    }
+
+    &-relocate {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 16px;
+      color: #2d6a3f;
+      text-decoration: none;
+
+      svg {
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+
+.ymaps3x0--marker {
+  filter: grayscale(0%) contrast(1.2);
+}
+
+.yandex-marker {
+  filter: grayscale(0%) contrast(1.2);
+}

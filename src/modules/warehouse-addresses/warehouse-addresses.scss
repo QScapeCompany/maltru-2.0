@@ -1,18 +1,113 @@
+@use "../../reused-scss/vars.scss" as *;
+
 .warehouse-addresses {
+  margin-top: -72px;
+  padding-bottom: 100px;
+
+  &__body {
+    .section__def-header-nav-subtitle {
+      margin-top: 2px;
+    }
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    &-info {
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #6B6B6B;
+      margin-bottom: 7px;
+    }
+
+    .select-header {
+      width: 476px;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      padding: 13px 16px;
+
+      &:hover {
+        border: 1px solid black;
+      }
+    }
+
+    .select-options {
+      width: 476px;
+      padding: 12px 18px;
+      max-height: 280px;
+      overflow-y: auto;
+      top: 75px;
+
+      /* контейнер полосы — задаём ширину "с запасом" */
+      &::-webkit-scrollbar {
+        width: 12px;               /* полная ширина дорожки */
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+        margin: 8px 0;             /* отступ дорожки сверху/снизу */
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #CBCBCB;
+        border-radius: 30px;
+
+        /* ключевое: прозрачная рамка + обрезка фона */
+        border: 4px solid transparent;      /* это и есть "padding" */
+        background-clip: content-box;       /* фон рисуется только внутри рамки */
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: #b0b0b0;
+        border: 4px solid transparent;
+        background-clip: content-box;
+      }
+    }
+
+    .select-header-title {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+    }
+  }
+
+  &__found {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    padding-bottom: 14px;
+
+    p {
+      color: #6B6B6B;
+    }
+
+    span {
+      color: #1A1A1A;
+    }
+  }
 
   &__items {
     flex: 0 0 380px;
   }
 
-
-
   &__map {
-    flex: 1 1 auto;
-    min-width: 0;
-
     #warehouse-map {
-      width: 100%;
-      height: 513px;
+      width: 914px;
+      height: 688px;
+      border-radius: 14px;
+      border: 0.8px solid #E8E3DE;
+      overflow: hidden;
     }
   }
 
@@ -20,56 +115,183 @@
     position: absolute;
     z-index: 1000;
     pointer-events: none;
-    transform: translate(-50%, -100%);
-    bottom: 20px;
+    transform: translate(-58%, -100%);
+    bottom: -20px;
 
     &__content {
       pointer-events: auto;
       background: #ffffff;
       box-shadow: 0 4px 10px 4px hsl(215 25% 15% / 0.1);
       border-radius: 12px;
-      padding: 16px;
-      min-width: 280px;
-      max-width: 330px;
+      padding: 17px 18px;
+      min-width: 340px;
+      width: 340px;
+      max-width: 340px;
     }
 
     &__title {
-      font-size: 14px;
+      font-size: 16px;
       line-height: 18px;
+      font-family: $font-manrope-600;
       font-weight: 600;
-      color: #191919;
+      color: #1A1A1A;
     }
 
     &__address,
     &__schedule {
-      margin-top: 4px;
-      font-size: 12px;
-      line-height: 16px;
-      color: #3b4046;
+      margin-top: 9px;
+      font-size: 14px;
+      line-height: 18px;
+      color: #6B6B6B;
+      font-family: $font-manrope-400;
+      font-weight: 400;
     }
 
     &-relocate {
-      display: inline-flex;
+      display: flex;
+      flex-direction: row;
       align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-      font-size: 12px;
-      line-height: 16px;
-      color: #2d6a3f;
+      gap: 5px;
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 18px;
+      color: #579A4D;
       text-decoration: none;
+      padding-bottom: 1.25px;
+
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: $color-accent;
+      }
 
       svg {
         flex-shrink: 0;
       }
     }
   }
-}
 
+  &__content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
 
-.ymaps3x0--marker {
-  filter: grayscale(0%) contrast(1.2);
-}
+  &__items {
+    min-width: 480px;
+    max-width: 480px;
+    width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-.yandex-marker {
-  filter: grayscale(0%) contrast(1.2);
+  &__item {
+    border: 0.8px solid #CBCBCB;
+    width: 100%;
+    border-radius: 12px;
+    padding: 16px;
+
+    transition: all 0.3s ease;
+
+    &-header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    &-show-more {
+      transition: all 0.3s ease;
+
+      svg path{
+        transition: all 0.3s ease;
+      }
+    }
+
+    &:hover,
+    &-active {
+      border: 1px solid #75B86B;
+    }
+
+    &-body {
+      display: flex;
+      flex-direction: column;
+      height: 0;
+      overflow: hidden;
+    }
+
+    &-town {
+      display: flex;
+      flex-direction: row;
+      align-items: start;
+      justify-content: space-between;
+      p {
+        font-size: 20px;
+        line-height: 24px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A1A1A;
+      }
+
+      button {
+        cursor: pointer;
+      }
+    }
+
+    &-datas {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    &-data {
+      display: flex;
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #9C9A9B;
+        width: 118px;
+      }
+
+      span {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #191919;
+      }
+    }
+
+    &-link {
+      margin-top: 23px;
+
+      a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #579A4D;
+
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: $color-accent;
+        }
+      }
+    }
+  }
 }

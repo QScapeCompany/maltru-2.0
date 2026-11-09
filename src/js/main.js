@@ -85,12 +85,14 @@ import { personalAddressFormValidation } from "../modules/modal-personal-add-add
 import { personalCarFormValidation } from "../modules/modal-personal-add-car/personal-car-form-validation.js";
 import { tabsPayment } from "../modules/payment/payment-tabs.js";
 import { deliveryAccordion } from "../modules/delivery/delivery-accordion.js";
-import { mapInit } from "../modules/map/map-init.js";
+import { initWarehouseAddresses } from "../modules/warehouse-addresses/warehouse-addresses.js";
+import { loyaltyProgramAccordion } from "../modules/loyalty-program/loyalty-program-accordion.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
   const isPaymentPage = document.body.classList.contains("payment__body");
+  const isLoyaltyProgramPage = document.body.classList.contains("loyalty-program__body");
   const isDeliveryPage = document.body.classList.contains("delivery__body");
   const isWarehouseAddressesPage = document.body.classList.contains(
     "warehouse-addresses__body",
@@ -138,34 +140,237 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const placemarksWarehouse = [
     {
-      id: "warehouse-one",
-      coordinatorsPoint: ["37.6551", "55.7840"],
-      name: "Московская область",
-      address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
-      schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
-      phone: "89000000000",
-      email: "general@mail.ru",
-      contactPerson: "Вася Пупкин",
+      city: "Московская область",
+      points: [
+        {
+          id: "warehouse-one",
+          coordinatorsPoint: ["37.6551", "55.7840"],
+          name: "Московская область",
+          address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000000",
+          email: "general@mail.ru",
+          contactPerson: "Вася Пупкин",
+        },
+        {
+          id: "warehouse-two",
+          coordinatorsPoint: ["37.6930", "55.7765"],
+          name: "Московская область",
+          address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000000",
+          email: "general@mail.ru",
+          contactPerson: "Иван Пупкин",
+        },
+        {
+          id: "warehouse-three",
+          coordinatorsPoint: ["37.6284", "55.7313"],
+          name: "Московская область",
+          address: "115035, Россия, Москва, Садовническая ул., 21",
+          schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
+          phone: "89000000000",
+          email: "general@mail.ru",
+          contactPerson: "Петя Пупкин",
+        },
+      ],
     },
     {
-      id: "warehouse-two",
-      coordinatorsPoint: ["37.6930", "55.7765"],
-      name: "Московская область",
-      address: "129090, Россия, Москва, пр-т Мира, 30, стр. 1",
-      schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
-      phone: "89000000000",
-      email: "general@mail.ru",
-      contactPerson: "Иван Пупкин",
+      city: "Санкт-Петербург",
+      points: [
+        {
+          id: "warehouse-four",
+          coordinatorsPoint: ["30.3158", "59.9398"],
+          name: "Санкт-Петербург",
+          address: "191186, Россия, Санкт-Петербург, Невский пр-т, 28",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000001",
+          email: "spb-general@mail.ru",
+          contactPerson: "Алексей Смирнов",
+        },
+        {
+          id: "warehouse-five",
+          coordinatorsPoint: ["30.3609", "59.9311"],
+          name: "Санкт-Петербург",
+          address: "191036, Россия, Санкт-Петербург, Лиговский пр-т, 30",
+          schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
+          phone: "89000000002",
+          email: "spb-general@mail.ru",
+          contactPerson: "Мария Иванова",
+        },
+        {
+          id: "warehouse-six",
+          coordinatorsPoint: ["30.2541", "59.9430"],
+          name: "Санкт-Петербург",
+          address: "199034, Россия, Санкт-Петербург, Университетская наб., 7",
+          schedule: "Пн–Пт 09:00-20:00, Сб 10:00–18:00",
+          phone: "89000000003",
+          email: "spb-general@mail.ru",
+          contactPerson: "Дмитрий Козлов",
+        },
+        {
+          id: "warehouse-seven",
+          coordinatorsPoint: ["30.4326", "59.8676"],
+          name: "Санкт-Петербург",
+          address:
+            "192029, Россия, Санкт-Петербург, пр-т Обуховской Обороны, 76",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000004",
+          email: "spb-general@mail.ru",
+          contactPerson: "Елена Морозова",
+        },
+      ],
     },
     {
-      id: "warehouse-three",
-      coordinatorsPoint: ["37.6284", "55.7313"],
-      name: "Московская область",
-      address: "115035, Россия, Москва, Садовническая ул., 21",
-      schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
-      phone: "89000000000",
-      email: "general@mail.ru",
-      contactPerson: "Петя Пупкин",
+      city: "Екатеринбург",
+      points: [
+        {
+          id: "warehouse-eight",
+          coordinatorsPoint: ["60.5975", "56.8389"],
+          name: "Екатеринбург",
+          address: "620014, Россия, Екатеринбург, ул. Малышева, 51",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000005",
+          email: "ekb-general@mail.ru",
+          contactPerson: "Сергей Волков",
+        },
+        {
+          id: "warehouse-nine",
+          coordinatorsPoint: ["60.6122", "56.8519"],
+          name: "Екатеринбург",
+          address: "620026, Россия, Екатеринбург, ул. Луначарского, 136",
+          schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
+          phone: "89000000006",
+          email: "ekb-general@mail.ru",
+          contactPerson: "Ольга Кузнецова",
+        },
+      ],
+    },
+    {
+      city: "Курск",
+      points: [
+        {
+          id: "warehouse-ten",
+          coordinatorsPoint: ["36.1911", "51.7304"],
+          name: "Курск",
+          address: "305000, Россия, Курск, ул. Ленина, 2",
+          schedule: "Пн–Пт 09:00-20:00, Сб 10:00–18:00",
+          phone: "89000000007",
+          email: "kursk-general@mail.ru",
+          contactPerson: "Андрей Попов",
+        },
+        {
+          id: "warehouse-eleven",
+          coordinatorsPoint: ["36.1785", "51.7425"],
+          name: "Курск",
+          address: "305004, Россия, Курск, ул. Радищева, 29",
+          schedule: "Пн–Пт 10:00-21:00, Сб–Вс 10:00–19:00",
+          phone: "89000000008",
+          email: "kursk-general@mail.ru",
+          contactPerson: "Наталья Соколова",
+        },
+      ],
+    },
+    {
+      city: "Кинешма",
+      points: [
+        {
+          id: "warehouse-twelve",
+          coordinatorsPoint: ["42.1289", "57.4406"],
+          name: "Кинешма",
+          address:
+            "155800, Россия, Ивановская область, Кинешма, ул. Ленина, 12",
+          schedule: "Пн–Пт 09:00-19:00, Сб 10:00–16:00",
+          phone: "89000000009",
+          email: "kineshma-general@mail.ru",
+          contactPerson: "Владимир Орлов",
+        },
+        {
+          id: "warehouse-thirteen",
+          coordinatorsPoint: ["42.1547", "57.4312"],
+          name: "Кинешма",
+          address:
+            "155801, Россия, Ивановская область, Кинешма, ул. Рылеевская, 4",
+          schedule: "Пн–Пт 10:00-20:00, Сб–Вс 10:00–18:00",
+          phone: "89000000010",
+          email: "kineshma-general@mail.ru",
+          contactPerson: "Татьяна Белова",
+        },
+      ],
+    },
+    {
+      city: "Новосибирск",
+      points: [
+        {
+          id: "warehouse-fourteen",
+          coordinatorsPoint: ["82.9204", "55.0302"],
+          name: "Новосибирск",
+          address: "630099, Россия, Новосибирск, Красный пр-т, 25",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000011",
+          email: "nsk-general@mail.ru",
+          contactPerson: "Максим Федоров",
+        },
+        {
+          id: "warehouse-fifteen",
+          coordinatorsPoint: ["82.8934", "55.0188"],
+          name: "Новосибирск",
+          address: "630007, Россия, Новосибирск, ул. Кирова, 113",
+          schedule: "Пн–Пт 10:00-22:00, Сб–Вс 11:00–19:00",
+          phone: "89000000012",
+          email: "nsk-general@mail.ru",
+          contactPerson: "Ирина Павлова",
+        },
+      ],
+    },
+    {
+      city: "Красноярск",
+      points: [
+        {
+          id: "warehouse-sixteen",
+          coordinatorsPoint: ["92.8721", "56.0106"],
+          name: "Красноярск",
+          address: "660017, Россия, Красноярск, пр-т Мира, 53",
+          schedule: "Пн–Пт 09:00-21:00, Сб–Вс 10:00–20:00",
+          phone: "89000000013",
+          email: "krasnoyarsk-general@mail.ru",
+          contactPerson: "Артем Никитин",
+        },
+        {
+          id: "warehouse-seventeen",
+          coordinatorsPoint: ["92.9044", "56.0287"],
+          name: "Красноярск",
+          address: "660049, Россия, Красноярск, ул. Карла Маркса, 95",
+          schedule: "Пн–Пт 10:00-21:00, Сб–Вс 10:00–19:00",
+          phone: "89000000014",
+          email: "krasnoyarsk-general@mail.ru",
+          contactPerson: "Светлана Гусева",
+        },
+      ],
+    },
+    {
+      city: "Липецк",
+      points: [
+        {
+          id: "warehouse-eighteen",
+          coordinatorsPoint: ["39.5704", "52.6088"],
+          name: "Липецк",
+          address: "398001, Россия, Липецк, ул. Зегеля, 1",
+          schedule: "Пн–Пт 09:00-20:00, Сб 10:00–18:00",
+          phone: "89000000015",
+          email: "lipetsk-general@mail.ru",
+          contactPerson: "Роман Захаров",
+        },
+        {
+          id: "warehouse-nineteen",
+          coordinatorsPoint: ["39.5996", "52.6175"],
+          name: "Липецк",
+          address: "398024, Россия, Липецк, ул. Гагарина, 108",
+          schedule: "Пн–Пт 10:00-21:00, Сб–Вс 10:00–19:00",
+          phone: "89000000016",
+          email: "lipetsk-general@mail.ru",
+          contactPerson: "Юлия Комарова",
+        },
+      ],
     },
   ];
 
@@ -543,12 +748,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (isWarehouseAddressesPage) {
-    setTimeout(() => {
-      mapInit({
-        placemarks: placemarksWarehouse,
-        theme: "warehouse",
-        container: "#warehouse-map",
-      });
-    }, 500);
+    initWarehouseAddresses(placemarksWarehouse);
+  }
+
+  if (isLoyaltyProgramPage) {
+    loyaltyProgramAccordion();
   }
 });

@@ -9,8 +9,28 @@ let placemarks = [];
 let renderPlacemarks = () => {};
 let focusPlacemarkById = () => {};
 
+function normalizePlacemarks(data) {
+  if (!data) return [];
+
+  const isNestedByCity =
+    Array.isArray(data) &&
+    data.length > 0 &&
+    Object.prototype.hasOwnProperty.call(data[0], "points");
+
+  if (isNestedByCity) {
+    return data.flatMap((group) =>
+      group.points.map((point) => ({
+        ...point,
+        city: group.city,
+      })),
+    );
+  }
+
+  return Array.isArray(data) ? data : [];
+}
+
 export function setPlacemarks(placemarksData = []) {
-  placemarks = placemarksData;
+  placemarks = normalizePlacemarks(placemarksData);
   renderPlacemarks();
 }
 
@@ -81,6 +101,7 @@ export function centerMapOnCoordinates(coordinates, zoom = 10) {
 export function mapInit({
   placemarks: placemarksData = [],
   onPointSelect = () => {},
+  onPlacemarkClick = () => {},
   isPointSelected = () => false,
   theme = "default",
   container = "#map",
@@ -108,7 +129,7 @@ export function mapInit({
 
   placemarkObjects = {};
 
-  placemarks = placemarksData;
+  placemarks = normalizePlacemarks(placemarksData);
 
   const isWarehouseTheme = theme === "warehouse";
 
@@ -146,13 +167,7 @@ export function mapInit({
       });
 
       // Добавляем слой схематической карты
-      map.addChild(
-        new YMapDefaultSchemeLayer(
-          isWarehouseTheme
-            ? { customization: mapCustomization }
-            : { theme: "light" },
-        ),
-      );
+      map.addChild(new YMapDefaultSchemeLayer({ theme: "light" }));
 
       // Добавляем слой поверх карты с изображением геообъектов
       map.addChild(new YMapDefaultFeaturesLayer());
@@ -204,13 +219,8 @@ export function mapInit({
       zoomRange: { min: 1, max: 15 },
     });
 
-    map.addChild(
-      new YMapDefaultSchemeLayer(
-        isWarehouseTheme
-          ? { customization: mapCustomization }
-          : { theme: "light" },
-      ),
-    );
+    // Добавляем слой схематической карты
+    map.addChild(new YMapDefaultSchemeLayer({ theme: "light" }));
     map.addChild(new YMapDefaultFeaturesLayer());
 
     // Добавляем слушатель кликов по карте для закрытия балуна
@@ -260,7 +270,7 @@ export function mapInit({
           <div class="warehouse-addresses__marker-modal__content">
             <div class="warehouse-addresses__marker-modal__body">
               <div class="warehouse-addresses__marker-modal__info">
-                <div class="warehouse-addresses__marker-modal__title">${markerData.name || ""}</div>
+                <div class="warehouse-addresses__marker-modal__title">Склад · ${markerData.name || ""}</div>
                 <div class="warehouse-addresses__marker-modal__address">${markerData.address || ""}</div>
                 <div class="warehouse-addresses__marker-modal__schedule">${markerData.schedule || ""}</div>
               </div>
@@ -488,6 +498,10 @@ export function mapInit({
         } else {
           // Иначе открываем балун
           openBalloon(key, coordinates);
+        }
+
+        if (isWarehouseTheme) {
+          onPlacemarkClick(placemarkData);
         }
       });
 

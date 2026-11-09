@@ -1,0 +1,360 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.loyalty-program {
+  margin-top: -104px;
+  padding-bottom: 113.6px;
+
+  &__bonus {
+    background-color: #F0ECE8;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    overflow: hidden;
+    height: 437px;
+
+    &-title {
+      font-size: 48px;
+      line-height: 52px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin-top: 84px;
+      width: 650px;
+      margin-left: 64px;
+
+      span {
+        color: #2D7D3A;
+      }
+    }
+
+    &-subtitle {
+      margin-left: 64px;
+      margin-top: 22px;
+      width: 590px;
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #6B6B6B;
+    }
+    &-button {
+      padding: 13px 0;
+      margin-left: 64px;
+      margin-top: 30px;
+      width: 308px;
+    }
+  }
+
+  &__purchase {
+    margin-top: 100px;
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    &-subtitle {
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      margin-top: 10px;
+      color: #3B4046;
+      padding-bottom: 7px;
+    }
+
+    &-items {
+      margin-top: 40px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-right: 0.8px solid #E8E3DE;
+
+      &:nth-child(1) {
+        padding: 0 38px 14px 0;
+      }
+
+      &:nth-child(2) {
+        padding: 0 38px;
+      }
+
+      &:nth-child(3) {
+        padding: 0 0 0 38px;
+        border-right: 0.8px solid transparent;
+      }
+
+      &-left {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        p {
+          font-size: 64px;
+          line-height: 64px;
+          font-family: $font-manrope-700;
+          font-weight: 700;
+          color: #2D7D3A;
+        }
+
+        span {
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #1A1A1A;
+
+
+        }
+      }
+    }
+  }
+
+  &__profitable {
+    margin-top: 100px;
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    &-items {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 108px;
+    }
+
+    &-item {
+      padding: 42px 0;
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 26px;
+
+      &-svg {
+        height: 92px;
+        width: 112px;
+        max-height: 92px;
+        max-width: 112px;
+        min-height: 92px;
+        min-width: 112px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #EBF5ED;
+        border-radius: 18px;
+      }
+
+      &-text {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+
+        p {
+          font-size: 20px;
+          line-height: 24px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #1A1A1A;
+        }
+
+        span {
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #3B4046;
+        }
+      }
+    }
+  }
+
+  &__how {
+    margin-top: 100px;
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    &-items {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 78px;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: row;
+      gap: 18px;
+
+      &:nth-child(1) {
+        .loyalty-program__how-item-text span {
+          width: 96%;
+        }
+      }
+
+      &-count {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 20px;
+        line-height: 24px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #2D7D3A;
+      }
+
+      &-text {
+        margin-top: 3px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+
+        p {
+          font-size: 20px;
+          line-height: 24px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #1A1A1A;
+        }
+
+        span {
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #3B4046;
+        }
+      }
+    }
+  }
+
+  &__all-bonus {
+    margin-top: 100px;
+
+    padding: 40px 70px 0 48px;
+    border-radius: 18px;
+    background: linear-gradient(to left, #F0EDE7, #F5F0EE);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      width: 546px;
+    }
+
+    &-right {
+      margin-top: 8px;
+    }
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    &-subtitle {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #6B6B6B;
+    }
+
+    &-link {
+      padding: 13px 0;
+      width: 308px;
+      margin-top: 26px;
+    }
+  }
+
+  &__questions {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+
+      &-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 4px;
+        border-bottom: 0.8px solid #EDEDED;
+        border-top: 0.8px solid #EDEDED;
+        p {
+          font-size: 16px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #1A1A1A;
+        }
+      }
+
+      &-body {
+        height: 0;
+        overflow: hidden;
+
+        p {
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #3B4046;
+          padding: 0 14px 12px;
+        }
+      }
+    }
+  }
+}

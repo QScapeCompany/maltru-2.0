@@ -1,14 +1,35 @@
 <section class="warehouse-addresses def-section">
   <div class="warehouse-addresses__container max-width__container">
     <div class="warehouse-addresses__header">
+      <div class="custom-select select-model">
+        <p class="warehouse-addresses__header-info">
+          Город или регион
+        </p>
+        <div class="select-header js-selects">
+          <div class="select-header-title">
+            <span class="selected-value">Все города</span>
+          </div>
 
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6L8 10L12 6" stroke="#1A1A1A" stroke-width="1.33333"/>
+          </svg>
+        </div>
+
+        <div class="select-options js-options">
+          <div class="option" data-value="all">Все города</div>
+        </div>
+        <select name="modifications" id="modification" class="hidden-select">
+          <option value="all">Все города</option>
+        </select>
+      </div>
+
+      <div class="warehouse-addresses__found">
+        <p>Найдено:</p> <span>0</span>
+      </div>
     </div>
 
     <div class="warehouse-addresses__content">
       <div class="warehouse-addresses__items">
-        <div class="warehouse-addresses__item">
-
-        </div>
       </div>
 
       <div class="warehouse-addresses__map">

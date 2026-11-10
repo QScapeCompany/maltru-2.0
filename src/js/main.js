@@ -87,11 +87,15 @@ import { tabsPayment } from "../modules/payment/payment-tabs.js";
 import { deliveryAccordion } from "../modules/delivery/delivery-accordion.js";
 import { initWarehouseAddresses } from "../modules/warehouse-addresses/warehouse-addresses.js";
 import { loyaltyProgramAccordion } from "../modules/loyalty-program/loyalty-program-accordion.js";
+import { faqAccordion } from "../modules/faq/faq-accordion.js";
+import { faqTab } from "../modules/faq/faq-tab.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
   const isPaymentPage = document.body.classList.contains("payment__body");
+  const isFAQPage = document.body.classList.contains("faq__body");
+  const isAboutACompanyPage = document.body.classList.contains("about-a-company__body");
   const isLoyaltyProgramPage = document.body.classList.contains("loyalty-program__body");
   const isDeliveryPage = document.body.classList.contains("delivery__body");
   const isWarehouseAddressesPage = document.body.classList.contains(
@@ -753,5 +757,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isLoyaltyProgramPage) {
     loyaltyProgramAccordion();
+  }
+
+  if (isFAQPage) {
+    faqAccordion();
+    const tabPayment = faqTab();
+    tabPayment.init();
+  }
+
+  if (isAboutACompanyPage) {
+    mainWhatNeed();
   }
 });

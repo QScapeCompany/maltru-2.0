@@ -590,6 +590,185 @@ form {
   }
 }
 
+.bitrix-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 940px;
+  max-width: 940px;
+
+  h1 {
+    font-size: 48px;
+    line-height: 50px;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  h2 {
+    font-size: 36px;
+    line-height: 40px;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  h3 {
+    font-size: 22px;
+    line-height: 26px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #1A1A1A;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+  }
+
+  a {
+    font-family: $font-inter-600;
+    color: #438639;
+    fill-size: 16px;
+    line-height: 18px;
+
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &:hover {
+      color: #75B86B;
+    }
+
+    &:active {
+      color: #19562B;
+    }
+  }
+
+  img {
+    border-radius: 14px;
+  }
+
+  span {
+    font-size: 14px;
+    line-height: 16px;
+    color: #98ACBF;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-left:20px;
+    li {
+      list-style-type: disc;
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      color: #3B4046;
+      align-items: baseline;
+
+      &::marker {
+        color: #3B4046;
+      }
+    }
+  }
+
+  ol {
+    counter-reset: main-item;
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    li {
+      counter-increment: main-item;
+      display: flex;
+      flex-direction: column;
+      margin-left: 0;
+      gap: 5px;
+
+      > span {
+        font-family: $font-manrope-400;
+        font-size: 14px;
+        line-height: 130%;
+        color: #626C77;
+        margin-left: 28px;
+        position: relative;
+
+        &::before {
+          content: counter(main-item) ".";
+          color: #91844F;
+          font-family: $font-manrope-400;
+          font-size: 14px;
+          margin-right: 10px;
+          position: absolute;
+          left: -28px; // Отступ для цифры
+          top: 0;
+        }
+      }
+
+      ol {
+        counter-reset: sub-item; // Счетчик для подпунктов
+        list-style: none;
+        padding-left: 35px;
+        margin-top: 20px;
+        margin-left: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        li {
+          counter-increment: sub-item;
+          position: relative;
+
+          &::before {
+            content: counter(main-item) "." counter(sub-item) ".";
+            color: #91844F;
+            font-family: $font-manrope-400;
+            font-size: 14px;
+            margin-right: 16px;
+            position: absolute;
+            left: -35px; // Отступ для цифры подпункта
+            top: 0;
+          }
+
+          p {
+            display: inline;
+            font-family: $font-manrope-400;
+            font-size: 14px;
+            line-height: 130%;
+          }
+
+          a {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  .content-bitrix__p-border-left{
+    border-left: 4px solid $color-accent;
+    padding-left: 12px;
+    display: flex;
+    align-items: center;
+    min-height: 160px;
+  }
+
+  blockquote{
+    font-family: $font-manrope-400;
+    color: #626C77;
+    font-size: 14px;
+    line-height: 130%;
+  }
+}
+
 .error-input-block {
   border: 0.8px solid #CA3232 !important;
 }

@@ -54,6 +54,17 @@
 
 @use "../modules/about-a-company/about-a-company.scss";
 
+@use "../modules/brands/brands.scss";
+
+@use "../modules/documents/documents.scss";
+
+@use "../modules/news/news.scss";
+@use "../modules/news-detail/news-detail.scss";
+
+@use "../modules/not-found/not-found.scss";
+
+@use "../modules/after-the-subscription/after-the-subscription.scss";
+
 @use "../modules/modal-self-pickup/modal-self-pickup.scss";
 @use "../modules/modal-choose-pvz/modal-choose-pvz.scss";
 @use "../modules/modal-add-recipient/modal-add-recipient.scss";

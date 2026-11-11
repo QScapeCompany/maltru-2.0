@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Главная страница" />
+
+  <title>Новости</title>
+
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body class="news__body">
+@@include("../../modules/header/header.html")
+@@include("../../modules/header-nav/header-nav.html")
+@@include("../../modules/nav/nav.html")
+
+<main class="main">
+  <div class="section__container gap-def">
+    <div class="section__def-header def-section">
+      <div class="section__def-header__container max-width__container">
+        <div class="section__def-header-nav">
+          <a href="#" class="section__def-header-link">
+            Главная
+          </a>
+          <p>
+            /
+          </p>
+          <p class="section__def-header-link-active">
+            Новости
+          </p>
+        </div>
+
+        <h1 class="title-def">
+          Новости
+        </h1>
+      </div>
+    </div>
+    @@include("../../modules/news/news.html")
+
+  </div>
+</main>
+@@include("../../modules/subscribe-newsletter/subscribe-newsletter.html")
+@@include("../../modules/footer/footer.html")
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.documents {
+  margin-top: -100px;
+  padding-bottom: 100px;
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+
+    &-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    &-show-more {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 21px;
+      font-family: $font-manrope-500;
+      font-weight: 500;
+      color: #2D7D3A;
+      margin-top: 12px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-direction: column;
+    row-gap: 40px;
+    column-gap: 20px;
+    overflow: hidden;
+  }
+
+  &__item {
+    border-radius: 10px;
+    border: 0.89px solid #F3F4F6;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    &-left {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 37px;
+      width: 100%;
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      width: 370px;
+      max-width: 370px;
+
+      &-characters-size {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+
+        p {
+          font-size: 14px;
+          line-height: 18px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #3B4046;
+        }
+      }
+    }
+
+    &-name {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+    }
+
+    &-right {
+      a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #438639;
+
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: $color-accent;
+        }
+      }
+    }
+  }
+}

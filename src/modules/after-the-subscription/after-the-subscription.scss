@@ -1,0 +1,13 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.after-the-subscription {
+  &__body {
+    header,
+    .header-nav,
+    .nav,
+    footer {
+      display: none;
+    }
+  }
+
+}

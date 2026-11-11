@@ -89,12 +89,16 @@ import { initWarehouseAddresses } from "../modules/warehouse-addresses/warehouse
 import { loyaltyProgramAccordion } from "../modules/loyalty-program/loyalty-program-accordion.js";
 import { faqAccordion } from "../modules/faq/faq-accordion.js";
 import { faqTab } from "../modules/faq/faq-tab.js";
+import { swiperCompanyPartners } from "../modules/about-a-company/swiper-company-partners.js";
+import { initDocumentsAccordion } from "../modules/documents/documents-accordion.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
   const isPaymentPage = document.body.classList.contains("payment__body");
   const isFAQPage = document.body.classList.contains("faq__body");
+  const isNewsPage = document.body.classList.contains("news__body");
+  const isDocumentsPage = document.body.classList.contains("documents__body");
   const isAboutACompanyPage = document.body.classList.contains("about-a-company__body");
   const isLoyaltyProgramPage = document.body.classList.contains("loyalty-program__body");
   const isDeliveryPage = document.body.classList.contains("delivery__body");
@@ -767,5 +771,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isAboutACompanyPage) {
     mainWhatNeed();
+    swiperCompanyPartners();
+  }
+
+  if (isDocumentsPage) {
+    document
+      .querySelectorAll(".documents__block")
+      .forEach(initDocumentsAccordion);
+  }
+
+  if (isNewsPage) {
+    catalogSelect();
   }
 });

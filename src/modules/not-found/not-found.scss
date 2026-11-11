@@ -1,0 +1,48 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.not-found {
+  padding-bottom: 53px;
+  margin-top: -77px;
+
+    &__container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 38px;
+    }
+
+  &__left {
+    width: 643px;
+  }
+
+  &__title {
+    margin-top: 24px;
+    font-size: 36px;
+    line-height: 40px;
+    font-family: $font-manrope-700;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+
+  &__subtitle {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #1A1A1A;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+    margin-top: 64px;
+
+    a {
+      width: 100%;
+      padding: 13px;
+    }
+  }
+}

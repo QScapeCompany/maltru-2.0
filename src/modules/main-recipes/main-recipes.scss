@@ -92,6 +92,10 @@
     display: flex;
     flex-direction: row;
   }
+
+  &__new {
+    overflow: hidden;
+  }
 }
 
 .main-recipes__tab-active {

@@ -9,6 +9,14 @@
   padding: 20px 0;
   position: relative;
 
+  &-school-brewer {
+    box-shadow: none !important;
+    padding: 21px 0;
+    .nav__container {
+      gap: 80px;
+    }
+  }
+
   &-fon-bc {
     &::before {
       content: "";

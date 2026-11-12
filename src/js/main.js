@@ -91,16 +91,30 @@ import { faqAccordion } from "../modules/faq/faq-accordion.js";
 import { faqTab } from "../modules/faq/faq-tab.js";
 import { swiperCompanyPartners } from "../modules/about-a-company/swiper-company-partners.js";
 import { initDocumentsAccordion } from "../modules/documents/documents-accordion.js";
+import { modalNegativeReactionOpen } from "../modules/modal-negative-reaction/modal-negative-reaction-open.js";
+import { modalPositiveReactionOpen } from "../modules/modal-positive-reaction/modal-positive-reaction-open.js";
+import { swiperSchoolBrewerDetails } from "../modules/school-brewer-main/swiper-school-brewer-details.js";
+import { swiperSchoolBrewerNews } from "../modules/school-brewer-main/swiper-school-brewer-news.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
   const isBasketPage = document.body.classList.contains("basket__body");
   const isPaymentPage = document.body.classList.contains("payment__body");
   const isFAQPage = document.body.classList.contains("faq__body");
+  const isSchoolBrewerMainPage = document.body.classList.contains(
+    "school-brewer-main__body",
+  );
   const isNewsPage = document.body.classList.contains("news__body");
+  const isAfterTheSubscriptionPage = document.body.classList.contains(
+    "after-the-subscription__body",
+  );
   const isDocumentsPage = document.body.classList.contains("documents__body");
-  const isAboutACompanyPage = document.body.classList.contains("about-a-company__body");
-  const isLoyaltyProgramPage = document.body.classList.contains("loyalty-program__body");
+  const isAboutACompanyPage = document.body.classList.contains(
+    "about-a-company__body",
+  );
+  const isLoyaltyProgramPage = document.body.classList.contains(
+    "loyalty-program__body",
+  );
   const isDeliveryPage = document.body.classList.contains("delivery__body");
   const isWarehouseAddressesPage = document.body.classList.contains(
     "warehouse-addresses__body",
@@ -782,5 +796,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isNewsPage) {
     catalogSelect();
+  }
+
+  if (isAfterTheSubscriptionPage) {
+    modalNegativeReactionOpen();
+    modalPositiveReactionOpen();
+  }
+
+  if (isSchoolBrewerMainPage) {
+    swiperMainRecipesAll();
+    swiperSchoolBrewerDetails();
+    swiperSchoolBrewerNews();
   }
 });

@@ -2,7 +2,7 @@
 
 .recipes-card {
   border: 1px solid rgba(203, 203, 203, 1);
-  border-radius: 8px;
+  border-radius: 16px;
   overflow: hidden;
   width: 320px;
 
@@ -123,6 +123,7 @@
 
   &__title {
     font-size: 20px;
+    min-height: 72px;
     line-height: 24px;
     font-family: $font-manrope-600;
     font-weight: 600;

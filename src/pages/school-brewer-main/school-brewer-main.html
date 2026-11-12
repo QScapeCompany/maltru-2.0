@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Главная страница" />
+
+  <title>Школа пивовара</title>
+
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body class="school-brewer-main__body">
+@@include("../../modules/header/header.html")
+@@include("../../modules/header-nav/header-nav.html")
+@@include("../../modules/nav/nav-school-brewer.html")
+
+<main class="main">
+  <div class="section__container gap-def">
+    <div class="section__def-header def-section">
+      <div class="section__def-header__container max-width__container">
+        <div class="section__def-header-nav">
+          <a href="#" class="section__def-header-link">
+            Главная
+          </a>
+          <p>
+            /
+          </p>
+          <p class="section__def-header-link-active">
+            Школа пивовара
+          </p>
+        </div>
+
+        <h1 class="title-def">
+          Школа пивовара
+        </h1>
+        <p class="section__def-header-nav-subtitle">
+          Разбираемся в ингредиентах, оборудовании, делимся секретами и приобщаем к культуре пивоварения
+        </p>
+
+        <button class="school-brewer-main__open-search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#9D9D9D"/>
+            <path d="M20.9984 21L16.6484 16.65" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#9D9D9D"/>
+          </svg>
+
+          Поиск по школе пивовара
+        </button>
+      </div>
+    </div>
+    @@include("../../modules/school-brewer-main/school-brewer-main.html")
+
+  </div>
+</main>
+@@include("../../modules/more-knowledge-video/more-knowledge-video.html")
+@@include("../../modules/footer/footer.html")
+
+<script src="../js/main.js"></script>
+</body>
+</html>

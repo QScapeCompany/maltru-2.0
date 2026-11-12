@@ -1,0 +1,481 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.school-brewer-main {
+  margin-top: -84px;
+  padding-bottom: 100px;
+
+  &__body {
+    .section__def-header__container {
+      position: relative;
+    }
+
+    .section__def-header-nav-subtitle {
+      width: 650px;
+    }
+  }
+
+  &__open-search {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 696px;
+    border: 1px solid #CBCBCB;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    height: max-content;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+
+    font-size: 16pz;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #9C9A9B;
+    margin-top: 44px;
+    cursor: pointer;
+  }
+
+  &__one {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+
+    &-left {
+      width: 100%;
+      background-color: #F2EDEA;
+      border-radius: 24px;
+      overflow: hidden;
+
+      a {
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+      }
+    }
+
+    &-text {
+      padding: 36px 0 36px 36px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      gap: 8px;
+    }
+
+    &-title {
+      font-size: 34px;
+      line-height: 40.8px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+    }
+
+    &-subtitle {
+      font-size: 17px;
+      line-height: 23.8px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #191919;
+    }
+
+    &-right {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      &-item {
+        height: 250px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 24px;
+
+        &:nth-child(1) {
+          background: linear-gradient(to left, #F1F3ED, #F2EDE9);
+        }
+
+        &:nth-child(2) {
+          background: #EFF3E2;
+        }
+
+        &:nth-child(3) {
+          background: #EFF3E2;
+        }
+
+        &:nth-child(4) {
+          background: linear-gradient(to left, #F1ECE8, #F7F4F1);
+        }
+      }
+
+      &-text {
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      &-title {
+        font-size: 26px;
+        line-height: 31.2px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #202020;
+        width: 90%;
+      }
+
+      &-subtitle {
+        font-size: 14px;
+        line-height: 19.6px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #555555;
+      }
+    }
+  }
+
+  &__theory {
+    display: flex;
+    flex-direction: row;
+    margin-top: 184px;
+    gap: 0;
+
+    &-left {
+      width: 96%;
+      padding-left: 64px;
+      padding-top: 33.6px;
+    }
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #191919;
+    }
+
+    &-subtitle {
+      font-size: 16px;
+      line-height: 20px;
+      width: 475px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+      margin-top: 30.4px;
+    }
+
+    a {
+      margin-top: 146px;
+      padding: 13px;
+      width: 475px;
+    }
+
+    &-right {
+      width: 100%;
+    }
+  }
+
+  &__learning {
+    margin-top: 176px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    &-header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      p {
+        font-size: 36px;
+        line-height: 46px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #202020;
+      }
+
+      span {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #3B4046;
+        width: 556.61px;
+      }
+    }
+
+    &-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+
+      img {
+        height: 345px;
+        width: auto;
+        border-radius: 24px;
+      }
+
+      &-name {
+        font-size: 22px;
+        line-height: 26.4px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #202020;
+        margin-top: 20px;
+      }
+
+      &-profession {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #202020;
+        margin-top: 12px;
+      }
+
+      &-desc {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #6F716D;
+        margin-top: 16px;
+      }
+    }
+  }
+
+  &__what-cook {
+    margin-top: 164px;
+    display: flex;
+    flex-direction: column;
+    gap: 49px;
+    position: relative;
+
+    .main-component__swiper-nav {
+      left: -27px;
+    }
+
+    &-header {
+      display: flex;
+      flex-direction: row;
+      align-items: end;
+      gap: 8px;
+      justify-content: space-between;
+
+      &-title {
+        font-size: 36px;
+        line-height: 40px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #191919;
+        margin-bottom: 12px;
+      }
+
+      a {
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #438639;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-direction: row;
+      }
+    }
+  }
+
+  &__new {
+    overflow: hidden;
+
+    .main-recipes__items {
+      display: flex;
+      flex-direction: row;
+      width: max-content;
+    }
+
+    &-block {
+      gap: 49px;
+      margin-top: 145px;
+    }
+  }
+
+  &__new-item {
+    flex-shrink: 0;
+    width: 320px;
+  }
+
+  &__details {
+    margin-top: 144px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    position: relative;
+
+
+    .main-component__swiper-nav {
+      left: -27px;
+    }
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #191919;
+    }
+
+    &-header {
+      display: flex;
+      flex-direction: row;
+      align-items: end;
+      gap: 8px;
+      justify-content: space-between;
+
+      a {
+        font-size: 16px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        gap: 8px;
+        color: #438639;
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        margin-bottom: 2px;
+      }
+    }
+
+    &-swiper {
+      overflow: hidden;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: row;
+      width: max-content;
+    }
+
+    &-item {
+      width: 460px;
+      &-technology {
+        padding: 19px 0 5px;
+        font-size: 13px;
+        line-height: 15.6px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #3F8543;
+      }
+      &-title {
+        margin-top: 16px;
+        font-size: 24px;
+        line-height: 26px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #191919;
+      }
+      &-subtitle {
+        margin-top: 16px;
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #1A1A1A;
+      }
+      &-date {
+        margin-top: 16px;
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #9C9A9B;
+      }
+    }
+  }
+
+  &__useful {
+    margin-top: 163px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    &-header {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+
+      p {
+        font-size: 36px;
+        line-height: 40px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #202020;
+      }
+
+      span {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #6F716D;
+        width: 555px;
+      }
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    &-item {
+      width: 100%;
+      border-radius: 22px;
+      padding: 38px;
+
+      &-title {
+        font-size: 28px;
+        line-height: 33.6px;
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        color: #202020;
+      }
+
+      &-subtitle {
+        margin-top: 22.8px;
+        font-size: 17px;
+        line-height: 25.5px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color:#4E5D51;
+      }
+
+      a {
+        margin-top: 57.5px;
+        width: 300px;
+        padding: 13px 0;
+      }
+
+      &:nth-child(1) {
+        background-color: #EFF3E2;
+      }
+
+      &:nth-child(2) {
+        border: 1px solid #E5DDD5;
+        background-color: #F4F0EC;
+
+        .school-brewer-main__useful-item-subtitle {
+          color: #655E57;
+        }
+      }
+    }
+  }
+}

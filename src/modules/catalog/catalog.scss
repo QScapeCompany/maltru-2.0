@@ -7,7 +7,11 @@
     }
 
     .catalog {
-      margin-top: -78px;
+      margin-top: -80px;
+    }
+
+    .section__def-header-nav-subtitle {
+      margin-top: 4px;
     }
   }
   &-filters__title {
@@ -88,7 +92,7 @@
   &__container-body {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 35px;
   }
 
   &__content {

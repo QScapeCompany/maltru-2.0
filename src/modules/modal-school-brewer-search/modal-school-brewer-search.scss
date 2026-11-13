@@ -1,0 +1,255 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-school-brewer-search {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  align-items: flex-start;
+
+  &__container {
+    width: 100vw;
+    background-color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__content {
+    display: flex;
+    max-height: 590px;
+    padding: 28px 0 32px;
+    flex-direction: column;
+    height: max-content;    
+
+    &::-webkit-scrollbar-thumb {
+      background: #CBCBCB;
+      border-radius: 30px;
+      width: 8px;
+    }
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+
+    p {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+    }
+  }
+
+  &__close {
+    border: 0.8px solid #E8E3DE;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    padding: 8px 14px;
+    gap: 6px;
+    cursor: pointer;
+
+    font-size: 14px;
+    line-height: 18ox;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #6B6B6B;
+    transition: all 0.3s ease;
+
+    svg path {
+      transition: all 0.3s ease;
+    }
+
+    &:hover {
+      color: #1A1A1A;
+
+      svg path {
+        stroke: #1A1A1A;
+      }
+    }
+  }
+
+  .header-nav__search-open {
+    border: none;
+    margin-top: 20px;
+    width: 100%;
+    padding: 0;
+
+    label {
+      width: 100%;
+    }
+
+    p {
+      padding: 10px 0 2px;
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #9A9A9A;
+    }
+  }
+
+  .header-nav__search__form-input {
+    border: 0.8px solid #E8E3DE;
+    background-color: #FBFAF8;
+    border-radius: 12px;
+    width: 100%;
+    padding: 18px 16px;
+
+    input {
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+
+      &::placeholder {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: rgba(26, 26, 26, 0.5);
+      }
+    }
+  }
+
+  &__links {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  &__link {
+    padding: 6.75px 16px;
+    border-radius: 20px;
+    border: 0.8px solid #E8E3DE;
+
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #1A1A1A;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      border: 0.8px solid #1A1A1A;
+    }
+  }
+
+  &__found-items {
+    display: flex;
+    flex-direction: column;
+    margin-top: 28px;
+  }
+
+  &__found-item {
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+
+    &-svg {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      max-width: 44px;
+      max-height: 44px;
+      border-radius: 10px;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        font-family: $font-manrope-600;
+        font-weight: 600;
+        color: #1A1A1A;
+      }
+
+      span {
+        font-size: 12px;
+        line-height: 16px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #6B6B6B;
+      }
+    }
+  }
+
+  &__found-all {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+    padding: 10px 0;
+
+    font-size: 16px;
+    line-height: 18px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #438639;
+    transition: all 0.3s ease;
+
+    svg path {
+      transition: all 0.3s ease;
+    }
+
+    &:hover {
+      color: $color-accent;
+
+      svg path {
+        stroke: $color-accent;
+      }
+    }
+  }
+
+  &__not-found {
+    display: flex;
+    flex-direction: column;
+    margin-top: 56px;
+    gap: 6px;
+    padding-bottom: 40px;
+
+    p {
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A1A;
+    }
+
+    span {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #6B6B6B;
+    }
+  }
+}

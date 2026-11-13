@@ -95,6 +95,8 @@ import { modalNegativeReactionOpen } from "../modules/modal-negative-reaction/mo
 import { modalPositiveReactionOpen } from "../modules/modal-positive-reaction/modal-positive-reaction-open.js";
 import { swiperSchoolBrewerDetails } from "../modules/school-brewer-main/swiper-school-brewer-details.js";
 import { swiperSchoolBrewerNews } from "../modules/school-brewer-main/swiper-school-brewer-news.js";
+import { modalSchoolBrewerSearch } from "../modules/modal-school-brewer-search/modal-school-brewer-search.js";
+import { openModalShare } from "../modules/test-function/open-share-modal.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -103,6 +105,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const isFAQPage = document.body.classList.contains("faq__body");
   const isSchoolBrewerMainPage = document.body.classList.contains(
     "school-brewer-main__body",
+  );
+  const isSchoolBrewerRecipesPage = document.body.classList.contains(
+    "school-brewer-recipes__body",
+  );
+  const isSchoolBrewerRecipesDetailsPage = document.body.classList.contains(
+    "school-brewer-recipes-details__body",
+  );
+  const isSchoolBrewerSearchPage = document.body.classList.contains(
+    "school-brewer-search__body",
   );
   const isNewsPage = document.body.classList.contains("news__body");
   const isAfterTheSubscriptionPage = document.body.classList.contains(
@@ -807,5 +818,21 @@ document.addEventListener("DOMContentLoaded", function () {
     swiperMainRecipesAll();
     swiperSchoolBrewerDetails();
     swiperSchoolBrewerNews();
+    modalSchoolBrewerSearch();
+  }
+
+  if (isSchoolBrewerSearchPage) {
+    modalSchoolBrewerSearch();
+  }
+
+  if (isSchoolBrewerRecipesPage) {
+    updateRange();
+    circleSwap();
+    filtersAccordion();
+    modalSchoolBrewerSearch();
+  }
+
+  if (isSchoolBrewerRecipesDetailsPage) {
+    openModalShare();
   }
 });

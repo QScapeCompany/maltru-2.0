@@ -1,0 +1,235 @@
+<section class="school-brewer-recipes def-section">
+  <div class="school-brewer-recipes__container max-width__container">
+    <div class="school-brewer-recipes__links">
+      <a href="#" class="school-brewer-recipes__link-active">
+        Все
+      </a>
+      <a href="#" class="school-brewer-recipes__link">
+        Пиво
+      </a>
+      <a href="#" class="school-brewer-recipes__link">
+        Дистилляты
+      </a>
+      <a href="#" class="school-brewer-recipes__link">
+        Другое
+      </a>
+    </div>
+
+    <div class="school-brewer-recipes__content">
+      <form class="modal-filters__container">
+        <div class="catalog-filters__title">
+          <p>
+            Фильтры
+          </p>
+
+          <button>
+            Сбросить всё
+          </button>
+        </div>
+        <div class="modal-filters__items">
+          <div class="school-brewer-recipes__content__filters-item">
+            <div class="modifications-options modal-filters__item-modifications-options">
+              <label class="modification-option">
+                <input type="checkbox" name="modification" value="all" checked>
+                <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                Новинки
+              </label>
+
+              <label class="modification-option">
+                <input type="checkbox" name="modification" value="single-wall">
+                <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                Рекомендуем
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-filters__item">
+            <div class="modal-filters__item-header modal-filters__item-header-default">
+              <p>Сложность рецепта</p>
+
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+              </svg>
+            </div>
+
+            <div class="modifications-options modal-filters__item-modifications-options">
+              <label class="modification-option">
+                <input type="checkbox" name="modification" value="all" checked>
+                <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                Легкий
+              </label>
+
+              <label class="modification-option">
+                <input type="checkbox" name="modification" value="single-wall">
+                <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                Средний
+              </label>
+
+              <label class="modification-option">
+                <input type="checkbox" name="modification" value="single-wall">
+                <span class="modification-checkbox">
+                            <span class="consultation__decor">
+                                <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon">
+                            </span>
+                        </span>
+                Сложный
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-filters__item">
+            <div class="modal-filters__item-header">
+              <p>Крепость (ABV), %</p>
+
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6L8 10L12 6" stroke="#9D9D9D" stroke-width="1.33333"/>
+              </svg>
+            </div>
+
+            <div class="modifications-options modal-filters__item-modifications-options modal-filters__item-price-container">
+              <div class="modal-filters__item-price">
+                <div class="modal-filters__item-price-start">
+                  <div class="header__search__form-input">
+                    <input type="text" class="power-input-min" inputmode="numeric">
+                  </div>
+                </div>
+
+                <div class="modal-filters__item-price-end">
+                  <div class="header__search__form-input">
+                    <input  type="text" class="power-input-max" placeholder="100">
+                  </div>
+                </div>
+              </div>
+
+              <div class="catalog-main__power">
+                <div class="range" style="--value-1: 0; --value-2: 20000;">
+                  <div class="track"></div>
+                  <div class="progress"></div>
+                  <div class="thumbs">
+                    <input
+                      class="range-input"
+                      id="tailmetr1"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="0"
+                      step="1"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-orientation="horizontal"
+                      list="tickmarks"
+                    >
+                    <output
+                      class="range-output"
+                      id="output"
+                      for="tailmetr1"
+                      style="--value: var(--value-1);"
+                    >
+                      20
+                    </output>
+                    <input
+                      class="range-input"
+                      id="tailmetr2"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="20000"
+                      step="1"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-orientation="horizontal"
+                      list="tickmarks"
+                    >
+                    <output
+                      class="range-output"
+                      id="output"
+                      for="tailmetr2"
+                      style="--value: var(--value-2);"
+                    >
+                      40
+                    </output>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!--DONE-->
+        </div>
+      </form>
+
+      <div class="school-brewer-recipes__content-right">
+        <p class="school-brewer-recipes__content-right-count">
+          18 рецептов
+        </p>
+
+        <div class="school-brewer-recipes__content-right-items">
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+          <div class="school-brewer-recipes__content-right-item">
+            @@include('../recipes-card/recipes-card.html')
+          </div>
+        </div>
+
+        <div class="news__content-page__links">
+          <a href="#" class="news__content-page__link-prev-disabled">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 12L6 8L10 4" stroke-width="1.33333" stroke="#9A9A9A"/>
+            </svg>
+          </a>
+
+          <div class="news__content-page__links-block">
+            <a href="#" class="news__content-page__links-active">
+              1
+            </a>
+            <a href="#">
+              2
+            </a>
+          </div>
+
+          <a href="#" class="news__content-page__link-next">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 12L10 8L6 4" stroke-width="1.33333" stroke="#1A1A1A"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

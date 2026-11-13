@@ -1,0 +1,22 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.school-brewer-search {
+  padding-bottom: 100px;
+  margin-top: -60px;
+
+  &__body {
+    .section__def-header__container {
+      position: relative;
+    }
+  }
+
+  &-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  .recipes-card {
+    width: 340px;
+  }
+}

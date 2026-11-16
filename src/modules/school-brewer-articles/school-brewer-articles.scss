@@ -1,0 +1,205 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.school-brewer-articles {
+  margin-top: -42px;
+  padding-bottom: 122px;
+
+  &__body {
+    .section__def-header__container {
+      position: relative;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  &__link {
+    border: 1px solid #CBCBCB;
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #44444E;
+    border-radius: 60px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #579A4D;
+      color: #FFFFFF;
+      border: 1px solid transparent;
+    }
+  }
+
+  &__link-active {
+    border: 1px solid transparent;
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    background-color: #579A4D;
+    font-weight: 400;
+    color: #FFFFFF;
+    border-radius: 60px;
+  }
+
+  &__content__filters-item {
+    .modification-option .consultation__decor {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+    }
+
+    .modification-option input:checked ~ .modification-checkbox .check-icon {
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+  }
+
+  .modal-filters__container {
+    margin-top: 0;
+    gap: 31px;
+  }
+
+  .modal-filters__items {
+    gap: 20px;
+  }
+
+  .modal-filters__item .modifications-options {
+    gap: 15px;
+  }
+
+  .modal-filters__item-price .header__search__form-input {
+    padding: 5px 10px;
+  }
+  .catalog-main__power .range {
+    margin: 12px 0 0;
+  }
+
+  .modal-filters__item-header {
+    border-top: 1px solid #EDEDED;
+  }
+
+  .modification-option input:checked ~ .modification-checkbox .check-icon {
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+
+  .modification-option {
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #1A1A1A;
+    gap: 10px;
+  }
+
+  .modification-checkbox {
+    margin-right: 0;
+  }
+
+  .modal-filters__container {
+    width: 364px;
+    min-width: 364px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    margin-top: 32px;
+
+    &-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      &-header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .select-header {
+        width: 251px;
+        justify-content: space-between;
+      }
+
+      .select-options {
+        width: 251px;
+      }
+
+      &-count {
+        font-size: 16px;
+        line-height: 20px;
+        font-family: $font-manrope-400;
+        font-weight: 400;
+        color: #3B4046;
+      }
+
+      &-items {
+        display: grid;
+        flex-direction: row;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 20px;
+        row-gap: 76px;
+      }
+
+      &-item {
+        &-img{
+          border-radius: 24px;
+          overflow: hidden;
+        }
+
+        &-ingridients {
+          margin-top: 20px;
+          font-size: 13px;
+          line-height: 15.6px;
+          font-family: $font-manrope-700;
+          font-weight: 700;
+          color: #3F8543;
+        }
+
+        &__title {
+          margin-top: 16px;
+          font-size: 28px;
+          line-height: 33.6px;
+          font-family: $font-manrope-700;
+          font-weight: 700;
+          color: #202020;
+        }
+
+        &__subtitle {
+          margin-top: 16px;
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #3B4046;
+        }
+
+        &__date {
+          margin-top: 19px;
+          font-size: 12px;
+          line-height: 16px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #9C9A9B;
+        }
+      }
+    }
+  }
+
+  .news__content-page__links {
+    margin-top: 16px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+}

@@ -16,6 +16,14 @@ h6 {
   padding: 0;
 }
 
+.color-accent-link {
+  color: #4D9043;
+}
+
+.fon-color-ease {
+  background-color: #E5F7E3;
+}
+
 .main__container {
   display: flex;
   flex-direction: column;
@@ -763,9 +771,16 @@ form {
 
   blockquote{
     font-family: $font-manrope-400;
-    color: #626C77;
-    font-size: 14px;
-    line-height: 130%;
+    font-weight: 400;
+    color: #3B4046;
+    font-size: 16px;
+    line-height: 20px;
+    background-color: #E5F7E3;
+    border-left: 2.79px solid #2D6A3F;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
   }
 }
 

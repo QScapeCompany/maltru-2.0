@@ -106,6 +106,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const isSchoolBrewerMainPage = document.body.classList.contains(
     "school-brewer-main__body",
   );
+  const isSchoolBrewerArticlesPage = document.body.classList.contains(
+    "school-brewer-articles__body",
+  );
   const isSchoolBrewerRecipesPage = document.body.classList.contains(
     "school-brewer-recipes__body",
   );
@@ -834,5 +837,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isSchoolBrewerRecipesDetailsPage) {
     openModalShare();
+    swiperMainRecomend();
+    swiperMainRecipesAll();
+  }
+
+  if (isSchoolBrewerArticlesPage) {
+    catalogSelect();
+    filtersAccordion();
   }
 });

@@ -666,6 +666,44 @@ form {
     color: #98ACBF;
   }
 
+
+  table {
+    width: 100%;
+  }
+  thead {
+    background-color: #FBFAF8;
+
+    th {
+      padding: 7.5px 16px;
+      align-items: start;
+      text-align: start;
+
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #6B6B6B;
+    }
+  }
+
+  tbody {
+    tr {
+      border-top: 1px solid #EDEDED;
+    }
+
+    td {
+      padding: 13px 16px;
+      align-items: start;
+      text-align: start;
+
+      font-size: 16px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+    }
+  }
+
   ul {
     display: flex;
     flex-direction: column;

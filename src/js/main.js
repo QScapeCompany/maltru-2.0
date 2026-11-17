@@ -97,6 +97,10 @@ import { swiperSchoolBrewerDetails } from "../modules/school-brewer-main/swiper-
 import { swiperSchoolBrewerNews } from "../modules/school-brewer-main/swiper-school-brewer-news.js";
 import { modalSchoolBrewerSearch } from "../modules/modal-school-brewer-search/modal-school-brewer-search.js";
 import { openModalShare } from "../modules/test-function/open-share-modal.js";
+import {
+  schoolBrewerArticlesCardAccordion
+} from "../modules/school-brewer-articles-card/school-brewer-articles-card-accordion.js";
+import { swiperSchoolBrewerMk } from "../modules/school-brewer-mk/swiper-school-brewer-mk.js";
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -109,11 +113,17 @@ document.addEventListener("DOMContentLoaded", function () {
   const isSchoolBrewerArticlesPage = document.body.classList.contains(
     "school-brewer-articles__body",
   );
+  const isSchoolBrewerArticlesCardPage = document.body.classList.contains(
+    "school-brewer-articles-card__body",
+  );
   const isSchoolBrewerRecipesPage = document.body.classList.contains(
     "school-brewer-recipes__body",
   );
   const isSchoolBrewerRecipesDetailsPage = document.body.classList.contains(
     "school-brewer-recipes-details__body",
+  );
+  const isSchoolBrewerMkPage = document.body.classList.contains(
+    "school-brewer-mk__body",
   );
   const isSchoolBrewerSearchPage = document.body.classList.contains(
     "school-brewer-search__body",
@@ -844,5 +854,15 @@ document.addEventListener("DOMContentLoaded", function () {
   if (isSchoolBrewerArticlesPage) {
     catalogSelect();
     filtersAccordion();
+  }
+
+  if (isSchoolBrewerArticlesCardPage) {
+    schoolBrewerArticlesCardAccordion();
+    swiperSchoolBrewerDetails();
+    swiperMainRecomend();
+  }
+
+  if (isSchoolBrewerMkPage) {
+    swiperSchoolBrewerMk();
   }
 });

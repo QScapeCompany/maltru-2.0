@@ -1,0 +1,350 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-mk {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  overflow: hidden;
+
+  &__container {
+    width: 800px;
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__close {
+    position: absolute;
+    right: 32px;
+    top: 30px;
+    cursor: pointer;
+  }
+
+  &__header {
+    border-bottom: 1px solid #EDEDED;
+    padding: 30px 32px;
+  }
+
+  &__subtitle {
+    color: #9C9A9B;
+    font-size: 12px;
+    line-height: 16px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+  }
+
+  &__title {
+    color: #1A1A18;
+    margin-top: 4px;
+    font-size: 24px;
+    line-height: 26px;
+    font-family: $font-manrope-700;
+    font-weight:700;
+  }
+
+  &__date {
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #3B4046;
+    margin-top: 8px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+  }
+
+  &__form-costs {
+    padding: 0 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    &-block {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+
+      label {
+        position: relative;
+        border-radius: 10px;
+        padding: 17.47px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        border: 1.41px solid #CBCBCB;
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+
+        &:has(input:checked) {
+          border-color: #5E8C22;
+        }
+
+        &:hover {
+          border: 1.41px solid #5E8C22;
+        }
+
+        input {
+          width: 100%;
+          top: 0;
+          left: 0;
+          height: 100%;
+          opacity: 0;
+          position: absolute;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  &__form-cost {
+    cursor: pointer;
+    &-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A18;
+    }
+
+    &-price {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color:#191919;
+    }
+
+    &-subtitle {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+    }
+  }
+
+  &__certificate {
+    padding: 0 32px;
+    margin-top: 40px;
+
+    &-title {
+      font-size: 16px;
+      line-height: 18px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A18;
+    }
+
+    .order-placement__ways {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    &-dop-info {
+      font-size: 14px !important;
+      line-height: 18px !important;
+      font-family: $font-manrope-400 !important;
+      font-weight: 400 !important;
+      color: #3B4046 !important;
+    }
+  }
+
+  .order-placement__way {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .checkbox {
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+
+    .checkbox-circle {
+      top: 20px;
+      right: 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.78px solid #CBCCD0;
+      background-color: transparent;
+      display: flex;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    // Точка внутри кружка
+    .checkbox-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #2D6A3F;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    &.active {
+      .checkbox-dot {
+        opacity: 1;
+      }
+
+      .checkbox-circle {
+        border: 1px solid #2D6A3F;
+      }
+    }
+
+    input:checked ~ .checkbox-circle {
+      .checkbox-dot {
+        opacity: 1;
+      }
+
+      border: 1px solid #2D6A3F;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+
+  .filter-param-label {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .filter-param-text {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    width: 100%;
+    gap: 20px;
+    align-items: center;
+
+    span {
+      font-size: 16px;
+      line-height: 20px;
+      font-weight:400;
+      font-family: $font-manrope-400;
+      color: #1A1A18;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 18px;
+      font-weight: 600;
+      font-family: $font-manrope-600;
+      color: #191919;
+    }
+  }
+
+
+  &__form-footer {
+   padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1.41px solid #EDEDED;
+
+    .modification-checkbox {
+      margin-right: 0;
+    }
+
+    .consultation__decor {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+
+    .modifications-options {
+      padding: 0;
+    }
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+
+    .subscribe-newsletter__modifi {
+      gap: 12px;
+    }
+
+    .subscribe-newsletter__modifi p {
+      a {
+        color: #4D9043;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: $color-accent;
+        }
+      }
+    }
+
+    &-block {
+      display: flex;
+      flex-direction: row;
+      align-items: end;
+      justify-content: space-between;
+
+      &-left {
+        p {
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #8A8A82;
+          span {
+            font-size: 24px;
+            line-height: 26px;
+            font-weight: 700;
+            font-family: $font-manrope-700;
+            color: #1A1A18;
+          }
+        }
+      }
+
+      button {
+        padding: 13px 69px;
+      }
+    }
+  }
+}

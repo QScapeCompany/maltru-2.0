@@ -2,7 +2,7 @@
 
 .school-brewer-articles-card {
   padding-bottom: 100px;
-  margin-top: -70px;
+  margin-top: -36px;
   &__header {
     width: 940px;
     margin: 0 auto;
@@ -92,6 +92,13 @@
     gap: 36px;
 
     &-block {
+
+      h3 {
+        font-family: $font-manrope-700;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 26px;
+      }
       p {
         color: #3B4046;
         margin-top: 16px;
@@ -106,6 +113,7 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
+        padding-bottom: 10px;
       }
 
       &-item {
@@ -133,7 +141,58 @@
         height: 8px;
         background-color: #2D6A3F;
         border-radius: 50%;
-        margin-right: 16px;
+        margin-right: 12px;
+      }
+
+      table {
+        thead tr th {
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #3A3A34;
+          padding: 12.3px 16px;
+
+          &:nth-child(1) {
+            width: 220px;
+          }
+
+          &:nth-child(2) {
+            width:80px;
+          }
+
+          &:nth-child(3) {
+            width: 220px;
+          }
+
+          &:nth-child(4) {
+            width: 420px;
+          }
+        }
+        tbody tr td {
+          color: #3A3A34;
+          padding: 24.5px 16px;
+
+          &:nth-child(1) {
+            color: #1A1A18;
+            font-family: $font-manrope-600;
+            font-weight: 600;
+            width: 220px;
+          }
+
+          &:nth-child(2) {
+            color: #3D6A10;
+            width:80px;
+          }
+
+          &:nth-child(3) {
+            color: #1A1A18;
+            width: 220px;
+          }
+
+          &:nth-child(4) {
+            color: #1A1A18;
+            width: 420px;
+          }
+        }
       }
     }
 
@@ -143,9 +202,199 @@
     }
   }
 
+  &__content-two {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    width: 940px;
+    margin: 0 auto;
+    padding-top: 74px;
+
+    &-text-two {
+      margin-top: 36px !important;
+    }
+
+    &-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      p {
+        color: #3B4046;
+        margin-top: 16px;
+      }
+
+      &-text-one {
+        margin-top: 16px;
+      }
+
+      table {
+        margin-top: 36px;
+        thead tr th {
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #3A3A34;
+          padding: 12.3px 16px;
+
+          &:nth-child(1) {
+            width: 220px;
+          }
+
+          &:nth-child(2) {
+            width:80px;
+          }
+
+          &:nth-child(3) {
+            width: 220px;
+          }
+
+          &:nth-child(4) {
+            width: 420px;
+          }
+        }
+        tbody tr:last-child {
+          border-bottom: 1px solid #EDEDED;
+        }
+        tbody tr td {
+          color: #3A3A34;
+          padding: 0 16px;
+          height: 67px;
+          font-size: 14px;
+          line-height: 18px;
+
+          &:nth-child(1) {
+            color: #1A1A18;
+            font-family: $font-manrope-600;
+            font-weight: 600;
+            width: 220px;
+          }
+
+          &:nth-child(2) {
+            color: #3D6A10;
+            width:80px;
+          }
+
+          &:nth-child(3) {
+            color: #1A1A18;
+            width: 220px;
+          }
+
+          &:nth-child(4) {
+            color: #1A1A18;
+            width: 420px;
+          }
+        }
+      }
+    }
+  }
+
+  &__content-two-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 20.98px;
+    &-header {
+      font-size: 24px;
+      line-height: 26px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-item {
+      &:nth-child(1) {
+        .school-brewer-articles-card__content-two-faq-item-header {
+          border-top: 1.39px solid #EDEDED;
+        }
+      }
+
+      &-header {
+       padding: 20px 0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        p {
+         font-size: 16px;
+          line-height: 18px;
+          font-family: $font-manrope-600;
+          font-weight: 600;
+          color: #1A1A18;
+        }
+      }
+
+      &-show-more {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px;
+        max-width: 28px;
+        max-height: 28px;
+        border-radius: 50%;
+        border: 1.39px solid #EDEDED;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      &-body {
+        height: 0;
+        overflow: hidden;
+        border-top: 1.39px solid #EDEDED;
+
+        p {
+          width: 888px;
+          padding-bottom: 20px;
+          font-size: 16px;
+          line-height: 20px;
+          font-family: $font-manrope-400;
+          font-weight: 400;
+          color: #5A5A54;
+        }
+      }
+    }
+  }
+
+  &__main-recomented {
+    margin-top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    position: relative;
+
+    .main-component__swiper-nav {
+      left: -27px;
+      width: 1481px;
+    }
+
+    &-header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      .btn-green {
+        padding: 13px 35px;
+      }
+    }
+  }
+
+  .school-brewer-main__details {
+    margin-top: 60px;
+  }
+
   &__img {
     margin-top: 40px;
     border-radius: 24px;
     overflow: hidden;
+  }
+
+  .school-brewer-main__details .main-component__swiper-nav {
+    top: 38%;
   }
 }

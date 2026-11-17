@@ -64,6 +64,7 @@
 @use "../modules/not-found/not-found.scss";
 
 @use "../modules/school-brewer-main/school-brewer-main.scss";
+@use "../modules/school-brewer-mk/school-brewer-mk.scss";
 @use "../modules/school-brewer-search/school-brewer-search.scss";
 @use "../modules/school-brewer-recipes/school-brewer-recipes.scss";
 @use "../modules/school-brewer-articles/school-brewer-articles.scss";
@@ -105,6 +106,7 @@
 
 @use "../modules/modal-registration/modal-registration.scss";
 @use "../modules/modal-logout/modal-logout.scss";
+@use "../modules/modal-mk/modal-mk.scss";
 
 @use "../modules/map/map.scss";
 

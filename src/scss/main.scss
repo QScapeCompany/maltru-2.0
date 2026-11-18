@@ -64,7 +64,10 @@
 @use "../modules/not-found/not-found.scss";
 
 @use "../modules/school-brewer-main/school-brewer-main.scss";
+@use "../modules/school-brewer-calculators/school-brewer-calculators.scss";
+@use "../modules/school-brewer-calculator-bitterness/school-brewer-calculator-bitterness.scss";
 @use "../modules/school-brewer-mk/school-brewer-mk.scss";
+@use "../modules/school-brewer-mk-payment/school-brewer-mk-payment.scss";
 @use "../modules/school-brewer-search/school-brewer-search.scss";
 @use "../modules/school-brewer-recipes/school-brewer-recipes.scss";
 @use "../modules/school-brewer-articles/school-brewer-articles.scss";
@@ -103,6 +106,7 @@
 @use "../modules/modal-update-car/modal-update-car.scss";
 @use "../modules/modal-personal-add-car/modal-personal-add-car.scss";
 @use "../modules/modal-personal-add-address/modal-personal-add-address.scss";
+@use "../modules/modal-notification-record-opening/modal-notification-record-opening.scss";
 
 @use "../modules/modal-registration/modal-registration.scss";
 @use "../modules/modal-logout/modal-logout.scss";

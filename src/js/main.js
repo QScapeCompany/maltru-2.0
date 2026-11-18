@@ -93,14 +93,21 @@ import { swiperCompanyPartners } from "../modules/about-a-company/swiper-company
 import { initDocumentsAccordion } from "../modules/documents/documents-accordion.js";
 import { modalNegativeReactionOpen } from "../modules/modal-negative-reaction/modal-negative-reaction-open.js";
 import { modalPositiveReactionOpen } from "../modules/modal-positive-reaction/modal-positive-reaction-open.js";
+
 import { swiperSchoolBrewerDetails } from "../modules/school-brewer-main/swiper-school-brewer-details.js";
 import { swiperSchoolBrewerNews } from "../modules/school-brewer-main/swiper-school-brewer-news.js";
 import { modalSchoolBrewerSearch } from "../modules/modal-school-brewer-search/modal-school-brewer-search.js";
+import { initModalMkCertificate } from "../modules/modal-mk/modal-mk-certificate.js";
+import { initModalMkCost } from "../modules/modal-mk/modal-mk-cost.js";
+import { modalMkSelect } from "../modules/modal-mk/modal-mk-select.js";
 import { openModalShare } from "../modules/test-function/open-share-modal.js";
-import {
-  schoolBrewerArticlesCardAccordion
-} from "../modules/school-brewer-articles-card/school-brewer-articles-card-accordion.js";
+import { schoolBrewerArticlesCardAccordion } from "../modules/school-brewer-articles-card/school-brewer-articles-card-accordion.js";
 import { swiperSchoolBrewerMk } from "../modules/school-brewer-mk/swiper-school-brewer-mk.js";
+import { modalMkOpen } from "../modules/modal-mk/modal-mk-open.js";
+import {
+  modalNotificationRecordOpening
+} from "../modules/modal-notification-record-opening/modal-notification-record-opening.js";
+
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
   const isCatalogPage = document.body.classList.contains("catalog__body");
@@ -864,5 +871,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isSchoolBrewerMkPage) {
     swiperSchoolBrewerMk();
+    modalMkSelect();
+    modalMkOpen();
   }
+
+  initModalMkCertificate();
+  initModalMkCost();
+  modalNotificationRecordOpening();
 });

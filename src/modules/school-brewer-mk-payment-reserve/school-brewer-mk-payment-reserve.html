@@ -1,0 +1,112 @@
+<section class="school-brewer-mk-payment def-section">
+  <div class="school-brewer-mk-payment__container max-width__container">
+    <form action="" class="school-brewer-mk-payment__form">
+      <div class="school-brewer-mk-payment__form-items">
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="recipient-surname">Фамилия</label>
+          <input
+            class="school-brewer-mk-payment-surname"
+            id="school-brewer-mk-payment-surname"
+            placeholder="Введите фамилию"
+            type="text"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="recipient-name">Имя</label>
+          <input
+            class="school-brewer-mk-payment-name"
+            id="school-brewer-mk-payment-name"
+            placeholder="Введите имя"
+            type="text"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="recipient-patronymic">Отчество</label>
+          <input
+            class="school-brewer-mk-payment-patronymic"
+            id="school-brewer-mk-payment-patronymic"
+            placeholder="Введите отчество"
+            type="text"
+          >
+
+          <p class="required-field">Это поле необязательное</p>
+          <p class="error-text"></p>
+        </div>
+      </div>
+
+
+      <div class="school-brewer-mk-payment__form-items">
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="recipient-name">Номер телефона</label>
+          <input
+            class="phone-input"
+            id="school-brewer-mk-payment-phone"
+          >
+          <p class="error-text"></p>
+        </div>
+
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="recipient-name">Электронная почта</label>
+          <input
+            class="school-brewer-mk-payment-email"
+            placeholder="example@mail.ru"
+            type="email"
+            name="name"
+            id="recipient-name"
+          >
+          <p class="error-text"></p>
+        </div>
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="school-brewer-mk-payment-building">Номер заказа</label>
+          <input
+            type="text"
+            id="school-brewer-mk-payment-building"
+            name="orderBuilding"
+            placeholder="Подсказка «Например, 12345» с реальным форматом номера"
+            autocomplete="given-order-building"
+          >
+          <p class="error-text"></p>
+        </div>
+        <div class="school-brewer-mk-payment__form-item">
+          <label for="school-brewer-mk-payment-building">Сумма оплаты</label>
+          <input
+            type="text"
+            pattern="\d*"
+            id="school-brewer-mk-payment-building"
+            name="orderBuilding"
+            placeholder="Введите сумму"
+            autocomplete="given-order-building"
+          >
+          <p class="error-text"></p>
+        </div>
+      </div>
+
+      <div class="subscribe-newsletter__modifi">
+        <div class="modifications-options">
+          <label class="modification-option">
+            <input type="checkbox" name="consent" checked>
+            <span class="modification-checkbox">
+            <span class="consultation__decor">
+              <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon"/>
+            </span>
+          </span>
+          </label>
+        </div>
+
+        <p>
+          Я согласен на <a href="https://santehnika-online.ru/personal-data-processing-consent/">обработку персональных данных</a>
+          и принимаю <a href="https://santehnika-online.ru/politika-konfidencialnosti/">Публичную оферту</a>,
+        </p>
+      </div>
+
+      <!-- ПРИ УСПЕШНОМ ЗАПОЛНЕНИИ ВСЕХ ПОЛЕЙ МЕНЯТЬ КНОПКУ НА btn-green -->
+      <button class="btn-green-disabled school-brewer-mk-payment__form-submit">
+        Перейти к оплате
+      </button>
+    </form>
+  </div>
+</section>

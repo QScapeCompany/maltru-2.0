@@ -1,0 +1,99 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.school-brewer-calculators {
+  margin-top: -100px;
+  padding-bottom: 163.14px;
+  &__body {
+    .section__def-header-nav-subtitle {
+      width: 640px;
+    }
+
+    .section__def-header-nav {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  &__link {
+    display: flex;
+    background-color: #FFFFFF;
+    border: 1px solid #CBCBCB;
+
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    border-radius: 60px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #579A4D;
+      color: #FFFFFF;
+    }
+  }
+
+  &__link-active {
+    background-color: #579A4D;
+    color: #FFFFFF;
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 20px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    border-radius: 60px;
+    transition: all 0.3s ease;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-between;
+    margin-top: 40px;
+  }
+
+  &__item {
+    width: 100%;
+    border: 1.31px solid #CBCBCB;
+    border-radius: 20px;
+    padding: 32px;
+
+    &-svg {
+      background-color: #E5F7E3;
+      border-radius: 14px;
+      padding: 10px;
+      width: max-content;
+    }
+
+    &-title {
+      margin-top: 16px;
+      font-size: 20px;
+      line-height: 24px;
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      color: #1A1A18;
+    }
+
+    &-subtitle {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height:18px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+    }
+
+    a {
+      margin-top: 61px;
+      width: 280px;
+      padding: 13px 0;
+    }
+  }
+}

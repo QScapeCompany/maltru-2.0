@@ -1,6 +1,6 @@
 <section class="modal-mk">
   <div class="modal-mk__container">
-    <div class="modal-mk__close">
+    <div class="modal-mk__close modal-mk-close">
       <svg width="30" height="32" viewBox="0 0 30 32" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M9 11L15 17M15 17L21 23M15 17L21 11M15 17L9 23" stroke-width="1.8" stroke-linecap="round" stroke="#8A8A82"/>
       </svg>
@@ -80,6 +80,43 @@
                     </span>
                 </label>
               </div>
+
+              <div class="order-placement__way-confirm">
+                <div class="order-placement__way-confirm-block">
+                  <div class="order-placement__way-confirm-text">
+                    <p>
+                      Для получения удостоверения необходим диплом о высшем
+                      или среднем профессиональном образовании по любому направлению
+                    </p>
+                    <p>
+                      Если вы имеете иной документ о квалификации или в данный
+                      момент получаете ВО/СПО - уточните возможность получения
+                      удостоверения, когда мы с вами свяжемся
+                    </p>
+                    <p>
+                      Если вы имеете только среднее общее образование нажмите
+                      «Нет» в вопросе об удостоверении
+                    </p>
+                  </div>
+
+                  <div class="subscribe-newsletter__modifi">
+                    <div class="modifications-options">
+                      <label class="modification-option">
+                        <input type="checkbox" name="consent" checked>
+                        <span class="modification-checkbox">
+            <span class="consultation__decor">
+              <img src="../assets/icons/arrow-white.svg" alt="✓" class="check-icon"/>
+            </span>
+          </span>
+                      </label>
+                    </div>
+
+                    <p>
+                      Подтверждаю наличие диплома об образовании
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="order-placement__way">
@@ -94,6 +131,154 @@
                     </span>
                 </label>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-mk__form-contact-data">
+          <p class="modal-mk__form-contact-data-title">
+            Контактные данные
+          </p>
+          <div class="modal-mk__form-contact-data-items">
+            <div class="modal-mk__form-contact-data-item-block">
+              <div class="modal-mk__form-contact-data-item">
+                <label for="mk-name">Фамилия</label>
+                <input
+                  class="mk-name"
+                  id="mk-name"
+                  placeholder="Иванов"
+                  type="text"
+                >
+                <p class="error-text"></p>
+              </div>
+              <div class="modal-mk__form-contact-data-item">
+                <label for="mk-lastname">Имя</label>
+                <input
+                  class="mk-lastname"
+                  id="mk-lastname"
+                  placeholder="Сергей"
+                  type="text"
+                >
+                <p class="error-text"></p>
+              </div>
+            </div>
+            <div class="modal-mk__form-contact-data-item-block">
+              <div class="modal-mk__form-contact-data-item">
+                <label for="mk-email">Электронная почта <span>*</span></label>
+                <input
+                  class="mk-email"
+                  id="mk-email"
+                  placeholder="name@example.com"
+                  type="email"
+                >
+                <p class="error-text"></p>
+              </div>
+              <div class="modal-mk__form-contact-data-item">
+                <label for="mk-name">Номер телефона <span>*</span></label>
+                <input
+                  class="phone-input"
+                  id="mk-phone"
+                >
+                <p class="error-text"></p>
+              </div>
+            </div>
+
+            <div class="custom-select select-model">
+              <p class="custom-select-label">
+                Где с вами связаться? <span>*</span>
+              </p>
+              <div class="select-header js-selects">
+                <div class="select-header-title">
+                  <span class="selected-value">Выберите ответ</span>
+                </div>
+
+                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L7 7L13 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9D9D9D"/>
+                </svg>
+              </div>
+
+              <div class="select-options js-options">
+                <div class="option" data-value="mkTelegram">Telegram</div>
+                <div class="option" data-value="mkWhatsApp">WhatsApp</div>
+                <div class="option" data-value="mkEmail">Электронная почта</div>
+                <div class="option" data-value="mkMaks">mkMaks</div>
+                <div class="option" data-value="mkVk">ВК</div>
+              </div>
+              <select name="modifications" id="modification" class="hidden-select">
+                <option value="mkTelegram">Telegram</option>
+                <option value="mkWhatsAp">WhatsApp</option>
+                <option value="mkEmail">Электронная почта</option>
+                <option value="mkMaks">mkMaks</option>
+                <option value="mkVk">ВК</option>
+              </select>
+            </div>
+
+            <div class="modal-mk__form-contact-data-item modal-mk__form-contact-data-item-vk">
+              <label for="mk-name">Ссылка на профиль ВК? <span>*</span></label>
+              <input
+                class="mk-name"
+                id="mk-name"
+                placeholder=""
+                type="text"
+              >
+              <p class="error-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-mk__form-additionally">
+          <p class="modal-mk__form-additionally-title">
+            Дополнительно
+          </p>
+
+          <div class="modal-mk__form-contact-data-items">
+            <div class="modal-mk__form-contact-data-item modal-mk__form-contact-data-item-town-there">
+              <label for="mk-town-there">Откуда вы к нам приедете? <span>*</span></label>
+              <input
+                class="mk-town-there"
+                id="mk-town-there"
+                placeholder="Начните вводить город"
+                type="text"
+              >
+              <p class="error-text"></p>
+            </div>
+
+            <div class="custom-select select-model">
+              <p class="custom-select-label">
+                Откуда вы узнали о мастер-классе? <span>*</span>
+              </p>
+              <div class="select-header js-selects">
+                <div class="select-header-title">
+                  <span class="selected-value">Выберите ответ</span>
+                </div>
+
+                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L7 7L13 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#9D9D9D"/>
+                </svg>
+              </div>
+
+              <div class="select-options js-options">
+                <div class="option" data-value="mkLearnTg">Telegram</div>
+                <div class="option" data-value="mkLearnWhatsAp">ВКонтакте</div>
+                <div class="option" data-value="mkLearnColleagues">Знакомые, коллеги</div>
+                <div class="option" data-value="mkLearnSearch">Поиск к интернете</div>
+                <div class="option" data-value="mkLearnMailing">Рассылка Грейнрус</div>
+                <div class="option" data-value="mkLearnVisitingMk">Повторное посещение МК</div>
+                <div class="option" data-value="mkLearnOther">Другое</div>
+              </div>
+              <select name="modifications" id="modification" class="hidden-select">
+                <option value="mkLearnTg">Telegram</option>
+                <option value="mkLearnWhatsAp">ВКонтакте</option>
+                <option value="mkLearnColleagues">Знакомые, коллеги</option>
+                <option value="mkLearnSearch">Поиск к интернете</option>
+                <option value="mkLearnMailing">Рассылка Грейнрус</option>
+                <option value="mkLearnVisitingMk">Повторное посещение МК</option>
+                <option value="mkLearnOther">Другое</option>
+              </select>
+            </div>
+
+            <div class="modal-mk__form-contact-data-item modal-mk__form-contact-data-item-textarea">
+              <textarea name="mkOtherSource" id="mk-other-source" placeholder="Укажите другой источник" rows="2"></textarea>
             </div>
           </div>
         </div>

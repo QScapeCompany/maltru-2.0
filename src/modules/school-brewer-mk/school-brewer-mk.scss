@@ -1,7 +1,7 @@
 @use "../../reused-scss/vars.scss" as *;
 
 .school-brewer-mk {
-  margin-top: -60px;
+  margin-top: -52px;
   padding-bottom: 95px;
 
   &__main {
@@ -138,10 +138,11 @@
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 6px;
 
       &-left {
         width: 100%;
+        padding: 0 20px;
       }
 
       &-right {
@@ -263,6 +264,7 @@
       grid-template-columns: 1fr 1fr;
       flex-direction: row;
       gap: 24px;
+      margin-top: 40px;
     }
 
     &-item {
@@ -278,6 +280,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        padding-right: 16px;
       }
 
       &-header-rub {
@@ -545,6 +548,63 @@
           color: #1A1A1A;
         }
       }
+    }
+  }
+
+  &__announcement {
+    border: 1.41px solid #EDEDED;
+    padding: 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 24px;
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    &-right {
+      width: 701px;
+      height: 330px;
+    }
+
+    &-status {
+      background-color: #F5F2EC;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 12px;
+      line-height: 16px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+      width: max-content;
+    }
+
+    &-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-family: $font-manrope-700;
+      font-weight: 700;
+      color: #1A1A18;
+      width: 520px;
+      margin-top: 6px;
+    }
+
+    &-subtitle {
+      font-size: 18px;
+      line-height: 20px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      color: #3B4046;
+      width: 520px;
+      margin-top: 30px;
+    }
+
+    &-button {
+      width: 571px;
+      padding: 13px 0;
     }
   }
 }

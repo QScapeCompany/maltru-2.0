@@ -64,6 +64,10 @@
 @use "../modules/not-found/not-found.scss";
 
 @use "../modules/school-brewer-main/school-brewer-main.scss";
+@use "../modules/school-brewer-useful-materials/school-brewer-useful-materials.scss";
+@use "../modules/school-brewer-useful-materials-card/school-brewer-useful-materials-card.scss";
+@use "../modules/school-brewer-useful-materials-hops/school-brewer-useful-materials-hops.scss";
+@use "../modules/modal-useful-materials-hops/modal-useful-materials-hops.scss";
 @use "../modules/school-brewer-calculators/school-brewer-calculators.scss";
 @use "../modules/school-brewer-calculator-bitterness/school-brewer-calculator-bitterness.scss";
 @use "../modules/school-brewer-mk/school-brewer-mk.scss";

@@ -39,6 +39,9 @@ function initSelect(customSelect) {
 
     const isFilled = selectedValue.textContent.trim() !== "Выберите ответ";
     customSelect.classList.toggle("active", isFilled);
+
+    selectedValue.classList.toggle("selected-value-not", !isFilled);
+    selectedValue.classList.toggle("selected-value-active", isFilled);
   }
 
   function updateExtraBlock(value) {
@@ -147,4 +150,8 @@ export function modalMkSelect() {
   if (!modal) return;
 
   modal.querySelectorAll(".custom-select.select-model").forEach(initSelect);
+}
+
+export function calculatorsBitternessSelect() {
+  document.querySelectorAll(".custom-select.select-model").forEach(initSelect);
 }

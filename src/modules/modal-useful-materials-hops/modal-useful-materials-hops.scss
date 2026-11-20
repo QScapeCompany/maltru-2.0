@@ -1,0 +1,189 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-useful-materials-hops {
+  position: fixed;
+  background-color: rgba(25, 25, 25, 0.5);
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100dvh;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  display: none;
+  overflow: hidden;
+
+  &__container {
+    width: 1420px;
+    position: relative;
+    height: 100%;
+    display: flex;
+
+    &-content {
+      background-color: #FFFFFF;
+      border-radius: 14px;
+      right: 0;
+      left: auto;
+      margin-right: 0;
+      margin-left: auto;
+      bottom: 98.4px;
+      top: auto;
+      margin-top: auto;
+      margin-bottom: 0;
+      width: 400px;
+      height: auto;
+      padding: 24px 28px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    right: 15px;
+    top: 16px;
+    cursor: pointer;
+  }
+
+  &__title {
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    color: #1A1A1A;
+  }
+
+  &__regions {
+    margin-top: 8px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #3B4046;
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex-direction: row;
+    margin-top: 16px;
+  }
+
+  &__item {
+    background-color: #FBFAF8;
+    border-radius: 8px;
+    border: 0.8px solid #E8E3DE;
+    padding: 12px 16px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: auto;
+
+    p {
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      font-size: 12px;
+      color: #9A9A9A;
+      line-height: 16px;
+    }
+
+    span {
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1A1A1A;
+      line-height: 18px;
+    }
+  }
+
+  &__aroma {
+    margin-top: 24px;
+    &-title {
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1A1A1A;
+      line-height: 18px;
+    }
+
+    &-subtitle {
+      margin-top: 8px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      font-size: 14px;
+      color: #3B4046;
+      line-height: 18px;
+    }
+
+    &-items {
+      display: flex;
+      flex-direction: row;
+      column-gap: 6px;
+      row-gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    &-item {
+      margin-top: 10px;
+      border-radius: 12px;
+      background-color: #F9FAFB;
+      padding: 4px 10px;
+
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      font-size: 12px;
+      color: #3B4046;
+      line-height: 16px;
+    }
+  }
+
+  &__analogues {
+    margin-top: 20px;
+    &-title {
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1A1A1A;
+      line-height: 18px;
+    }
+
+    &-subtitle {
+      margin-top: 8px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      font-size: 14px;
+      color: #3B4046;
+      line-height: 18px;
+    }
+
+    &-info {
+      margin-top: 13px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      font-size: 12px;
+      color: #9C9A9B;
+      line-height: 16px;
+    }
+  }
+
+  &__application {
+    margin-top: 20px;
+    &-title {
+      font-family: $font-manrope-600;
+      font-weight: 600;
+      font-size: 16px;
+      color: #1A1A1A;
+      line-height: 18px;
+    }
+
+    &-subtitle {
+      margin-top: 8px;
+      font-family: $font-manrope-400;
+      font-weight: 400;
+      font-size: 14px;
+      color: #3B4046;
+      line-height: 18px;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Главная страница" />
+
+  <title>Школа пивовара Взаимозаменяемость солодов</title>
+
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+
+<body class="school-brewer-useful-materials-hops__body">
+@@include("../../modules/header/header.html")
+@@include("../../modules/header-nav/header-nav.html")
+@@include("../../modules/nav/nav-school-brewer.html")
+
+<main class="main">
+  <div class="section__container gap-def">
+    <div class="section__def-header def-section">
+      <div class="section__def-header__container max-width__container">
+        <div class="section__def-header-nav">
+          <a href="#" class="section__def-header-link">
+            Главная
+          </a>
+          <p>
+            /
+          </p>
+          <a href="#" class="section__def-header-link">
+            Школа пивовара
+          </a>
+          <p>
+            /
+          </p>
+          <a href="#" class="section__def-header-link">
+            Полезные материалы
+          </a>
+          <p>
+            /
+          </p>
+          <p class="section__def-header-link-active">
+            Хмель и его аналоги
+          </p>
+        </div>
+
+        <h1 class="title-def">
+          Расширенная таблица хмеля и его аналогов
+        </h1>
+
+        <p class="section__def-header-nav-subtitle">
+          Справочник по сортам хмеля с указанием альфа-кислот, ароматических нот и возможных аналогов. Данные носят справочный характер.
+        </p>
+      </div>
+    </div>
+    @@include("../../modules/school-brewer-useful-materials-hops/school-brewer-useful-materials-hops.html")
+
+  </div>
+</main>
+@@include("../../modules/more-knowledge-video/more-knowledge-video.html")
+@@include("../../modules/footer/footer.html")
+
+<script src="../js/main.js"></script>
+</body>
+</html>

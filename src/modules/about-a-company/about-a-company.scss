@@ -9,7 +9,12 @@
     .main-what-need__container {
       margin-top: -100px;
       gap: 40px;
+      .main-component__swiper-nav {
+        top: 37%;
+      }
     }
+
+
   }
 
   &__one {
@@ -357,6 +362,7 @@
     .main-component__swiper-nav-btn {
       pointer-events: auto;
     }
+
 
     &__items {
       display: flex;

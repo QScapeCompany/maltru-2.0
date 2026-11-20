@@ -11,7 +11,10 @@ export function loyaltyProgramAccordion() {
 
   blockDeliveryItems.forEach((blockDeliveryItem) => {
     const btnToggle = blockDeliveryItem.querySelector(
-      ".loyalty-program__questions-item-show-more",
+      ".loyalty-program__questions-item-header",
+    );
+    const btnToggleSvg = blockDeliveryItem.querySelector(
+      ".loyalty-program__questions-item-header svg",
     );
     const blockAnimator = blockDeliveryItem.querySelector(
       ".loyalty-program__questions-item-body",
@@ -41,10 +44,10 @@ export function loyaltyProgramAccordion() {
 
     btnToggle.addEventListener("click", (e) => {
       if (!isOpen) {
-        btnToggle.style.transform = "rotate(-180deg)";
+        btnToggleSvg.style.transform = "rotate(-180deg)";
         showBlock();
       } else {
-        btnToggle.style.transform = "rotate(0)";
+        btnToggleSvg.style.transform = "rotate(0)";
         hiddenBlock();
       }
     });

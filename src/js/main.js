@@ -126,6 +126,7 @@ import {
 import {
   modalUsefulMaterialsHopsOpen
 } from "../modules/modal-useful-materials-hops/modal-useful-materials-hops-open.js";
+import { checkCookies } from "../modules/modal-cookies/modal-cookies.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const isMainPage = document.body.classList.contains("main__body");
@@ -216,6 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
   handlePasswordVisible();
   modalAuthOpen();
   validateRegistration();
+  checkCookies();
 
   const tabs = tabOpenCatalog();
   tabs.init();
@@ -3709,7 +3711,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (isCatalogPage) {
     updateRange();
-    catalogSelect();
+    calculatorsBitternessSelect();
     circleSwap();
     filtersAccordion();
   }
@@ -3763,7 +3765,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const tabsPersonalOrders = personalOrdersTab();
     tabsPersonalOrders.init();
 
-    catalogSelect();
+        calculatorsBitternessSelect();
 
     modalAddRecipientOpen();
     const tabsRecipient = tabAddRecipient();
@@ -3816,7 +3818,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (isNewsPage) {
-    catalogSelect();
+        calculatorsBitternessSelect();
   }
 
   if (isAfterTheSubscriptionPage) {
@@ -3849,7 +3851,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (isSchoolBrewerArticlesPage) {
-    catalogSelect();
+        calculatorsBitternessSelect();
     filtersAccordion();
   }
 

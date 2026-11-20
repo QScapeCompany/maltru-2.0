@@ -330,6 +330,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
         padding: 20px 4px;
         border-bottom: 0.8px solid #EDEDED;
         border-top: 0.8px solid #EDEDED;
@@ -339,6 +340,10 @@
           font-family: $font-manrope-600;
           font-weight: 600;
           color: #1A1A1A;
+        }
+
+        svg {
+          transition: all 0.3s ease;
         }
       }
 

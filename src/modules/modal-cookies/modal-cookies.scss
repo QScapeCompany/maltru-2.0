@@ -1,0 +1,55 @@
+@use "../../reused-scss/vars.scss" as *;
+
+.modal-cookies {
+  position: fixed;
+  bottom: 0;
+  opacity: 0;
+  display: none;
+  left: 50%;
+  transform: translate(-50%, -50%) translateX(-510px);
+  width: 350px;
+  z-index: 1000;
+  background-color: #FFFFFF;
+  flex-direction: column;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow:  0 4px 10px 4px hsl(215 25% 15% / 0.1);
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 17px;
+  }
+
+  &__desc {
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-400;
+    font-weight: 400;
+    color: #191919;
+  }
+
+  &__link {
+    font-size: 14px;
+    line-height: 18px;
+    font-family: $font-manrope-600;
+    font-weight: 600;
+    color: #4D9043;
+    transition: all 0.3s ease;
+    margin-top: 4px;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+  .btn-green {
+    margin-top: 25px;
+    width: 100%;
+    padding: 13px 0;
+  }
+}
+.modal-cookies.show {
+  opacity: 1;
+  pointer-events: all;
+  display: flex;
+}

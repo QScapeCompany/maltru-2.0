@@ -15,12 +15,14 @@ export function openSearch() {
   const openModal = () => {
     isOpen = true;
     modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
     mainBc.classList.add("main-fon-bc");
     navBc.classList.add("nav-fon-bc");
   };
 
   const closeModal = () => {
     isOpen = false;
+    document.body.style.overflow = "";
     modal.style.display = "none";
     mainBc.classList.remove("main-fon-bc");
     navBc.classList.remove("nav-fon-bc");

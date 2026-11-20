@@ -20,6 +20,14 @@ h6 {
   color: #4D9043;
 }
 
+.main-component__swiper-nav {
+  pointer-events: none;
+}
+
+.main-component__swiper-nav-btn {
+  pointer-events: auto;
+}
+
 .school-brewer-mk-payment__body {
   .section__def-header-nav-subtitle {
     width: 569px;
@@ -44,10 +52,13 @@ h6 {
   gap: 100px;
 }
 
+main {
+  position: relative;
+}
+
 .main__body {
   main {
     padding: 39px 0 100px;
-    position: relative;
   }
 }
 
@@ -223,7 +234,7 @@ html {
 
 .btn-green {
   position: relative;
-  z-index: 1;
+  z-index: 0;
   border-radius: 8px;
   overflow: hidden;
   background-color: #579A4D;

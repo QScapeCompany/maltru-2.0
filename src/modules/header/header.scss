@@ -188,14 +188,19 @@
 
       &:hover {
         background-color: #E5F7E3;
+
+        p {
+          font-weight: 600;
+        }
       }
 
       p {
         fill-size: 14px;
         line-height: 18px;
-        font-family: $font-manrope-400;
+        font-family: $font-manrope-400-600;
         font-weight: 400;
         color: #1A1A1A;
+        transition: all 0.3s ease;
       }
     }
 
@@ -262,7 +267,7 @@
       p {
         fill-size: 14px;
         line-height: 18px;
-        font-family: $font-manrope-400;
+        font-family: $font-manrope-400-600;
         font-weight: 400;
         color: #191919;
         transition: all 0.3s ease;
@@ -272,7 +277,6 @@
         background-color: #E5F7E3;
 
         p {
-          font-family: $font-manrope-600;
           font-weight: 600;
         }
       }
@@ -324,7 +328,7 @@
       p {
         fill-size: 14px;
         line-height: 18px;
-        font-family: $font-manrope-400;
+        font-family: $font-manrope-400-600;
         font-weight: 400;
         color: #191919;
         transition: all 0.3s ease;
@@ -334,7 +338,6 @@
         background-color: #E5F7E3;
 
         p {
-          font-family: $font-manrope-600;
           font-weight: 600;
         }
       }
